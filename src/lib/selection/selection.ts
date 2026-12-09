@@ -80,3 +80,56 @@ export function removeFromSelection(
     [list]: selection[list].filter((id) => id !== productId),
   };
 }
+
+/** Products of the same underlying asset that can be compared at once. */
+export const COMPARE_LIMIT_PER_ASSET = 4;
+
+export type AddToCompareOutcome = "added" | "already-added" | "limit-reached" | "unknown-product";
+
+/**
+ * Add a product to Compare. Comparisons are per underlying asset: the one
+ * `compare` list holds every asset's picks, and the limit applies to
+ * products of the same asset, so adding or removing products for one asset
+ * never changes another asset's picks.
+ *
+ * @param assetIdOf resolves a product ID to its underlying asset ID
+ */
+export function addToCompare(
+  selection: Selection,
+  productId: string,
+  assetIdOf: (productId: string) => string | undefined,
+): { selection: Selection; outcome: AddToCompareOutcome } {
+  const assetId = assetIdOf(productId);
+  if (!assetId) return { selection, outcome: "unknown-product" };
+  if (selection.compare.includes(productId)) return { selection, outcome: "already-added" };
+  if (compareIdsForAsset(selection, assetId, assetIdOf).length >= COMPARE_LIMIT_PER_ASSET) {
+    return { selection, outcome: "limit-reached" };
+  }
+  return { selection: { ...selection, compare: [...selection.compare, productId] }, outcome: "added" };
+}
+
+/** The Compare picks for one asset, in the order they were added. */
+export function compareIdsForAsset(
+  selection: Selection,
+  assetId: string,
+  assetIdOf: (productId: string) => string | undefined,
+): string[] {
+  return selection.compare.filter((id) => assetIdOf(id) === assetId);
+}
+
+/** Stored IDs (Compare or Studio) that are no longer in the catalogue. */
+export function countUnknownIds(raw: string | null, known: ReadonlySet<string>): number {
+  if (!raw) return 0;
+  try {
+    const data: unknown = JSON.parse(raw);
+    if (typeof data !== "object" || data === null) return 0;
+    const record = data as Record<string, unknown>;
+    const ids = new Set<string>();
+    for (const list of [record.compare, record.studio]) {
+      if (Array.isArray(list)) for (const id of list) if (typeof id === "string" && !known.has(id)) ids.add(id);
+    }
+    return ids.size;
+  } catch {
+    return 0;
+  }
+}

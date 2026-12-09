@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  addToCompare,
+  COMPARE_LIMIT_PER_ASSET,
+  compareIdsForAsset,
+  countUnknownIds,
   EMPTY_SELECTION,
   isSelected,
   parseSelection,
@@ -52,5 +56,82 @@ describe("removeFromSelection", () => {
       studio: ["a"],
     });
     expect(removeFromSelection(sel, "studio", "zzz")).toEqual(sel);
+  });
+});
+
+describe("Compare: per-asset picks with a limit of four", () => {
+  // Synthetic catalogue: asset ids are arbitrary, so nothing depends on real assets.
+  const assetOf: Record<string, string> = {
+    a1: "alpha", a2: "alpha", a3: "alpha", a4: "alpha", a5: "alpha",
+    b1: "beta", b2: "beta",
+  };
+  const lookup = (id: string) => assetOf[id];
+  const addAll = (ids: string[], start = EMPTY_SELECTION) =>
+    ids.reduce((sel, id) => addToCompare(sel, id, lookup).selection, start);
+
+  it("adds a product", () => {
+    expect(addToCompare(EMPTY_SELECTION, "a1", lookup)).toEqual({
+      selection: { compare: ["a1"], studio: [] },
+      outcome: "added",
+    });
+  });
+
+  it("prevents duplicates", () => {
+    const sel = addAll(["a1"]);
+    const again = addToCompare(sel, "a1", lookup);
+    expect(again.outcome).toBe("already-added");
+    expect(again.selection).toBe(sel);
+  });
+
+  it("allows four products per asset and refuses a fifth", () => {
+    const four = addAll(["a1", "a2", "a3", "a4"]);
+    expect(four.compare).toEqual(["a1", "a2", "a3", "a4"]);
+    const fifth = addToCompare(four, "a5", lookup);
+    expect(fifth.outcome).toBe("limit-reached");
+    expect(fifth.selection).toBe(four);
+    expect(COMPARE_LIMIT_PER_ASSET).toBe(4);
+  });
+
+  it("applies the limit per asset, so other assets are unaffected", () => {
+    const sel = addAll(["a1", "a2", "a3", "a4", "b1"]);
+    expect(compareIdsForAsset(sel, "beta", lookup)).toEqual(["b1"]);
+    expect(compareIdsForAsset(sel, "alpha", lookup)).toEqual(["a1", "a2", "a3", "a4"]);
+  });
+
+  it("frees a slot when a product is removed, allowing replacement", () => {
+    const four = addAll(["a1", "a2", "a3", "a4"]);
+    const freed = removeFromSelection(four, "compare", "a2");
+    const replaced = addToCompare(freed, "a5", lookup);
+    expect(replaced.outcome).toBe("added");
+    expect(compareIdsForAsset(replaced.selection, "alpha", lookup)).toEqual(["a1", "a3", "a4", "a5"]);
+  });
+
+  it("keeps each asset's picks when working on another asset", () => {
+    const sel = addAll(["a1", "a2", "b1"]);
+    const afterBeta = removeFromSelection(addAll(["b2"], sel), "compare", "b1");
+    expect(compareIdsForAsset(afterBeta, "alpha", lookup)).toEqual(["a1", "a2"]);
+  });
+
+  it("refuses products that are not in the catalogue", () => {
+    expect(addToCompare(EMPTY_SELECTION, "gone", lookup).outcome).toBe("unknown-product");
+  });
+
+  it("hands a product to Studio without changing Compare", () => {
+    const sel = addAll(["a1", "a2"]);
+    const withStudio = toggleSelection(sel, "studio", "a1");
+    expect(withStudio.compare).toEqual(["a1", "a2"]);
+    expect(withStudio.studio).toEqual(["a1"]);
+  });
+});
+
+describe("countUnknownIds", () => {
+  const known = new Set(["a", "b"]);
+  it("counts stored ids that are no longer in the catalogue, once each", () => {
+    expect(countUnknownIds(JSON.stringify({ compare: ["a", "x", "y"], studio: ["x", "b"] }), known)).toBe(2);
+  });
+  it("is 0 for empty or malformed storage", () => {
+    expect(countUnknownIds(null, known)).toBe(0);
+    expect(countUnknownIds("{oops", known)).toBe(0);
+    expect(countUnknownIds(JSON.stringify({ compare: ["a"] }), known)).toBe(0);
   });
 });

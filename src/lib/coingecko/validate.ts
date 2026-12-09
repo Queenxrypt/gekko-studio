@@ -4,6 +4,7 @@
  * and were checked against live Analyst responses on 2026-12-09:
  * - GET /rwas/{id}?tokens=true   (https://docs.coingecko.com/reference/rwas-id)
  * - GET /coins/markets           (https://docs.coingecko.com/reference/coins-markets)
+ * - GET /rwas/{id}/tickers       (https://docs.coingecko.com/reference/rwas-id-tickers)
  *
  * Validators throw MalformedResponseError when a required field is missing or
  * has the wrong type. Optional numeric fields become null, never 0.
@@ -152,4 +153,92 @@ export function parseCoinMarkets(json: unknown): CoinMarket[] {
       lastUpdated: optionalTimestamp(item, "last_updated"),
     };
   });
+}
+
+// ---------- /rwas/{id}/tickers ----------
+// https://docs.coingecko.com/reference/rwas-id-tickers
+
+function optionalBoolean(record: JsonRecord, field: string): boolean | null {
+  const value = record[field];
+  return typeof value === "boolean" ? value : null;
+}
+
+/**
+ * One market (venue + trading pair) for one token. `coinId` is the token's
+ * CoinGecko ID, the only field used to attribute a ticker to a product.
+ * Venue rows carry no network field, so they cover every network and
+ * centralised exchange CoinGecko tracks for the token.
+ */
+export interface RwaTicker {
+  coinId: string;
+  venueId: string;
+  venueName: string;
+  /** Pair symbols as returned with dex_pair_format=symbol, e.g. "AAPLX". */
+  base: string;
+  target: string;
+  lastUsd: number | null;
+  volumeUsd: number | null;
+  bidAskSpreadPercentage: number | null;
+  /** Order book depth: USD needed to move the price 2% up / down. */
+  costToMoveUpUsd: number | null;
+  costToMoveDownUsd: number | null;
+  lastTradedAt: string | null;
+  /** CoinGecko's own flags, shown as returned. Null if not returned. */
+  isStale: boolean | null;
+  isAnomaly: boolean | null;
+  tradeUrl: string | null;
+}
+
+export interface RwaTickersPage {
+  name: string;
+  tickers: RwaTicker[];
+  /** Ticker entries dropped because they lacked required fields. */
+  invalidTickerCount: number;
+}
+
+function convertedUsd(record: JsonRecord, field: string): number | null {
+  const value = record[field];
+  return isRecord(value) ? optionalNumber(value, "usd") : null;
+}
+
+function parseRwaTicker(value: unknown): RwaTicker | null {
+  if (!isRecord(value) || !isRecord(value.market)) return null;
+  const coinId = optionalString(value, "coin_id");
+  const venueId = optionalString(value.market, "identifier");
+  const venueName = optionalString(value.market, "name");
+  const base = optionalString(value, "base");
+  const target = optionalString(value, "target");
+  if (!coinId || !venueId || !venueName || !base || !target) return null;
+  const tradeUrl = optionalString(value, "trade_url");
+  return {
+    coinId,
+    venueId,
+    venueName,
+    base,
+    target,
+    lastUsd: convertedUsd(value, "converted_last"),
+    volumeUsd: convertedUsd(value, "converted_volume"),
+    bidAskSpreadPercentage: optionalNumber(value, "bid_ask_spread_percentage"),
+    costToMoveUpUsd: optionalNumber(value, "cost_to_move_up_usd"),
+    costToMoveDownUsd: optionalNumber(value, "cost_to_move_down_usd"),
+    lastTradedAt: optionalTimestamp(value, "last_traded_at"),
+    isStale: optionalBoolean(value, "is_stale"),
+    isAnomaly: optionalBoolean(value, "is_anomaly"),
+    tradeUrl: tradeUrl && /^https:\/\//.test(tradeUrl) ? tradeUrl : null,
+  };
+}
+
+export function parseRwaTickers(json: unknown): RwaTickersPage {
+  if (!isRecord(json)) throw new MalformedResponseError("RWA tickers: expected an object");
+  if (!Array.isArray(json.tickers)) {
+    throw new MalformedResponseError('RWA tickers: "tickers" must be an array');
+  }
+  const tickers: RwaTicker[] = [];
+  let invalidTickerCount = 0;
+  for (const raw of json.tickers) {
+    const ticker = parseRwaTicker(raw);
+    if (ticker) tickers.push(ticker);
+    else invalidTickerCount += 1;
+  }
+  return { name: requireString(json, "name", "RWA tickers"), tickers, invalidTickerCount };
 }

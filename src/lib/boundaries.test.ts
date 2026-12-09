@@ -15,6 +15,8 @@ const SERVER_ONLY_IMPORTS = [
   "@/lib/coingecko/cached",
   "@/lib/catalogue/live.server",
   "@/lib/catalogue/live-service",
+  "@/lib/catalogue/venue-service",
+  "@/components/compare/LiveCompare",
   "@/lib/env/server",
 ];
 
@@ -48,6 +50,7 @@ describe("client/server boundary", () => {
       "lib/coingecko/cached.ts",
       "lib/catalogue/live.server.ts",
       "lib/catalogue/live-service.ts",
+      "lib/catalogue/venue-service.ts",
       "lib/env/server.ts",
     ]) {
       const first = readFileSync(join(SRC, rel), "utf8").split("\n").find((l) => l.trim() !== "");

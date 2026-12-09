@@ -136,3 +136,44 @@ export function productLiveContext(
   if (asset.state === "live") return { state: "live", fetchedAt: asset.fetchedAt, view };
   return { state: "stale", fetchedAt: asset.fetchedAt, failedAt: asset.failedAt, reason: asset.reason, view };
 }
+
+// ---------- Trading venues (GET /rwas/{id}/tickers) ----------
+
+/**
+ * One market for one product, as CoinGecko returns it. Attributed to the
+ * product only by exact CoinGecko token ID (`coin_id`). CoinGecko returns no
+ * network for a venue, so no network is claimed: venues can be on any
+ * network CoinGecko tracks for the token, or a centralised exchange.
+ */
+export interface VenueMarket {
+  venueId: string;
+  venueName: string;
+  /** e.g. "AAPLX/USDC", symbols as CoinGecko returns them. */
+  pair: string;
+  lastUsd: number | null;
+  volumeUsd: number | null;
+  bidAskSpreadPercentage: number | null;
+  /** USD needed to move the price 2% up / down (order book depth). */
+  costToMoveUpUsd: number | null;
+  costToMoveDownUsd: number | null;
+  lastTradedAt: string | null;
+  /** CoinGecko's own flags. Null when CoinGecko did not return the flag. */
+  isStale: boolean | null;
+  isAnomaly: boolean | null;
+  tradeUrl: string | null;
+}
+
+interface VenueData {
+  rwaId: string;
+  fetchedAt: string;
+  /** Product ID -> its venues, in CoinGecko's order (by volume, descending). Matched products only. */
+  byProduct: Record<string, VenueMarket[]>;
+  /** True if not every page of tickers was read. */
+  truncated: boolean;
+}
+
+export type AssetVenueView =
+  | { state: "not-integrated" }
+  | ({ state: "live" } & VenueData)
+  | ({ state: "stale"; failedAt: string; reason: CoinGeckoErrorKind } & VenueData)
+  | { state: "unavailable"; failedAt: string; reason: CoinGeckoErrorKind };

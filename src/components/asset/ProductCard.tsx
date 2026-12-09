@@ -106,7 +106,7 @@ export function ProductCard({
       </div>
 
       <footer className="mt-7 flex flex-col gap-4 border-t border-line pt-6">
-        <SelectionActions productId={product.id} productLabel={label} />
+        <SelectionActions productId={product.id} productLabel={label} assetName={assetName} />
         <p className="text-sm font-semibold text-ink-muted">
           Purchase blocked: required checks have not run.
         </p>

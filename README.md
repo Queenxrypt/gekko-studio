@@ -24,6 +24,8 @@ The selected visual direction uses cherry red/coral, pale pink/blush, butter yel
 
 ## Tech stack
 
+Screens built so far: Discover, asset detail and Compare. Studio, Trade and Portfolio are placeholders.
+
 Installed and verified (M0a scaffold):
 - Next.js 16.5.1 (App Router, Turbopack) with React 19.3.1.
 - TypeScript 5.9.
@@ -78,7 +80,7 @@ Never use `COINGECKO_DEMO_API_KEY`. Never put CoinGecko, RPC or Jupiter keys in 
 
 ## How Coingecko API is used
 
-CoinGecko is the live data source for tokenised products in Discover. Today this covers Apple (AAPL) and its four Solana products: xStocks AAPLx, Ondo AAPLon, Backpack AAPL and Securitize AAPL. NVIDIA, Tesla and Gold are shown from curated research data and are not yet connected to live CoinGecko data.
+CoinGecko is the live data source for tokenised products in Discover and Compare. Today this covers Apple (AAPL) and its four Solana products: xStocks AAPLx, Ondo AAPLon, Backpack AAPL and Securitize AAPL. NVIDIA, Tesla and Gold are shown from curated research data and are not yet connected to live CoinGecko data.
 
 Hackathon Analyst configuration:
 - Base URL: `https://pro-api.coingecko.com/api/v3`
@@ -91,18 +93,21 @@ Endpoints the application calls:
 |---|---|
 | `GET /rwas/{id}?tokens=true` (e.g. `/rwas/apple`) | The underlying asset's tokenised products, each with its CoinGecko token ID, issuer and contract address on each network |
 | `GET /coins/markets?vs_currency=usd&ids=…&precision=full` | Market data for each matched product. CoinGecko documents that an RWA token ID is also a coin ID. |
+| `GET /rwas/{id}/tickers?depth=true&dex_pair_format=symbol&order=volume_desc&page=N` | Compare only: trading venues for each matched product, with per-market 24h volume, bid-ask spread and 2% order book depth |
 
-`/rwas/list?asset_type=stock` was used once during development to find Apple's RWA ID (`apple`). It is not called at runtime. Other RWA endpoints (`/rwas/markets`, `/rwas/{id}/tickers`, `/rwas/{id}/market_chart`, `/rwas/issuers/*`) are not used yet.
+`/rwas/list?asset_type=stock` was used once during development to find Apple's RWA ID (`apple`). It is not called at runtime. Other RWA endpoints (`/rwas/markets`, `/rwas/{id}/market_chart`, `/rwas/issuers/*`) are not used yet.
 
 How the data is used:
 - **Product identity check.** Each curated product records a Solana mint, a CoinGecko token ID and a CoinGecko issuer ID. On each live load, the app finds the CoinGecko token whose `solana` address equals the curated mint exactly (case-sensitive), then requires the recorded token ID and issuer ID. A mismatch, duplicate or missing token is shown as unresolved, and its market data is hidden. Names and tickers are never used to match.
 - **Market fields shown** for matched products: price in USD, 24h price change, market cap, 24h volume and CoinGecko's last-updated time. Market cap and volume cover every network CoinGecko tracks for the token, and are labelled that way. A field CoinGecko does not return is shown as not provided, never as zero. `market_cap_rank` is not shown, because Gekko Studio does not rank products.
+- **Trading venues (Compare).** A ticker is attributed to a product only when the product's identity matched (above) and the ticker's `coin_id` equals the product's CoinGecko token ID exactly. Each market is listed with its own 24h volume, bid-ask spread and the USD needed to move the price 2% up or down, in CoinGecko's volume order. Nothing is totalled, averaged or ranked. CoinGecko returns no network for a market, and returns DEX addresses uppercased (losing base58 case), so no market is labelled as a Solana market. Markets CoinGecko marks as stale or anomalous are listed with a "Stale" or "Flagged by CoinGecko" label, not removed. Tickers are read up to 5 pages of 100, with a 15-second timeout for this slower endpoint.
+- **Product information (Compare).** Each matched product links to its CoinGecko token page, built from the verified token ID. This is CoinGecko's page, not issuer documentation. Issuer documents, restrictions and eligibility are shown as "Not checked".
 - **Not the underlying price.** A tokenised product's price is labelled as that token's price, not Apple's share price. The underlying asset's reference price is not shown.
 - **Not purchase eligibility.** A CoinGecko listing or match is not treated as onchain verification, issuer approval or user eligibility. Purchase checks stay blocked.
 
 Server-side handling (`src/lib/coingecko/`, `src/lib/catalogue/`):
 - Requests are made only on the server (`import "server-only"`). The key is never sent to the browser, logged or included in error messages. `npm run check:client-bundle` scans the client build for it.
-- Responses are validated at runtime before use. Each request has a 10-second timeout. Authentication, plan, rate-limit (429), server, timeout, network and malformed-response failures are each handled and reported without the key.
+- Responses are validated at runtime before use. Each request has a 10-second timeout (15 seconds for tickers). Authentication, plan, rate-limit (429), server, timeout, network and malformed-response failures are each handled and reported without the key.
 - Caching uses Next.js `"use cache"`. Successful responses are reused for 60 seconds and refreshed in the background. Failures are cached for about 15–60 seconds to avoid retrying on every request.
 - If a refresh fails, the last successful result (kept in memory, up to 6 hours) is shown marked as stale, with the time and reason. With no previous result, pages fall back to curated research data and say why. A price is also marked stale if CoinGecko's last update was more than 30 minutes before the fetch.
 
@@ -113,6 +118,7 @@ CoinGecko data is attributed next to where it appears, with "Source: CoinGecko" 
 Gekko Studio currently lists only Solana tokenised products. What is implemented today:
 - **Curated Solana mint mapping** (`src/lib/catalogue/catalogue.ts`): each product records its Solana mint address from research. The full mint is shown with a copy button and a Solana Explorer link.
 - **Mint cross-check against CoinGecko:** each curated mint is compared exactly with the `solana` contract address CoinGecko returns for that product (see above). CoinGecko's onchain network identifier is `solana`.
+- **Solana-only comparison:** Compare lists only products recorded with a Solana mint, and shows each full mint side by side. Trading venues and market figures are CoinGecko's cross-network data and are labelled that way.
 
 The app labels this a CoinGecko cross-check, not onchain verification. It does not yet read the Solana chain.
 

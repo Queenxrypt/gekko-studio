@@ -133,6 +133,8 @@ Acceptance:
 - No fabricated data or invented score/ranking.
 - Unknown fields are visible.
 
+Status (December 9, 2026): implemented, pending review. Compare is per underlying asset, up to four products, with live CoinGecko identity, market data and trading venues (`/rwas/{id}/tickers`) for Apple, and curated data for other assets. Venue liquidity and spread are shown per market. Verified issuer terms, onchain mint status and Jupiter route status are not available yet and are shown as "Not checked". See `PRODUCT_SPEC.md` §6.3.
+
 ## 7. Milestone 5: Studio
 
 Tasks:

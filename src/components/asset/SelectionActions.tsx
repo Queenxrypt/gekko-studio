@@ -1,7 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { isSelected, type SelectionList } from "@/lib/selection/selection";
+import { useState } from "react";
+import {
+  COMPARE_LIMIT_PER_ASSET,
+  isSelected,
+  type SelectionList,
+} from "@/lib/selection/selection";
 import { useSelection } from "@/lib/selection/useSelection";
 
 const LISTS: readonly { list: SelectionList; name: string; href: string }[] = [
@@ -13,11 +18,26 @@ const LISTS: readonly { list: SelectionList; name: string; href: string }[] = [
 export function SelectionActions({
   productId,
   productLabel,
+  assetName,
 }: {
   productId: string;
   productLabel: string;
+  /** Underlying asset name, used in the Compare limit message. */
+  assetName?: string;
 }) {
-  const { selection, toggle } = useSelection();
+  const { selection, toggle, remove, addCompare } = useSelection();
+  const [notice, setNotice] = useState<string | null>(null);
+
+  function onClick(list: SelectionList, added: boolean) {
+    setNotice(null);
+    if (list !== "compare") return toggle(list, productId);
+    if (added) return remove("compare", productId);
+    if (addCompare(productId) === "limit-reached") {
+      setNotice(
+        `Compare holds up to ${COMPARE_LIMIT_PER_ASSET} ${assetName ?? "products of one asset"} products. Remove one in Compare to add this one.`,
+      );
+    }
+  }
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -33,7 +53,7 @@ export function SelectionActions({
                   ? `Remove ${productLabel} from ${name}`
                   : `Add ${productLabel} to ${name}`
               }
-              onClick={() => toggle(list, productId)}
+              onClick={() => onClick(list, added)}
               className={`inline-flex items-center gap-1.5 rounded-full border-2 px-4 py-2 text-sm font-semibold transition-colors ${
                 added
                   ? "border-ink bg-ink text-ivory hover:bg-cherry-deep hover:border-cherry-deep"
@@ -54,6 +74,9 @@ export function SelectionActions({
           </span>
         );
       })}
+      <p role="status" className={notice ? "basis-full text-sm font-semibold text-cherry-deep" : "sr-only"}>
+        {notice ?? ""}
+      </p>
     </div>
   );
 }

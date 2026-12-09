@@ -130,6 +130,13 @@ Do not invent missing fields or fill gaps with assumptions. Use clear labels suc
 
 Do not introduce a proprietary asset score, risk score, ranking, classification engine, Buy/Watch/Avoid label or personalised recommendation as part of the agreed scope. Comparison should present sourced facts and make differences understandable. Any future scoring or recommendation feature requires a separate product decision and a documented methodology.
 
+Implemented Compare behaviour (December 9, 2026; pending review):
+- One underlying asset at a time, up to four of its Solana products. Each asset's picks are kept separately in this browser, so switching assets keeps them. Duplicates are prevented and the limit is explained when reached.
+- Assets, products and rows come from the catalogue and live data. No asset is hard-coded in the comparison logic. An asset with no Solana products, or only one, is explained rather than compared artificially. For an asset without live CoinGecko data, the market and venue rows collapse into one "Not available" row.
+- Cell states are distinct: Not provided (the source returned nothing), Not available (cannot be shown for this product), Not checked (not reviewed by Gekko Studio), Stale, Unavailable from source (the request failed), and Mismatch (identity check did not match). Each value shows its source: CoinGecko or research.
+- Trading venues come from `/rwas/{id}/tickers`, attributed only by exact CoinGecko token ID. Each market keeps its own volume, spread and 2% depth, with no totals or ranking. No network is claimed for a market, because CoinGecko does not return one. Markets CoinGecko marks stale or anomalous are shown with labels.
+- Product information links to the CoinGecko token page for the verified token ID. Issuer documentation, restrictions and eligibility are "Not checked". Onchain, route and purchase checks are not run, and purchase stays blocked.
+
 ### 6.4 Studio
 
 Purpose: let users create and experiment with portfolio allocations before connecting a wallet or trading.

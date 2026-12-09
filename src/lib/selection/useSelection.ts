@@ -1,12 +1,15 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import { KNOWN_PRODUCT_IDS } from "@/lib/catalogue";
+import { getProductAssetId, KNOWN_PRODUCT_IDS } from "@/lib/catalogue";
 import {
+  addToCompare,
+  countUnknownIds,
   EMPTY_SELECTION,
   parseSelection,
   removeFromSelection,
   toggleSelection,
+  type AddToCompareOutcome,
   type Selection,
   type SelectionList,
 } from "./selection";
@@ -36,6 +39,14 @@ function getSnapshot(): Selection {
 
 function getServerSnapshot(): Selection {
   return EMPTY_SELECTION;
+}
+
+function getUnknownCountSnapshot(): number {
+  return countUnknownIds(readRaw(), KNOWN_PRODUCT_IDS);
+}
+
+function getUnknownCountServerSnapshot(): number {
+  return 0;
 }
 
 function subscribe(onChange: () => void): () => void {
@@ -78,5 +89,19 @@ export function useSelection() {
     write(removeFromSelection(getSnapshot(), list, productId));
   }, []);
 
-  return { selection, toggle, remove };
+  /** Add to Compare with duplicate prevention and the per-asset limit. */
+  const addCompare = useCallback((productId: string): AddToCompareOutcome => {
+    const { selection: next, outcome } = addToCompare(getSnapshot(), productId, getProductAssetId);
+    if (outcome === "added") write(next);
+    return outcome;
+  }, []);
+
+  /** Saved product IDs that are no longer in the catalogue (hidden, not shown as products). */
+  const unknownCount = useSyncExternalStore(
+    subscribe,
+    getUnknownCountSnapshot,
+    getUnknownCountServerSnapshot,
+  );
+
+  return { selection, toggle, remove, addCompare, unknownCount };
 }

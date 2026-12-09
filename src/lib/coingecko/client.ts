@@ -24,8 +24,13 @@ export interface CoinGeckoClientOptions {
   timeoutMs?: number;
 }
 
+export interface RequestOptions {
+  /** Overrides the client timeout for one slow endpoint. */
+  timeoutMs?: number;
+}
+
 export interface CoinGeckoClient {
-  get<T>(path: string, query: Query, parse: (json: unknown) => T): Promise<T>;
+  get<T>(path: string, query: Query, parse: (json: unknown) => T, options?: RequestOptions): Promise<T>;
 }
 
 function buildUrl(path: string, query: Query): string {
@@ -71,10 +76,16 @@ export function createCoinGeckoClient(
 ): CoinGeckoClient {
   const getApiKey = options.getApiKey ?? (() => getCoinGeckoApiKey());
   const fetchImpl = options.fetchImpl ?? fetch;
-  const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+  const clientTimeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
 
   return {
-    async get<T>(path: string, query: Query, parse: (json: unknown) => T): Promise<T> {
+    async get<T>(
+      path: string,
+      query: Query,
+      parse: (json: unknown) => T,
+      requestOptions: RequestOptions = {},
+    ): Promise<T> {
+      const timeoutMs = requestOptions.timeoutMs ?? clientTimeoutMs;
       let apiKey: string;
       try {
         apiKey = getApiKey();

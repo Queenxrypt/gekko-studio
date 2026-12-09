@@ -1,11 +1,13 @@
 import "server-only";
 
 import { connection } from "next/server";
-import { getCoinMarkets, getRwaDetail } from "@/lib/coingecko/cached";
+import { getCoinMarkets, getRwaDetail, getRwaTickers } from "@/lib/coingecko/cached";
 import { TOKENISED_PRODUCTS, UNDERLYING_ASSETS } from "./catalogue";
-import type { AssetLiveSummary, AssetLiveView } from "./live-types";
+import type { AssetLiveSummary, AssetLiveView, AssetVenueView } from "./live-types";
 import { summariseLiveView, type LastGood } from "./mapping-check";
 import { createLiveService } from "./live-service";
+import { createVenueService } from "./venue-service";
+import type { VenueLastGood } from "./venues";
 
 /**
  * Server-only entry point for live CoinGecko data. Client components must
@@ -44,4 +46,25 @@ export async function getLiveSummaries(): Promise<Record<string, AssetLiveSummar
     }),
   );
   return Object.fromEntries(entries);
+}
+
+const venueLastGood = new Map<string, VenueLastGood>();
+
+const getAssetVenueViewFor = createVenueService({
+  getRwaTickers,
+  now: () => Date.now(),
+  lastGood: venueLastGood,
+});
+
+/** Live view plus trading venues for one asset (used by Compare). */
+export async function getAssetCompareData(
+  assetId: string,
+): Promise<{ live: AssetLiveView; venues: AssetVenueView }> {
+  await connection();
+  const asset = UNDERLYING_ASSETS.find((a) => a.id === assetId);
+  if (!asset) return { live: { state: "not-integrated" }, venues: { state: "not-integrated" } };
+  const products = TOKENISED_PRODUCTS.filter((p) => p.assetId === asset.id);
+  const live = await getAssetLiveViewFor(asset, products);
+  const venues = await getAssetVenueViewFor(asset, live);
+  return { live, venues };
 }

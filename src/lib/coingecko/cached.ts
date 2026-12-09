@@ -3,7 +3,7 @@ import "server-only";
 import { cacheLife } from "next/cache";
 import { createCoinGeckoClient } from "./client";
 import { toFailure, type Fetched } from "./errors";
-import { fetchCoinMarkets, fetchRwaDetail } from "./rwa";
+import { fetchCoinMarkets, fetchRwaDetail, fetchRwaTickers, type RwaTickers } from "./rwa";
 import type { CoinMarket, RwaDetail } from "./validate";
 
 /**
@@ -50,6 +50,20 @@ export async function getCoinMarkets(coinIds: readonly string[]): Promise<Fetche
     cacheLife(FAILURE_LIFE);
     const failure = toFailure(error);
     console.warn(`[coingecko] /coins/markets failed: ${failure.kind} ${failure.status ?? ""}`);
+    return { ok: false, failure, failedAt: new Date().toISOString() };
+  }
+}
+
+export async function getRwaTickers(rwaId: string): Promise<Fetched<RwaTickers>> {
+  "use cache";
+  try {
+    const data = await fetchRwaTickers(createCoinGeckoClient(), rwaId);
+    cacheLife(SUCCESS_LIFE);
+    return { ok: true, data, fetchedAt: new Date().toISOString() };
+  } catch (error) {
+    cacheLife(FAILURE_LIFE);
+    const failure = toFailure(error);
+    console.warn(`[coingecko] /rwas/${rwaId}/tickers failed: ${failure.kind} ${failure.status ?? ""}`);
     return { ok: false, failure, failedAt: new Date().toISOString() };
   }
 }
