@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/*
+ * Gekko Studio design tokens (M0b).
+ * Palette approved by the user on 2026-12-09:
+ *   cherry #BE2243 (dominant brand), blush #F6B7C8 (support),
+ *   butter #FFEDA8 (secondary accent), ivory #FFF8EF (background),
+ *   ink #211D1D (near-black, type), stone #FDF6ED (warm surface).
+ * ink-muted is a tint of ink for secondary text (7:1 on ivory).
+ * cherry-deep is a darker cherry for hover/pressed states only.
+ */
+@theme {
+  --color-cherry: #be2243;
+  --color-cherry-deep: #9a1a35;
+  --color-blush: #f6b7c8;
+  --color-butter: #ffeda8;
+  --color-ivory: #fff8ef;
+  --color-ink: #211d1d;
+  --color-ink-muted: #5c5252;
+  --color-stone: #fdf6ed;
+  --color-line: #e9dcd0;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, monospace;
+
+  --radius-card: 1.75rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Below lg the bottom navigation is fixed: keep focused or scrolled-to
+     elements clear of it. */
+  @media (width < 64rem) {
+    html {
+      scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  ::selection {
+    background-color: var(--color-butter);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-cherry);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}

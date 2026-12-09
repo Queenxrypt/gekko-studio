@@ -1,0 +1,54 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it, vi } from "vitest";
+
+// `server-only` throws outside the react-server environment. Next.js enforces
+// it at build time. Unit tests run in plain Node, so it is stubbed here.
+vi.mock("server-only", () => ({}));
+
+import { getCoinGeckoApiKey, MissingServerEnvError } from "./server";
+
+// Test fixture only: not a real key.
+const FAKE_KEY = "test-fixture-not-a-real-key";
+
+describe("getCoinGeckoApiKey", () => {
+  it("returns the configured key", () => {
+    expect(getCoinGeckoApiKey({ COINGECKO_API_KEY: FAKE_KEY })).toBe(FAKE_KEY);
+  });
+
+  it("trims surrounding whitespace", () => {
+    expect(getCoinGeckoApiKey({ COINGECKO_API_KEY: `  ${FAKE_KEY}\n` })).toBe(FAKE_KEY);
+  });
+
+  it("throws a typed error naming the variable when missing", () => {
+    expect(() => getCoinGeckoApiKey({})).toThrow(MissingServerEnvError);
+    try {
+      getCoinGeckoApiKey({});
+    } catch (error) {
+      expect(error).toBeInstanceOf(MissingServerEnvError);
+      expect((error as MissingServerEnvError).variable).toBe("COINGECKO_API_KEY");
+      expect((error as Error).message).toContain("COINGECKO_API_KEY");
+    }
+  });
+
+  it("treats an empty or whitespace-only value as missing", () => {
+    expect(() => getCoinGeckoApiKey({ COINGECKO_API_KEY: "" })).toThrow(MissingServerEnvError);
+    expect(() => getCoinGeckoApiKey({ COINGECKO_API_KEY: "   " })).toThrow(MissingServerEnvError);
+  });
+
+  it("does not read the environment at import time", async () => {
+    // Importing must not throw even when the key is absent.
+    await expect(import("./server")).resolves.toBeDefined();
+  });
+});
+
+describe("server.ts module guard", () => {
+  it("imports server-only before any other code", () => {
+    const source = readFileSync(fileURLToPath(new URL("./server.ts", import.meta.url)), "utf8");
+    const firstStatement = source
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .find((line) => line !== "" && !line.startsWith("//") && !line.startsWith("/*") && !line.startsWith("*"));
+    expect(firstStatement).toBe('import "server-only";');
+  });
+});

@@ -1,0 +1,367 @@
+# Gekko Studio
+
+## Product specification
+
+**Hackathon:** CoinGecko API x Superteam.fun Long Tail 2026\
+**Product:** Gekko Studio\
+**Category:** Consumer-facing tokenised real-world asset marketplace and interactive investment Studio\
+**Network focus:** Solana\
+**Core data provider:** CoinGecko API\
+**Document status:** Source of truth for agreed product behaviour and scope
+
+---
+
+## 1. Product overview
+
+Gekko Studio brings tokenised real-world assets into one place. People can discover familiar underlying assets, understand the tokenised products and issuers associated with them, compare those products, build and experiment with portfolio allocations in an interactive Studio, preview individual purchases, and track holdings in a connected Solana wallet.
+
+The product combines two connected experiences:
+
+- **Marketplace:** discovery, research and comparison of tokenised real-world asset products.
+- **Studio:** an interactive workspace for creating, adjusting and comparing portfolio allocations before deciding whether to act.
+
+Trade and Portfolio connect research and planning to supported Solana assets and a user's wallet. The core discovery, comparison and Studio experience must remain useful without wallet connection.
+
+Gekko Studio does not issue assets, custody funds, provide legal or investment advice, or imply that every listed product can be purchased by every user.
+
+## 2. Problem and product opportunity
+
+Tokenised exposure to familiar real-world assets is spread across issuers, networks, products and trading venues. One underlying asset can have multiple tokenised representations with different issuers, market conditions, liquidity, legal structures, transfer rules and restrictions. Users have to assemble this picture themselves.
+
+Gekko Studio starts with the familiar underlying asset, then helps users understand the different tokenised products associated with it. It brings research, comparison, portfolio experimentation and a carefully gated path to a supported Solana purchase into one coherent experience.
+
+Competitor overlap is not a reason to remove a useful feature. Study existing products to understand user expectations and identify ways to improve quality, clarity and usefulness. Do not change direction merely because another product offers a similar capability.
+
+## 3. Target users
+
+### Primary users
+People interested in tokenised real-world assets who want a clear, approachable way to research products, compare issuers and plan exposure.
+
+### Secondary users
+Existing Solana users who hold or want to acquire supported tokenised assets and want to understand their holdings.
+
+### Experience principles
+- Do not assume users already understand crypto, wallets, token standards or market terminology.
+- Let users browse, search, compare and experiment without connecting a wallet.
+- Request wallet connection only for wallet-specific information or a transaction.
+- Explain unfamiliar concepts in context, without overwhelming the interface.
+
+## 4. Product structure
+
+The product has five primary sections. Keep these names and responsibilities consistent throughout navigation, documentation and implementation.
+
+1. **Discover:** explore underlying assets and their tokenised products.
+2. **Compare:** compare products and issuers associated with an underlying asset.
+3. **Studio:** create and experiment with portfolio allocations and scenarios.
+4. **Trade:** review and, where permitted and supported, acquire an individual tokenised product.
+5. **Portfolio:** view actual holdings from a connected Solana wallet.
+
+## 5. Core user journey
+
+1. Discover an underlying asset, for example Apple.
+2. Open its detail view and understand the underlying asset and the tokenised products linked to it.
+3. Compare products from different issuers, networks and venues.
+4. Add selected products to the Studio.
+5. Set a target portfolio value and adjust allocations.
+6. Compare portfolio configurations and inspect issuer/category concentration.
+7. Review a purchase preview for an individual product.
+8. Connect a Solana wallet only when the user chooses a wallet-specific action.
+9. Request a live Jupiter order/quote for a supported candidate.
+10. Permit a transaction only when all technical, market, issuer and user-specific checks pass and the user explicitly approves the transaction.
+11. Refresh actual wallet holdings after a confirmed transaction.
+
+A Studio allocation is a plan, not an onchain basket. A multi-product allocation preview must never be represented as a single atomic purchase. Any acquisition is an individual swap, one product at a time.
+
+## 6. Functional requirements
+
+### 6.1 Discover
+
+Purpose: help users find underlying assets and understand which tokenised products exist.
+
+Requirements:
+- Browse by supported asset category.
+- Search by underlying asset, issuer or tokenised product where the data supports it.
+- Group tokenised products under their underlying asset where the relationship is supported by CoinGecko data or a documented mapping.
+- Show concise asset cards with relevant market context and accurate availability status.
+- Allow users to open details and add products to Compare or Studio.
+- Support broad discovery, with deeper Solana verification for a smaller curated set.
+
+Use distinct states. A product can be:
+- Listed/tracked by CoinGecko.
+- Identified as a tokenised product.
+- Mapped to a Solana mint.
+- On-chain mint verified.
+- Supported by a live Jupiter route.
+- Passed the app's purchase checks.
+
+These states are not interchangeable. Never label a product buyable merely because it appears in CoinGecko or Jupiter data.
+
+### 6.2 Asset and product details
+
+Show fields when the source supports them:
+- Underlying asset identity and category.
+- Tokenised product name and issuer.
+- Network and token address.
+- Tokenised-product market price, market capitalisation, volume and available history.
+- Trading venues/tickers, liquidity, bid-ask spread and available depth.
+- Legal structure, holder rights, redemption terms and restrictions only when confirmed by authoritative issuer documentation.
+- Data source and last-updated context.
+
+Always distinguish the underlying asset from a tokenised product. CoinGecko's tokenised-product price is the market price of that tokenised product. It is not automatically the price of the traditional underlying share, ETF or commodity. If a traditional reference price is shown, it must come from a separate, clearly identified source and be labelled as a reference price.
+
+Do not infer ownership, backing, redemption rights, legal claims, eligibility or regional availability from product names, tickers, market data or token metadata. Mark unavailable or unverified fields clearly.
+
+Actions: add to Compare, add to Studio, view issuer/product information, and proceed to Trade only when the purchase gate allows it.
+
+### 6.3 Compare
+
+Compare products associated with the same underlying asset or a user-selected group. Relevant fields include:
+- Underlying asset.
+- Tokenised product and issuer.
+- Network and token mint.
+- Tokenised-product market price and available market data.
+- Trading venues.
+- Volume, liquidity, spread and depth when supplied.
+- Legal structure, holder rights, redemption and restrictions when verified.
+- Solana mint verification status.
+- Jupiter route status and purchase-check status.
+
+Do not invent missing fields or fill gaps with assumptions. Use clear labels such as `Not available`, `Not verified` and `Not applicable`.
+
+Do not introduce a proprietary asset score, risk score, ranking, classification engine, Buy/Watch/Avoid label or personalised recommendation as part of the agreed scope. Comparison should present sourced facts and make differences understandable. Any future scoring or recommendation feature requires a separate product decision and a documented methodology.
+
+### 6.4 Studio
+
+Purpose: let users create and experiment with portfolio allocations before connecting a wallet or trading.
+
+Requirements:
+- Start with a blank Studio or a clearly labelled example.
+- Add/remove products from Discover or Compare.
+- Set a target portfolio value.
+- Adjust allocation weights with sliders and direct numeric inputs.
+- Update amounts, allocation visualisations and concentration views immediately.
+- Show asset, issuer and category concentration where mappings support it.
+- Support at least two in-session scenarios/configurations so users can compare alternatives. Persistence across devices is not required for the hackathon MVP.
+- Show unallocated remainder when weights total less than 100%.
+- Flag totals above 100% and prevent an invalid purchase preview.
+- Show a purchase preview broken down by individual product.
+
+Default interaction: when a user changes one allocation, proportionally redistribute the remaining allocations to preserve the 100% total. Provide a manual-edit mode for independent weights. Make the behaviour clear and never silently overwrite manual entries.
+
+Historical performance simulations are not required for the initial MVP. If implemented, use comparable historical data, state the period and source, explain limitations, and never imply that simulated performance predicts future returns.
+
+Studio must work without wallet connection. Local browser persistence is acceptable for MVP drafts, with its limitations disclosed. Do not add a database or authentication system without a concrete requirement and approval.
+
+### 6.5 Trade
+
+Purpose: support an individual purchase of a verified and permitted Solana tokenised product.
+
+Requirements:
+- Explain the underlying asset, tokenised product and issuer before a transaction.
+- Show documented restrictions and unknowns.
+- Require wallet connection only when proceeding.
+- Verify mint identity, token program and relevant Token-2022 behaviour.
+- Check current token state and active scaled UI multiplier where applicable.
+- Check issuer terms and user eligibility using authoritative information. A self-attestation checkbox may record that the user has read a disclosure, but it cannot establish eligibility.
+- Request a live Jupiter Swap API V2 order for the selected input and output tokens.
+- Display raw amounts correctly converted to user-facing token units, expected output, price impact, route and fees from the actual response.
+- Explain slippage in plain language.
+- Let the connected wallet sign the transaction. Never access private keys or seed phrases.
+- Show truthful states: awaiting approval, submitted, confirmed, failed, rejected or expired as appropriate.
+- Show the transaction signature and explorer link when available.
+
+A live quote or order does not establish that the user is eligible or that the token can be received. Jupiter route availability is only one check. No hardcoded quote or fabricated transaction result is allowed.
+
+A real swap is optional for the hackathon and must never be forced to satisfy a demo. Do not execute a transaction without the user's explicit approval and access to their own wallet. If issuer terms, jurisdiction, token behaviour or market quality cannot be verified, block purchase and explain why. A paper/demo preview must be clearly labelled and must not be confused with a real transaction.
+
+### 6.6 Portfolio
+
+Purpose: show actual holdings from a connected Solana wallet.
+
+Requirements:
+- Connect/disconnect a Solana wallet.
+- Retrieve wallet balances from a supported data source and verify the displayed amounts.
+- Show token, quantity, value and price movement where available.
+- Map holdings to underlying assets, issuers and categories only when the mapping is supported.
+- Distinguish actual wallet holdings from planned Studio allocations.
+- Show unpriced, unsupported or unmapped holdings honestly.
+- Do not fabricate cost basis, realised/unrealised PnL or historical performance.
+
+CoinGecko Analyst wallet endpoints support Solana and may enrich balances with value and market information. Validate the response and token amount semantics before using it as the sole source of truth. Token-2022 Scaled UI Amount balances require special care. RPC `jsonParsed.uiAmountString` has been observed to apply the multiplier, while transaction pre/post token balance fields may not. Verify this behaviour against current official Solana/Token-2022 documentation and live responses before relying on it.
+
+## 7. New-user education
+
+Use progressive disclosure:
+1. Short definitions for wallet, network, liquidity, market cap, swap and slippage.
+2. Contextual explanations for issuer, legal structure, holder rights, ownership versus contractual exposure, redemption and restrictions.
+3. Optional walkthroughs for wallet connection and transaction review.
+
+Use plain language. Do not hide material restrictions in tooltips or bury them below a purchase button.
+
+## 8. CoinGecko API and data requirements
+
+CoinGecko data must be central to discovery, product comparison and market context. Use the Analyst access supplied for this hackathon, not a Demo key configuration.
+
+Official Analyst configuration:
+- Base URL: `https://pro-api.coingecko.com/api/v3`
+- Authentication header: `x-cg-pro-api-key`
+- Environment variable: `COINGECKO_API_KEY`
+- Keep the key server-side only.
+- Analyst access: available free for the hackathon through December 31, 2026, subject to the official access terms (verified in the official Builder Kit). Earlier research reported 500,000 calls and 500 RPM. **Source confirmation required:** these figures were not found in the Builder Kit or the readable part of the live event page during the December 8 audit.
+
+Relevant RWA endpoints, subject to current documentation and actual response validation:
+- `/rwas/list`
+- `/rwas/markets`
+- `/rwas/{id}`
+- `/rwas/{id}/tickers`
+- `/rwas/{id}/market_chart`
+- `/rwas/issuers/list`
+- `/rwas/issuers/{id}`
+
+Use `/rwas/{id}` with the documented token-related parameters when retrieving tokenised product and platform/mint information. Do not assume every record in `/rwas/list` is tokenised. Use `/rwas/markets` and the current API docs to understand the tokenised-market coverage and filters.
+
+RWA market data is not necessarily traditional underlying asset data. Never conflate tokenised product price with underlying reference price.
+
+CoinGecko Analyst also provides Solana wallet/onchain endpoints, including wallet balances and wallet PnL/trades. Evaluate these where useful, but do not add PnL to the product unless reliable cost basis and calculation semantics are established. A wallet endpoint returning a value does not by itself prove a token is eligible or safe to purchase.
+
+All CoinGecko data shown in the interface must have attribution in a visible location close to where the data appears, following the official guide: https://brand.coingecko.com/resources/attribution-guide. Use only the guide's approved wording and links.
+
+CoinGecko price and market data (choose one):
+- `Data provided by CoinGecko`, linked to https://www.coingecko.com
+- `Price data by CoinGecko`, linked to https://www.coingecko.com
+- `Source: CoinGecko`, linked to https://www.coingecko.com
+- `Powered by CoinGecko API`, linked to https://www.coingecko.com/en/api/
+
+Onchain data from GeckoTerminal-sourced `/onchain` endpoints, including wallet and pool data (choose one):
+- `On-chain data provided by GeckoTerminal`, linked to https://www.geckoterminal.com
+- `Powered by GeckoTerminal`, linked to https://www.geckoterminal.com
+- `Source: GeckoTerminal`, linked to https://www.geckoterminal.com
+- `Powered by CoinGecko API`, linked to https://www.coingecko.com/en/api/
+
+If a logo is used, use the official files from the CoinGecko Brand Kit, unmodified, hyperlinked to https://www.coingecko.com or https://www.coingecko.com/en/api, with the text `Data powered by` or `Price data provided by` placed next to it. An optional referral parameter (`?utm_source=<projectname>&utm_medium=referral`) may be appended to the link. Do not remove or obscure attribution, and do not imply partnership with, or endorsement or recommendation of Gekko Studio by, CoinGecko or GeckoTerminal. Re-check the live guide before implementing the attribution component.
+
+## 9. Solana, Token-2022 and Jupiter requirements
+
+### 9.1 Solana integration
+
+Solana must be meaningful in the product through verified Solana token data, wallet connection/holdings and the supported purchase flow. The app must not claim Solana integration merely because it displays a Solana logo.
+
+Network identifier used by CoinGecko onchain endpoints: `solana`. Wrapped SOL mint: `So11111111111111111111111111111111111111112`.
+
+### 9.2 Curated mapping
+
+Maintain a reviewed, version-controlled mapping between CoinGecko RWA product records and Solana mint addresses. Record source, verification date, network, issuer/product identity and verification status. CoinGecko's product association alone is not proof that a mint is correct or tradable.
+
+Apple research identified four Solana mints in the available CoinGecko product data:
+- xStocks AAPLx: `XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp`
+- Ondo AAPLon: `123mYEnRLM2LLYsJW3K6oyYh8uP1fngj732iG638ondo`
+- Backpack AAPL: `AAPLEDt8RpzPgXyhvFzkMBofvFSQw9gpeMCoUdPdLnB8`
+- Securitize AAPL: `3J7XcwApkHKUKnNL6bbrA5pmFhCKZ3RB9VG63aAukBzD`
+
+These are research candidates, not pre-approved purchase options. On-chain verification completed in the feasibility work was focused on Apple. Do not assume other asset mints have been verified.
+
+### 9.3 Token-2022 Scaled UI Amount
+
+**Source confirmation required:** the official Solana Scaled UI Amount documentation could not be retrieved during the December 8 audit (HTTP 429). The details in this section come from earlier feasibility research and must be rechecked against current official Solana/Token-2022 documentation and live responses before implementation.
+
+All four researched Apple mints use Token-2022 and the Scaled UI Amount extension. The active multiplier depends on the Solana Clock sysvar and `newMultiplierEffectiveTimestamp`. Read mint account and Clock at a consistent slot, ideally through `getMultipleAccounts`.
+
+Use the active multiplier, not a stale multiplier. Keep raw token amounts as `bigint` or decimal strings. Avoid JavaScript floating-point arithmetic for token quantities. Use official Token-2022 helpers where possible and write tests for raw-to-UI and UI-to-raw conversions.
+
+Jupiter `inAmount`, `outAmount` and `otherAmountThreshold` are raw base units. Convert them using the mint's active multiplier and decimals for display. Do not assume transaction balance metadata applies the scaled UI multiplier.
+
+xStocks multiplier changes may occur around the effective timestamp associated with corporate actions. The reported research identified a provisional 30-minute caution window around the effective time. Treat that window as a research warning requiring current issuer/program verification, not as a universal protocol rule unless validated from current authoritative documentation.
+
+### 9.4 Jupiter
+
+Use the current Jupiter Swap API V2 endpoints and current documentation. Verified in Jupiter's documentation on December 8, 2026:
+- Base URL: `https://api.jup.ag/swap/v2`
+- `GET /swap/v2/order`
+- `POST /swap/v2/execute`, which executes a signed transaction obtained from `/order`
+
+`/order` returns an order/quote and transaction payload. The wallet signs. `/execute` submits the signed transaction and returns execution status, so the app does not need to broadcast the signed transaction through its own RPC unless the current documented flow requires it. Validate the current request/response schema, response fields and status values before implementation.
+
+Authentication (verified in Jupiter's documentation): an API key from https://developers.jup.ag/portal is passed in the `x-api-key` header. Jupiter documents that quotes also work without a key, at a lower keyless rate limit. Gekko Studio stores the key as the server-only `JUPITER_API_KEY` and sends authenticated Jupiter requests through a minimal server route. The key must never appear in browser code, a `NEXT_PUBLIC_*` variable, logs or client bundles. The documentation reviewed did not describe a browser-safe key type or browser CORS behaviour. Do not design around either unless current Jupiter documentation explicitly describes it.
+
+A Jupiter route, token registry status, organic score or liquidity field is a signal, not a complete purchase approval. A quote does not prove the recipient can hold the token.
+
+### 9.5 Solana RPC
+
+RPC is needed for mint account/extension checks, Clock sysvar, active multiplier and reliable token balance verification. Use a provider URL stored in a server-only environment variable. Do not assume a public RPC is always reliable based on one rate-limit response. Evaluate a provider and test the exact methods required before selecting it.
+
+Transaction submission goes through Jupiter `/execute` (§9.4). RPC is still needed for onchain reads and post-transaction balance refresh.
+
+## 10. Purchase gate
+
+Purchase availability is a gated, evidence-based state. Keep the following checks distinct and expose the result/reason to the user.
+
+- **G1, mint identity:** curated mapping matches the intended CoinGecko product and issuer, and the on-chain mint identity is verified.
+- **G2, token behaviour:** token program and relevant extensions are inspected, including transfer hook, permanent delegate, pause/freeze/default-account state, confidential transfer and scaled UI amount behaviour where present.
+- **G3, live token state:** current mint/account state and active multiplier are checked at the time of the attempted purchase. User/account-specific restrictions are not assumed away.
+- **G4, issuer terms and user eligibility:** authoritative issuer terms and jurisdictional restrictions are available and the user meets them. Unknown terms fail closed. Self-attestation cannot establish eligibility.
+- **G5, market quality:** live liquidity, venue, quote quality and relevant market data meet documented thresholds. Any numeric thresholds remain provisional until tested and explicitly approved.
+- **G6, live order quality:** a fresh Jupiter order for the selected size has plausible output, acceptable impact/slippage and a valid route. A quote with zero output, nonsensical impact or stale/failed response fails.
+
+All applicable checks must pass before enabling a real transaction. G1-G6 are pre-transaction checks. After signing/execution, separately verify the execution response/signature and reread the wallet balance. Transaction confirmation is not a pre-purchase gate.
+
+Jupiter verification flags and liquidity do not approve a purchase by themselves. Unknown issuer terms or unknown user eligibility must block purchase while still allowing discovery and comparison.
+
+Research status from December 8, 2026: for the jurisdiction evaluated in the feasibility research, the available issuer documentation did not establish that any researched Apple Solana product was eligible. That jurisdiction appeared as non-serviceable in the Backed/xStocks restricted-country material. Ondo terms require further authoritative confirmation, Backpack documentation referred to eligible users in supported regions, and Securitize eligibility remained unverified. Issuer restrictions are jurisdiction-specific: do not present any of these Apple products as purchasable for any user whose jurisdiction has not been checked against current official issuer terms. Recheck official issuer sources before any future eligibility decision.
+
+## 11. Asset coverage and MVP depth
+
+Broad discovery can cover a useful selection of underlying assets, while deeper Solana mint verification and purchase checks remain limited to a smaller curated set.
+
+Research coverage found examples including Apple, NVIDIA, Tesla, SPDR S&P 500 ETF and Gold. Reported CoinGecko RWA product counts and mint availability are snapshots from the December 8 research, not permanent facts. Re-fetch current data before displaying counts or building the final curated list.
+
+Apple was the first detailed Solana feasibility case. Do not treat the four Apple mints as purchase-approved. Do not claim equivalent verification for NVIDIA, Tesla, Gold or other assets without repeating the research.
+
+## 12. Non-goals and explicit exclusions
+
+For this hackathon MVP, do not build:
+- Token issuance or asset creation.
+- Custody, private-key management or seed phrase handling.
+- Onchain vaults or atomic multi-asset baskets.
+- Automated rebalancing or discretionary trading.
+- Multi-chain execution.
+- A proprietary asset score, risk score, recommendation engine or Buy/Watch/Avoid classifier.
+- AI-generated investment advice.
+- Cost basis or PnL unless the data and calculation are proven reliable and separately approved.
+- A database, user authentication or cross-device sync without a concrete requirement.
+
+## 13. Visual identity and interaction direction
+
+The visual direction was selected from the reference boards and the four colour options reviewed together. Preserve the selected third direction.
+
+### Selected palette direction
+- Cherry red/coral as the dominant brand colour.
+- Pale pink/blush as a supporting colour.
+- Butter yellow as a secondary accent and character detail.
+- Warm ivory as a light background/surface colour.
+- Near-black for contrast, typography and dark surfaces.
+
+Do not replace this with generic deep-charcoal/warm-white/electric-lime, purple/violet, or another unapproved palette. Exact hex values should be sampled from the approved reference/brand board or proposed for review. Do not invent a final hex palette without checking the reference.
+
+### Art direction
+- Distinctive, expressive, cinematic 3D gecko mascot with a recognisable silhouette.
+- The mascot should feel art-directed and characterful, not generic 3D clip art.
+- Editorial compositions, oversized expressive typography, playful labels/annotations, layered elements and asymmetrical grids.
+- Use cards and rounded elements selectively. Avoid a generic rounded-card dashboard or default shadcn look.
+- Avoid generic gradients and glassmorphism.
+- Maintain strong hierarchy, spacing, legibility and purposeful interaction.
+- Use the mascot in appropriate onboarding, empty states and feedback. Do not gamify financial decisions or make purchase approval feel like a game.
+- The product must work well on desktop and mobile.
+
+The user supplied visual references and selected the third of four proposed colour directions. Do not ask the user to choose a new palette or restart the visual direction unless they explicitly request it.
+
+## 14. Product decisions and unresolved implementation questions
+
+These are implementation questions, not permission to change product scope:
+- Confirm the best current Solana wallet connection library against current docs and browser support.
+- Select and test an RPC provider for the required read methods. Helius was suggested during research but not yet confirmed as selected.
+- Confirm the minimal server route for Jupiter requests (`x-api-key`, server-only `JUPITER_API_KEY`) and whether keyless or keyed rate limits are sufficient for the demo.
+- Confirm accepted input asset(s) for the first live order. The screen concept includes SOL or USDC, but the initial implementation must follow verified route support rather than assume both.
+- Confirm current CoinGecko Analyst response fields and endpoint access with the issued hackathon key.
+- Confirm the exact legal/issuer eligibility evidence before enabling any real purchase.
+
+Do not block discovery, comparison, Studio or the initial application scaffold on unresolved purchase execution details. Do block any claim that a product is purchasable until the relevant checks pass.

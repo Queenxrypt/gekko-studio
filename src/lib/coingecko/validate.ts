@@ -1,0 +1,155 @@
+/**
+ * Runtime validation of CoinGecko responses into application-owned types.
+ * Only fields the app uses are read. Shapes follow the official OpenAPI docs
+ * and were checked against live Analyst responses on 2026-12-09:
+ * - GET /rwas/{id}?tokens=true   (https://docs.coingecko.com/reference/rwas-id)
+ * - GET /coins/markets           (https://docs.coingecko.com/reference/coins-markets)
+ *
+ * Validators throw MalformedResponseError when a required field is missing or
+ * has the wrong type. Optional numeric fields become null, never 0.
+ */
+
+export class MalformedResponseError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "MalformedResponseError";
+  }
+}
+
+type JsonRecord = Record<string, unknown>;
+
+function isRecord(value: unknown): value is JsonRecord {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function requireString(record: JsonRecord, field: string, where: string): string {
+  const value = record[field];
+  if (typeof value !== "string" || value === "") {
+    throw new MalformedResponseError(`${where}: "${field}" must be a non-empty string`);
+  }
+  return value;
+}
+
+function optionalString(record: JsonRecord, field: string): string | null {
+  const value = record[field];
+  return typeof value === "string" && value !== "" ? value : null;
+}
+
+function optionalNumber(record: JsonRecord, field: string): number | null {
+  const value = record[field];
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function optionalTimestamp(record: JsonRecord, field: string): string | null {
+  const value = optionalString(record, field);
+  return value !== null && !Number.isNaN(Date.parse(value)) ? value : null;
+}
+
+// ---------- /rwas/{id}?tokens=true ----------
+
+export interface RwaToken {
+  /** CoinGecko token ID; also a coin ID usable with /coins endpoints. */
+  id: string;
+  symbol: string;
+  name: string;
+  /** Asset platform ID -> contract address, exactly as returned. */
+  platforms: Record<string, string>;
+  issuer: { id: string; name: string } | null;
+}
+
+export interface RwaDetail {
+  id: string;
+  symbol: string;
+  name: string;
+  assetType: string;
+  lastUpdated: string | null;
+  tokens: RwaToken[];
+  /** Token entries dropped because they lacked required fields. */
+  invalidTokenCount: number;
+}
+
+function parseRwaToken(value: unknown): RwaToken | null {
+  if (!isRecord(value)) return null;
+  const id = optionalString(value, "id");
+  const symbol = optionalString(value, "symbol");
+  const name = optionalString(value, "name");
+  if (!id || !symbol || !name) return null;
+
+  const platforms: Record<string, string> = {};
+  if (isRecord(value.platforms)) {
+    for (const [platform, address] of Object.entries(value.platforms)) {
+      if (typeof address === "string" && address !== "") platforms[platform] = address;
+    }
+  }
+
+  let issuer: RwaToken["issuer"] = null;
+  if (isRecord(value.issuer_details)) {
+    const issuerId = optionalString(value.issuer_details, "id");
+    const issuerName = optionalString(value.issuer_details, "name");
+    if (issuerId && issuerName) issuer = { id: issuerId, name: issuerName };
+  }
+
+  return { id, symbol, name, platforms, issuer };
+}
+
+export function parseRwaDetail(json: unknown): RwaDetail {
+  if (!isRecord(json)) throw new MalformedResponseError("RWA detail: expected an object");
+  const where = "RWA detail";
+  if (!Array.isArray(json.tokens)) {
+    throw new MalformedResponseError(`${where}: "tokens" must be an array (request tokens=true)`);
+  }
+  const tokens: RwaToken[] = [];
+  let invalidTokenCount = 0;
+  for (const raw of json.tokens) {
+    const token = parseRwaToken(raw);
+    if (token) tokens.push(token);
+    else invalidTokenCount += 1;
+  }
+  return {
+    id: requireString(json, "id", where),
+    symbol: requireString(json, "symbol", where),
+    name: requireString(json, "name", where),
+    assetType: requireString(json, "asset_type", where),
+    lastUpdated: optionalTimestamp(json, "last_updated"),
+    tokens,
+    invalidTokenCount,
+  };
+}
+
+// ---------- /coins/markets ----------
+
+/** Per-token market snapshot in USD. Covers the token on every network CoinGecko tracks. */
+export interface CoinMarket {
+  id: string;
+  symbol: string;
+  name: string;
+  currentPrice: number | null;
+  marketCap: number | null;
+  totalVolume: number | null;
+  high24h: number | null;
+  low24h: number | null;
+  priceChangePercentage24h: number | null;
+  lastUpdated: string | null;
+}
+
+export function parseCoinMarkets(json: unknown): CoinMarket[] {
+  if (!Array.isArray(json)) throw new MalformedResponseError("Coin markets: expected an array");
+  return json.map((item, index) => {
+    if (!isRecord(item)) {
+      throw new MalformedResponseError(`Coin markets[${index}]: expected an object`);
+    }
+    const where = `Coin markets[${index}]`;
+    return {
+      id: requireString(item, "id", where),
+      symbol: requireString(item, "symbol", where),
+      name: requireString(item, "name", where),
+      currentPrice: optionalNumber(item, "current_price"),
+      marketCap: optionalNumber(item, "market_cap"),
+      totalVolume: optionalNumber(item, "total_volume"),
+      high24h: optionalNumber(item, "high_24h"),
+      low24h: optionalNumber(item, "low_24h"),
+      priceChangePercentage24h: optionalNumber(item, "price_change_percentage_24h"),
+      lastUpdated: optionalTimestamp(item, "last_updated"),
+    };
+  });
+}

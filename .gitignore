@@ -1,0 +1,48 @@
+# Environment files and secrets
+# .env is the project's local environment file. Never commit it.
+.env
+.env.*
+!.env.example
+*.pem
+
+# Local-only process files (not for the public repository)
+CLAUDE_ALIGNMENT_AUDIT_PROMPT.md
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Next.js / build output
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# Testing
+coverage/
+
+# Deployment
+.vercel
+
+# Logs and debug output
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
