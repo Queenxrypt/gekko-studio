@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { getProductsByIds } from "@/lib/catalogue";
 import type { Plan } from "@/lib/studio/allocation";
 import type { ProductFacts } from "@/lib/studio/breakdown";
@@ -9,7 +10,8 @@ import { CARD, SECTION_TITLE } from "./ui";
 /**
  * A planning preview of the active scenario, broken down by individual
  * product (PRODUCT_SPEC.md §6.4). It is not an order or a basket: there is
- * no buy button, no wallet request and no link to Trade. Token quantities
+ * no buy button and no wallet request. Each line links to that single
+ * product in Trade, where its purchase checks are shown. Token quantities
  * are not estimated, because they would need a live price and route.
  */
 export function PurchasePreview({
@@ -81,6 +83,13 @@ export function PurchasePreview({
                     <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-ink px-2.5 py-0.5 text-xs font-semibold">
                       <span aria-hidden="true">■</span> Purchase blocked · checks not run
                     </p>
+                    <Link
+                      href={`/trade?product=${line.productId}`}
+                      className="ml-3 text-xs font-semibold text-cherry underline underline-offset-2"
+                      aria-label={`View ${f?.symbol ?? line.productId} by ${f?.issuer ?? "its issuer"} in Trade`}
+                    >
+                      View in Trade
+                    </Link>
                   </div>
                   <div className="text-left sm:text-right">
                     <p className="font-display text-xl font-bold tabular-nums">

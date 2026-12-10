@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
@@ -18,6 +18,11 @@ const SERVER_ONLY_IMPORTS = [
   "@/lib/catalogue/venue-service",
   "@/components/compare/LiveCompare",
   "@/lib/env/server",
+  "@/lib/solana/rpc",
+  "@/lib/jupiter/client",
+  "@/lib/trade/service",
+  "@/lib/trade/trade.server",
+  "@/components/trade/LiveTrade",
 ];
 
 function sourceFiles(dir: string): string[] {
@@ -52,9 +57,33 @@ describe("client/server boundary", () => {
       "lib/catalogue/live-service.ts",
       "lib/catalogue/venue-service.ts",
       "lib/env/server.ts",
+      "lib/solana/rpc.ts",
+      "lib/jupiter/client.ts",
+      "lib/trade/service.ts",
+      "lib/trade/trade.server.ts",
+      "app/api/trade/respond.ts",
     ]) {
       const first = readFileSync(join(SRC, rel), "utf8").split("\n").find((l) => l.trim() !== "");
       expect(first, rel).toBe('import "server-only";');
+    }
+  });
+
+  it("no application file imports test fixtures", () => {
+    for (const file of sourceFiles(SRC)) {
+      if (/test-fixtures\.ts$/.test(file)) continue;
+      expect(readFileSync(file, "utf8"), file).not.toMatch(/from ["'][^"']*test-fixtures["']/);
+    }
+  });
+
+  it("the app never registers a wallet itself; wallets come only from the user's browser", () => {
+    // Real wallet extensions announce themselves with wallet-standard:register-wallet. The app only
+    // listens for that event (lib/wallet/standard.ts) and contains no wallet of its own.
+    for (const file of sourceFiles(SRC)) {
+      const text = readFileSync(file, "utf8");
+      const rel = relative(SRC, file).split("\\").join("/");
+      expect(text, rel).not.toMatch(/Test Wallet|__fakeWallet|fakeWalletMode/);
+      expect(text, rel).not.toMatch(/dispatchEvent\(\s*new CustomEvent\(\s*["']wallet-standard:register-wallet/);
+      if (rel !== "lib/wallet/standard.ts") expect(text, rel).not.toContain("wallet-standard:register-wallet");
     }
   });
 });

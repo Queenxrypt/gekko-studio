@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CoinGeckoAttribution } from "@/components/attribution/CoinGeckoAttribution";
 import { getProductStatuses } from "@/lib/catalogue/discover";
 import { describeFailure, type MarketView, type ProductLiveContext } from "@/lib/catalogue/live-types";
@@ -108,7 +109,10 @@ export function ProductCard({
       <footer className="mt-7 flex flex-col gap-4 border-t border-line pt-6">
         <SelectionActions productId={product.id} productLabel={label} assetName={assetName} />
         <p className="text-sm font-semibold text-ink-muted">
-          Purchase blocked: required checks have not run.
+          Purchase blocked: required checks have not run.{" "}
+          <Link href={`/trade?product=${product.id}`} className="text-cherry underline underline-offset-2">
+            See the purchase checks and a live quote in Trade
+          </Link>
         </p>
       </footer>
     </article>

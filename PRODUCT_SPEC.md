@@ -192,6 +192,15 @@ A live quote or order does not establish that the user is eligible or that the t
 
 A real swap is optional for the hackathon and must never be forced to satisfy a demo. Do not execute a transaction without the user's explicit approval and access to their own wallet. If issuer terms, jurisdiction, token behaviour or market quality cannot be verified, block purchase and explain why. A paper/demo preview must be clearly labelled and must not be confused with a real transaction.
 
+Implemented Trade behaviour (December 10, 2026; pending review):
+- Product picker lists every catalogue product, grouped by underlying asset, each marked "Purchase blocked". Discover, Compare and the Studio preview link to a single product in Trade.
+- Product identity: issuer, underlying asset (and that the token is not the asset), mint, token program, decimals and active Scaled UI multiplier, read onchain with the Clock in one `getMultipleAccounts` call. CoinGecko attribution sits beside the listing data.
+- "Four separate questions": listed, route, purchase checks, executable.
+- Input SOL or USDC; amount validation as in §6.5; balance shown and enforced only when read from the network. Quotes use Jupiter `/order` without a taker (no transaction), refresh every 20 s while visible, and are labelled expired after 30 s (app-side limit; Jupiter documents no quote lifetime). Output and minimum use the product's decimals and active multiplier. Live route support differs by product: on December 10, 2026 Ondo AAPLon quoted for USDC only.
+- G1-G6 are evaluated in `src/lib/trade/gate.ts` with a purchase policy that approves nothing (no reviewed mapping, no accepted issuer control, no market or price-impact threshold, no verified eligibility). G4 cannot pass. All four Apple products are therefore blocked. Live findings: Securitize AAPL fails G2/G3 (default account state frozen) and G6 (Jupiter priceImpact -100).
+- Wallet Standard connection on explicit request only; rejected, failed, no-account and wrong-network states; disconnect.
+- The order/review/sign/execute/confirm flow is implemented behind the gate (server-enforced on `/api/trade/order` and `/api/trade/execute`) and unit-tested with test doubles. It has not been exercised against a real wallet or the live `/execute` endpoint, because no product passes the checks and no real swap was authorised.
+
 ### 6.6 Portfolio
 
 Purpose: show actual holdings from a connected Solana wallet.
@@ -280,7 +289,7 @@ These are research candidates, not pre-approved purchase options. On-chain verif
 
 ### 9.3 Token-2022 Scaled UI Amount
 
-**Source confirmation required:** the official Solana Scaled UI Amount documentation could not be retrieved during the December 8 audit (HTTP 429). The details in this section come from earlier feasibility research and must be rechecked against current official Solana/Token-2022 documentation and live responses before implementation.
+**Source confirmation required:** the official Solana Scaled UI Amount documentation could not be retrieved during the December 8 audit (HTTP 429), nor on December 10. On December 10 the multiplier selection (`unix_timestamp >= new_multiplier_effective_timestamp`) and the truncating conversions were read from the Token-2022 program source (`solana-program/token-2022`, `interface/src/extension/scaled_ui_amount/mod.rs`), and the extension fields were confirmed in live jsonParsed RPC responses for all four Apple mints. The details in this section come from earlier feasibility research and must be rechecked against current official Solana/Token-2022 documentation and live responses before implementation.
 
 All four researched Apple mints use Token-2022 and the Scaled UI Amount extension. The active multiplier depends on the Solana Clock sysvar and `newMultiplierEffectiveTimestamp`. Read mint account and Clock at a consistent slot, ideally through `getMultipleAccounts`.
 

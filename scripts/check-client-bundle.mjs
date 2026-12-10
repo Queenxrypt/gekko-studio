@@ -24,6 +24,13 @@ export const FORBIDDEN_MARKERS = [
   "pro-api.coingecko.com",
   "JUPITER_API_KEY",
   "SOLANA_RPC_URL",
+  // Jupiter is called only from server routes (the key, when set, travels in x-api-key).
+  "api.jup.ag",
+  "x-api-key",
+  // Test-only wallet markers: browser tests inject a fake wallet; it must never ship.
+  "Test Wallet (fixture)",
+  "__fakeWallet",
+  "fakeWalletMode",
 ];
 
 export const SECRET_ENV_VARS = ["COINGECKO_API_KEY", "JUPITER_API_KEY", "SOLANA_RPC_URL"];

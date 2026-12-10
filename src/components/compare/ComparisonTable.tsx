@@ -100,11 +100,16 @@ export function ComparisonTable({
                         Remove
                       </button>
                     </div>
-                    {inStudio ? (
-                      <Link href="/studio" className="mt-2 inline-block text-xs font-semibold text-cherry underline underline-offset-2">
-                        Open Studio
+                    <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold">
+                      {inStudio ? (
+                        <Link href="/studio" className="text-cherry underline underline-offset-2">
+                          Open Studio
+                        </Link>
+                      ) : null}
+                      <Link href={`/trade?product=${p.id}`} className="text-cherry underline underline-offset-2" aria-label={`View ${label} in Trade`}>
+                        View in Trade
                       </Link>
-                    ) : null}
+                    </p>
                   </th>
                 );
               })}

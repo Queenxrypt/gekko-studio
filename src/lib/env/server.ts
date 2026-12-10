@@ -34,3 +34,20 @@ function readRequired(variable: string, env: Env): string {
 export function getCoinGeckoApiKey(env: Env = process.env): string {
   return readRequired("COINGECKO_API_KEY", env);
 }
+
+/** Solana RPC endpoint (may embed a provider key). Server-side only, never logged. */
+export function getSolanaRpcUrl(env: Env = process.env): string {
+  const value = readRequired("SOLANA_RPC_URL", env);
+  if (!/^https:\/\//.test(value)) throw new MissingServerEnvError("SOLANA_RPC_URL");
+  return value;
+}
+
+/**
+ * Jupiter API key, sent as `x-api-key`. Optional: Jupiter documents keyless
+ * requests at a lower rate limit, so an empty value returns null.
+ */
+export function getJupiterApiKey(env: Env = process.env): string | null {
+  const raw = env.JUPITER_API_KEY;
+  const value = typeof raw === "string" ? raw.trim() : "";
+  return value === "" ? null : value;
+}

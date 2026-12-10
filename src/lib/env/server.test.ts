@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 // it at build time. Unit tests run in plain Node, so it is stubbed here.
 vi.mock("server-only", () => ({}));
 
-import { getCoinGeckoApiKey, MissingServerEnvError } from "./server";
+import { getCoinGeckoApiKey, getJupiterApiKey, getSolanaRpcUrl, MissingServerEnvError } from "./server";
 
 // Test fixture only: not a real key.
 const FAKE_KEY = "test-fixture-not-a-real-key";
@@ -50,5 +50,31 @@ describe("server.ts module guard", () => {
       .map((line) => line.trim())
       .find((line) => line !== "" && !line.startsWith("//") && !line.startsWith("/*") && !line.startsWith("*"));
     expect(firstStatement).toBe('import "server-only";');
+  });
+});
+
+describe("getSolanaRpcUrl", () => {
+  it("returns a configured https URL", () => {
+    expect(getSolanaRpcUrl({ SOLANA_RPC_URL: " https://rpc.example.test/path " })).toBe("https://rpc.example.test/path");
+  });
+
+  it("treats a missing or empty value as not configured, with no fallback endpoint", () => {
+    for (const env of [{}, { SOLANA_RPC_URL: "" }, { SOLANA_RPC_URL: "   " }]) {
+      expect(() => getSolanaRpcUrl(env)).toThrow(MissingServerEnvError);
+    }
+  });
+
+  it("rejects a non-https value instead of using it", () => {
+    for (const value of ["http://rpc.example.test", "rpc.example.test", "wss://rpc.example.test", "ftp://x"]) {
+      expect(() => getSolanaRpcUrl({ SOLANA_RPC_URL: value })).toThrow(MissingServerEnvError);
+    }
+  });
+});
+
+describe("getJupiterApiKey", () => {
+  it("is optional: empty means keyless", () => {
+    expect(getJupiterApiKey({})).toBeNull();
+    expect(getJupiterApiKey({ JUPITER_API_KEY: "  " })).toBeNull();
+    expect(getJupiterApiKey({ JUPITER_API_KEY: " k " })).toBe("k");
   });
 });

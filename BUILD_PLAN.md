@@ -179,7 +179,11 @@ Acceptance:
 - Real swap is attempted only with a product that passes all checks, a consenting user and their own funds.
 - If no candidate passes, blocked purchase state is clearly demonstrated. Do not fake success.
 
+Status (December 10, 2026): completed (reviewed and approved December 10, 2026). Trade shows product identity with onchain token state, live Jupiter quotes for USDC or SOL with exact Scaled UI conversion, G1-G6 with reasons, Wallet Standard connection and balances, and a server-gated order/review/sign/execute/confirm flow. No catalogue product passes the checks (G4 cannot pass; no thresholds or mapping reviews are approved), so the blocked state is what is demonstrated, and no swap was executed. The execution path is unit-tested with test doubles only. `SOLANA_RPC_URL` must be set for token checks and balances; no RPC provider is selected yet (testing used Solana's public mainnet endpoint for read-only calls). See `PRODUCT_SPEC.md` §6.5.
+
 ## 9. Milestone 7: Portfolio
+
+Status (December 10, 2026): next milestone. Not started.
 
 Tasks:
 - Display actual wallet holdings and values.

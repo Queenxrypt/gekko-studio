@@ -50,6 +50,12 @@ describe("check-client-bundle", () => {
     expect(findings.map((f) => f.label)).toContain("pro-api.coingecko.com");
   });
 
+  it("flags test-only wallet code if it ever reaches a client bundle", () => {
+    const root = makeBuild({ "static/chunks/a.js": "register({name:'Test Wallet (fixture)'});window.__fakeWalletCalls={}" });
+    const labels = scanFiles(collectClientFiles(root)).findings.map((f) => f.label);
+    expect(labels).toEqual(expect.arrayContaining(["Test Wallet (fixture)", "__fakeWallet"]));
+  });
+
   it("flags a leaked secret value by variable name, without exposing the value", () => {
     const root = makeBuild({ "static/chunks/a.js": `const k="${FAKE_SECRET}"` });
     const { findings } = scanFiles(collectClientFiles(root), {
