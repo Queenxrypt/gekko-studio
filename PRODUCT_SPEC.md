@@ -159,6 +159,17 @@ Historical performance simulations are not required for the initial MVP. If impl
 
 Studio must work without wallet connection. Local browser persistence is acceptable for MVP drafts, with its limitations disclosed. Do not add a database or authentication system without a concrete requirement and approval.
 
+Implemented Studio behaviour (December 10, 2026; pending review):
+- Studio products are the shared Studio selection that Discover and Compare add to. Each is shown with its issuer, underlying asset and Solana mint. Products can be added and removed in Studio.
+- One hypothetical portfolio value in US dollars is shared by both scenarios and validated as typed. Typing it does not deposit or reserve funds.
+- Shares are integer basis points and amounts integer cents, split by largest remainder, so amounts plus the unallocated remainder equal the portfolio value exactly.
+- "Keep 100%" (default) redistributes the other shares in proportion; during one slider gesture the others keep their original proportions. When all other shares are 0%, the remainder is split equally. "Edit separately" changes only the edited share and caps it at what is left of 100%, so totals cannot exceed 100% through editing; a saved total above 100% is flagged, amounts are withheld and the preview is unavailable. Switching to "Keep 100%" when the total is not 100% asks before scaling.
+- A new plan starts with an equal split. Products added later start at 0%, so existing shares are never overwritten. Removing a product redistributes its share in "Keep 100%" and leaves it unallocated in "Edit separately".
+- Concentration by product, underlying asset, issuer and category uses only catalogue fields. Nothing is scored or ranked.
+- Scenario A and Scenario B are kept separately, can hold different products, and are compared side by side with changes in percentage points. The scenario being edited is always named.
+- The purchase preview lists the planned amount per product for the active scenario, labelled as a planning preview, with purchase blocked because checks have not run. No swap, wallet request or Trade link. Token quantities are not estimated.
+- Drafts are stored in this browser only, with that limitation shown on the page.
+
 ### 6.5 Trade
 
 Purpose: support an individual purchase of a verified and permitted Solana tokenised product.

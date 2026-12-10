@@ -1,6 +1,6 @@
 # Gekko Studio
 
-Gekko Studio is a consumer-facing marketplace and interactive investment Studio for tokenised real-world assets, built with a Solana-focused wallet and purchase experience.
+Gekko Studio is a consumer-facing marketplace and interactive portfolio planning Studio for tokenised real-world assets, built with a Solana-focused wallet and purchase experience.
 
 > Status: Hackathon project in development for CoinGecko API x Superteam.fun Long Tail 2026. Features must only be marked complete after implementation and testing.
 
@@ -24,7 +24,7 @@ The selected visual direction uses cherry red/coral, pale pink/blush, butter yel
 
 ## Tech stack
 
-Screens built so far: Discover, asset detail and Compare. Studio, Trade and Portfolio are placeholders.
+Screens built so far: Discover, asset detail, Compare and Studio. Trade and Portfolio are placeholders.
 
 Installed and verified (M0a scaffold):
 - Next.js 16.5.1 (App Router, Turbopack) with React 19.3.1.
@@ -77,6 +77,19 @@ The project uses these variable names as applicable. `.env.example` must contain
 | `JUPITER_API_KEY` | Server only, optional | Jupiter API key from the [Jupiter developer portal](https://developers.jup.ag/portal), sent as the `x-api-key` header from a server route. Jupiter documents keyless quotes at a lower rate limit. |
 
 Never use `COINGECKO_DEMO_API_KEY`. Never put CoinGecko, RPC or Jupiter keys in `NEXT_PUBLIC_*` variables or browser code. Do not commit `.env` or real credentials. `.gitignore` excludes `.env` and all `.env.*` files except `.env.example`.
+
+## Studio
+
+Studio is a planning workspace. It runs entirely in the browser from the curated catalogue, the products the user added and the numbers they type. It calls no API, needs no wallet and does not buy, hold or track anything.
+
+- **Products:** the products added with "Add to Studio" in Discover or Compare, or from Studio's own list. Each shows its issuer, the underlying asset it tracks and its Solana mint.
+- **Portfolio value:** a hypothetical amount in US dollars, validated as typed (empty, zero, negative, malformed, more than 2 decimal places and above $1,000,000,000 are rejected with a reason).
+- **Allocations:** a slider and a percentage field per product. "Keep 100%" (the default) moves the other shares in proportion when one changes; "Edit separately" changes only the edited share, caps it at what is left of 100% and shows the rest as unallocated. Switching back to "Keep 100%" when the total is not 100% asks before scaling. A new plan starts with an equal split; products added later start at 0%.
+- **Concentration:** an interactive breakdown of the active scenario by product, underlying asset, issuer or category, using only catalogue fields.
+- **Scenarios:** Scenario A and Scenario B, each with its own products and shares, compared side by side by product, asset, issuer or category. The change column is B minus A in percentage points.
+- **Purchase preview:** the planned dollar amount for each product, labelled as a planning preview. Every product shows "Purchase blocked · checks not run"; there is no buy button, wallet request or Trade link, and token quantities are not estimated.
+- **Exact maths:** shares are integer basis points and amounts integer cents (`BigInt`), split by largest remainder, so product amounts plus the unallocated part always equal the portfolio value to the cent (`src/lib/studio/`).
+- **Storage:** saved in this browser's `localStorage` only. Not synced across devices, and lost if site data is cleared.
 
 ## How Coingecko API is used
 

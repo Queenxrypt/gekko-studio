@@ -156,6 +156,8 @@ Acceptance:
 - Studio works without wallet connection.
 - Preview clearly separates planned allocation from an actual holding or transaction.
 
+Status (December 10, 2026): implemented, pending review. Studio has a validated hypothetical value, proportional and manual allocation modes, below/exactly/above 100% handling, concentration by product, asset, issuer and category, two scenarios compared side by side, and a per-product purchase preview with purchase blocked. Allocation maths uses integer basis points and cents and is unit-tested. Drafts are stored in this browser only. See `PRODUCT_SPEC.md` §6.4.
+
 ## 8. Milestone 6: wallet, purchase gate and Trade
 
 Tasks:
