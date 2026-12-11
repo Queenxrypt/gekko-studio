@@ -73,7 +73,7 @@ The project uses these variable names as applicable. `.env.example` must contain
 | Variable | Scope | Purpose |
 |---|---|---|
 | `COINGECKO_API_KEY` | Server only | CoinGecko hackathon Analyst API key |
-| `SOLANA_RPC_URL` | Server only | HTTPS Solana mainnet RPC endpoint for Trade's onchain reads. See "Solana RPC configuration" below. No provider has been selected yet, and `.env.example` leaves it empty. |
+| `SOLANA_RPC_URL` | Server only | HTTPS Solana mainnet RPC endpoint for Trade's onchain reads (token state, wallet balances, confirmation) and Portfolio's wallet holdings. See "Solana RPC configuration" below. No provider has been selected yet, and `.env.example` leaves it empty. |
 | `JUPITER_API_KEY` | Server only, optional | Jupiter API key from the [Jupiter developer portal](https://developers.jup.ag/portal), sent as the `x-api-key` header from a server route. Jupiter documents keyless quotes at a lower rate limit. |
 
 Never use `COINGECKO_DEMO_API_KEY`. Never put CoinGecko, RPC or Jupiter keys in `NEXT_PUBLIC_*` variables or browser code. Do not commit `.env` or real credentials. `.gitignore` excludes `.env` and all `.env.*` files except `.env.example`.
@@ -100,7 +100,7 @@ When it is missing, empty or not `https://`, the app treats it as not configured
 
 When the provider cannot be reached, times out, rate-limits (HTTP 429) or returns an error or malformed data, Trade shows a matching plain-language message, and the checks that depend on it stay unresolved. Purchase stays blocked.
 
-Setting `SOLANA_RPC_URL` enables live token state and wallet balances. It does not make any product purchasable, because the other checks still apply (see "Trade").
+Setting `SOLANA_RPC_URL` enables live token state, Trade wallet balances and Portfolio holdings. It does not make any product purchasable, because the other checks still apply (see "Trade").
 
 ## Studio
 

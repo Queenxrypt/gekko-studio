@@ -152,8 +152,3 @@ export function readPortfolioResponse(body: unknown): Portfolio | null {
     allocation: { basis: a.basis as Portfolio["allocation"]["basis"], groups: { asset, issuer, category } },
   };
 }
-
-/** A user-facing message from an error body, or the fallback. */
-export function readPortfolioError(body: unknown, fallback: string): string {
-  return isRec(body) && str(body.message) && body.message !== "" ? body.message.slice(0, 300) : fallback;
-}

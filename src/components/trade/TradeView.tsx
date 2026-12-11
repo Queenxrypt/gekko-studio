@@ -4,9 +4,10 @@ import { useEffect, useReducer, useRef, useState } from "react";
 import { CoinGeckoAttribution } from "@/components/attribution/CoinGeckoAttribution";
 import { CopyButton } from "@/components/asset/CopyButton";
 import { BUTTON, BUTTON_SOLID, CARD, LINK, SECTION_TITLE, Segmented } from "@/components/studio/ui";
+import { apiErrorMessage } from "@/lib/api-error";
 import type { ProductLiveContext } from "@/lib/catalogue/live-types";
 import type { TokenisedProduct, UnderlyingAsset } from "@/lib/catalogue/types";
-import { readBlockedChecks, readMessage, readOrder, readQuoteResponse, readWalletResponse, type WalletBalances } from "@/lib/trade/client-api";
+import { readBlockedChecks, readOrder, readQuoteResponse, readWalletResponse, type WalletBalances } from "@/lib/trade/client-api";
 import { formatRaw } from "@/lib/trade/decimal";
 import { productAmount } from "@/lib/trade/display";
 import { flowReducer, INITIAL_FLOW, isBusy } from "@/lib/trade/flow";
@@ -97,7 +98,7 @@ export function TradeView({
         setBalances(
           data
             ? { owner, status: "ready", data }
-            : { owner, status: "error", message: readMessage(body, "Your balances could not be read.") },
+            : { owner, status: "error", message: apiErrorMessage(res.status, body, "Your balances could not be read.") },
         );
       })
       .catch(() => {
@@ -129,7 +130,7 @@ export function TradeView({
           setLatestTokenState(parsed.tokenState);
           setTokenStateError(parsed.tokenStateError);
         } else {
-          setQuote({ status: "error", key: quoteKey, message: readMessage(body, "The quote could not be read.") });
+          setQuote({ status: "error", key: quoteKey, message: apiErrorMessage(res.status, body, "The quote could not be read.") });
         }
       } catch {
         if (controller.signal.aborted) return;
@@ -195,7 +196,7 @@ export function TradeView({
       if (order) dispatch({ type: "order-received", order, atMs: wallClock(), inputKey });
       else {
         setBlockedChecks(readBlockedChecks(body));
-        dispatch({ type: "order-failed", message: readMessage(body, "A fresh order could not be obtained.") });
+        dispatch({ type: "order-failed", message: apiErrorMessage(res.status, body, "A fresh order could not be obtained.") });
       }
     } catch {
       dispatch({ type: "order-failed", message: "Gekko Studio could not reach its order service." });

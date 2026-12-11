@@ -126,8 +126,3 @@ export function readBlockedChecks(v: unknown): GateCheck[] | null {
   }
   return checks;
 }
-
-/** A user-facing message from an error body, or the fallback. */
-export function readMessage(v: unknown, fallback: string): string {
-  return isRec(v) && typeof v.message === "string" && v.message !== "" ? v.message.slice(0, 300) : fallback;
-}

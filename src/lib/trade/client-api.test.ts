@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readBlockedChecks, readMessage, readQuoteResponse, readWalletResponse } from "./client-api";
+import { readBlockedChecks, readQuoteResponse, readWalletResponse } from "./client-api";
 import { parseJupiterOrder } from "./jupiter";
 import { JUP_QUOTE_SOL_AAPLX, RPC_AAPLX_WITH_CLOCK } from "./test-fixtures";
 import { parseTokenState } from "./token-state";
@@ -31,12 +31,10 @@ describe("readWalletResponse", () => {
   });
 });
 
-describe("readBlockedChecks / readMessage", () => {
+describe("readBlockedChecks", () => {
   it("reads the server's refusal", () => {
     const checks = readBlockedChecks({ ok: false, error: "purchase-blocked", gate: { checks: [{ id: "G4", name: "n", outcome: "unresolved", summary: "s" }] } });
     expect(checks).toEqual([{ id: "G4", name: "n", outcome: "unresolved", summary: "s", evidence: [] }]);
     expect(readBlockedChecks({ error: "other" })).toBeNull();
-    expect(readMessage({ message: "Nope" }, "fallback")).toBe("Nope");
-    expect(readMessage(null, "fallback")).toBe("fallback");
   });
 });

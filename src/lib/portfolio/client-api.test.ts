@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildPortfolio } from "./model";
-import { readPortfolioError, readPortfolioResponse } from "./client-api";
+import { readPortfolioResponse } from "./client-api";
 import { CAPTURED_EMPTY_OWNER } from "./test-fixtures";
 
 const portfolio = buildPortfolio({
@@ -41,11 +41,5 @@ describe("readPortfolioResponse", () => {
     }
     expect(readPortfolioResponse({ ok: false })).toBeNull();
     expect(readPortfolioResponse(null)).toBeNull();
-  });
-
-  it("error text comes from the body when present, else the fallback", () => {
-    expect(readPortfolioError({ message: "busy" }, "fb")).toBe("busy");
-    expect(readPortfolioError({}, "fb")).toBe("fb");
-    expect(readPortfolioError("x".repeat(5), "fb")).toBe("fb");
   });
 });

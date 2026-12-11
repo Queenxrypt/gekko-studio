@@ -6,7 +6,8 @@ import { CoinGeckoAttribution } from "@/components/attribution/CoinGeckoAttribut
 import { CARD, LINK, Note, SECTION_TITLE, BUTTON } from "@/components/studio/ui";
 import { WalletPanel } from "@/components/trade/WalletPanel";
 import { formatUtc } from "@/lib/format";
-import { readPortfolioError, readPortfolioResponse } from "@/lib/portfolio/client-api";
+import { apiErrorMessage } from "@/lib/api-error";
+import { readPortfolioResponse } from "@/lib/portfolio/client-api";
 import type { Portfolio } from "@/lib/portfolio/model";
 import { formatCents } from "@/lib/studio/units";
 import { useWallet } from "@/lib/wallet/useWallet";
@@ -45,7 +46,7 @@ export function PortfolioView() {
         setRead(
           portfolio && portfolio.owner === owner
             ? { owner, nonce, status: "ready", portfolio }
-            : { owner, nonce, status: "error", message: readPortfolioError(body, FALLBACK) },
+            : { owner, nonce, status: "error", message: apiErrorMessage(res.status, body, FALLBACK) },
         );
       })
       .catch(() => {
