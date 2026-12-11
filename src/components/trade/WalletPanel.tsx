@@ -24,6 +24,7 @@ export function WalletPanel({
   onDisconnect,
   onDismiss,
   locked,
+  noWalletText = "A wallet is only needed to buy, and buying is not available for this product.",
 }: {
   state: WalletState;
   supported: readonly StandardWallet[];
@@ -34,6 +35,8 @@ export function WalletPanel({
   onDismiss: () => void;
   /** True while a transaction is in progress: the wallet cannot be changed. */
   locked: boolean;
+  /** Sentence shown after "No Solana wallet was found in this browser." */
+  noWalletText?: string;
 }) {
   if (state.status === "connected") {
     return (
@@ -62,8 +65,8 @@ export function WalletPanel({
       ) : null}
       {supported.length === 0 ? (
         <p className="text-sm leading-relaxed text-ink-muted">
-          No Solana wallet was found in this browser. A wallet is only needed to buy, and buying is not available for
-          this product. {otherCount > 0 ? `${otherCount} wallet${otherCount === 1 ? "" : "s"} found cannot sign Solana transactions.` : ""}
+          No Solana wallet was found in this browser. {noWalletText}{" "}
+          {otherCount > 0 ? `${otherCount} wallet${otherCount === 1 ? "" : "s"} found cannot sign Solana transactions.` : ""}
         </p>
       ) : (
         <div className="flex flex-wrap items-center gap-2">

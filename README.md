@@ -24,7 +24,7 @@ The selected visual direction uses cherry red/coral, pale pink/blush, butter yel
 
 ## Tech stack
 
-Screens built so far: Discover, asset detail, Compare, Studio and Trade. Portfolio is a placeholder.
+Screens built so far: Discover, asset detail, Compare, Studio, Trade and Portfolio.
 
 Installed and verified (M0a scaffold):
 - Next.js 16.5.1 (App Router, Turbopack) with React 19.3.1.
@@ -86,9 +86,9 @@ The endpoint must support these JSON-RPC methods:
 
 | Method | Used for |
 |---|---|
-| `getMultipleAccounts` (`jsonParsed`, `confirmed`) | The product mint and the Solana Clock sysvar in one call: token program, decimals, authorities, Token-2022 extensions and the active Scaled UI Amount multiplier (purchase checks G1-G3) |
-| `getBalance` | The connected wallet's SOL balance |
-| `getTokenAccountsByOwner` (`jsonParsed`) | The wallet's USDC and product balances, and whether its product token account exists or is frozen (G3) |
+| `getMultipleAccounts` (`jsonParsed`, `confirmed`) | The product mint and the Solana Clock sysvar in one call: token program, decimals, authorities, Token-2022 extensions and the active Scaled UI Amount multiplier (purchase checks G1-G3). Portfolio reads the wallet's held mints the same way, up to 99 mints plus the Clock per call |
+| `getBalance` | The connected wallet's SOL balance (Trade and Portfolio) |
+| `getTokenAccountsByOwner` (`jsonParsed`) | The wallet's USDC and product balances, and whether its product token account exists or is frozen (G3). Portfolio reads all of the wallet's token accounts, once per token program |
 | `getSignatureStatuses` | The independent confirmation check after a swap is submitted |
 
 When it is missing, empty or not `https://`, the app treats it as not configured:
@@ -96,6 +96,7 @@ When it is missing, empty or not `https://`, the app treats it as not configured
 - Trade shows "Solana network access is not configured on this server" in place of token state and wallet balances.
 - G1, G2 and G3 stay unresolved, so purchase stays blocked.
 - Amounts are not checked against a wallet balance, and an order cannot be requested.
+- Portfolio shows the same message and no balances, because an unread balance is not a zero balance.
 
 When the provider cannot be reached, times out, rate-limits (HTTP 429) or returns an error or malformed data, Trade shows a matching plain-language message, and the checks that depend on it stay unresolved. Purchase stays blocked.
 
@@ -209,7 +210,41 @@ Gekko Studio does not hold user funds, tokens or private keys, and never asks fo
 
 ### Server routes
 
-Trade uses `/api/trade/quote`, `/api/trade/wallet`, `/api/trade/order`, `/api/trade/execute` and `/api/trade/signature`. The browser never calls Jupiter or a Solana RPC endpoint directly, and the Jupiter key and RPC URL stay on the server.
+Trade uses `/api/trade/quote`, `/api/trade/wallet`, `/api/trade/order`, `/api/trade/execute` and `/api/trade/signature`. Portfolio uses `/api/portfolio`. The browser never calls Jupiter or a Solana RPC endpoint directly, and the Jupiter key and RPC URL stay on the server.
+
+## Portfolio
+
+Portfolio is a read-only view of what a connected Solana wallet holds right now. The wallet shares its public address only. Portfolio never asks it to sign, send or approve anything, and it does not move funds.
+
+### What it reads
+
+- **Balances** come from the Solana network through `/api/portfolio` (server, `SOLANA_RPC_URL`): the SOL balance (`getBalance`) and every token account, read once for the original Token program and once for Token-2022 (`getTokenAccountsByOwner`). Raw amounts are summed per mint with `BigInt`.
+- **Mint state** for every held mint with a non-zero balance is read with `getMultipleAccounts`, together with the Solana Clock in the same call. Token-2022 Scaled UI Amount balances use the multiplier active at that Clock, with the same exact helpers as Trade. Recognised mints are read first. A very large wallet has at most 297 mints read per refresh.
+- **Prices** come from CoinGecko on the server: each recognised product's token price from the same cached data as Discover, and SOL and USDC from `/coins/markets`. Wrapped SOL uses the SOL price.
+
+### What it recognises
+
+Holdings are identified by exact mint only. A token's own name or symbol is never used.
+- SOL, wrapped SOL and USDC, by their known mints. They are shown as "Not an RWA product".
+- Catalogue products whose mint matches exactly. Today that is the four tokenised Apple products. A product is priced only when CoinGecko's record for that mint matched.
+- Every other token is an "Unrecognised token", shown by its mint address and amount only, and never valued. The first 20 are listed, with a button to show the rest. Empty token accounts for unrecognised tokens are counted, not listed.
+
+### Amounts, values and the total
+
+- Amounts are exact decimals. A Token-2022 balance whose mint could not be read shows its raw onchain units and "Display amount unavailable", because a multiplier cannot be ruled out.
+- Each value is the exact amount times CoinGecko's token price, rounded to the cent once. A product's price is CoinGecko's price for that token, not the underlying company's share price.
+- A price is live when the latest CoinGecko read succeeded and CoinGecko updated it within 30 minutes of the fetch. If a refresh fails, the last good price (up to 6 hours old) is shown marked as stale, with its time and the reason. Otherwise the holding has no price, with the reason.
+- **Total value** is shown only when the SOL balance and both token programs were read and every non-zero recognised holding has a live price. Unrecognised tokens are not included, and the page says so.
+- Otherwise the page shows **Total not available** with each reason, and, when anything is priced, a separately labelled **Priced holdings only (estimate)**. The estimate may include stale prices, marked with their time and never presented as current. Holdings without a price are left out, not counted as zero.
+- If part of the wallet could not be read, the page names what is missing and shows no total. Nothing unread is shown as zero. If nothing could be read, no balances are shown.
+
+### Allocation
+
+Shares by underlying asset, issuer or category, over the figure shown (the total, or else the priced-holdings estimate). Groups come only from exact catalogue mint mappings. SOL, wrapped SOL and USDC share a "Not an RWA product" group. Shares are integer basis points that sum to exactly 100%. Nothing is scored, ranked or recommended.
+
+### What Portfolio does not show
+
+No cost basis, profit or loss, returns or transaction history. The 24-hour change is labelled as market movement of the price, not your profit or loss. The Studio plan is kept separately in the browser and is not compared with holdings. Refreshing is manual.
 
 ## How Coingecko API is used
 
@@ -225,7 +260,7 @@ Endpoints the application calls:
 | Endpoint | Used for |
 |---|---|
 | `GET /rwas/{id}?tokens=true` (e.g. `/rwas/apple`) | The underlying asset's tokenised products, each with its CoinGecko token ID, issuer and contract address on each network |
-| `GET /coins/markets?vs_currency=usd&ids=…&precision=full` | Market data for each matched product. CoinGecko documents that an RWA token ID is also a coin ID. |
+| `GET /coins/markets?vs_currency=usd&ids=…&precision=full` | Market data for each matched product. CoinGecko documents that an RWA token ID is also a coin ID. Portfolio also requests `ids=solana,usd-coin` to value SOL, wrapped SOL and USDC holdings. |
 | `GET /rwas/{id}/tickers?depth=true&dex_pair_format=symbol&order=volume_desc&page=N` | Compare only: trading venues for each matched product, with per-market 24h volume, bid-ask spread and 2% order book depth |
 
 `/rwas/list?asset_type=stock` was used once during development to find Apple's RWA ID (`apple`). It is not called at runtime. Other RWA endpoints (`/rwas/markets`, `/rwas/{id}/market_chart`, `/rwas/issuers/*`) are not used yet.
@@ -251,6 +286,7 @@ CoinGecko data is attributed next to where it appears, with "Source: CoinGecko" 
 Gekko Studio currently lists only Solana tokenised products. What is implemented today:
 - **Onchain token reads** (server, `SOLANA_RPC_URL`): `getMultipleAccounts([mint, Clock sysvar], jsonParsed)` reads the token program, decimals, authorities and Token-2022 extensions at one slot, and selects the active Scaled UI Amount multiplier (`newMultiplier` when the Clock's `unixTimestamp >= newMultiplierEffectiveTimestamp`, as in the Token-2022 program source). Raw amounts are converted as `trunc(raw × multiplier) / 10^decimals` with exact decimal arithmetic.
 - **Wallet connection and balances:** Wallet Standard connection; SOL (`getBalance`), USDC and product balances (`getTokenAccountsByOwner`, raw amounts) and the user's product token account state.
+- **Portfolio holdings:** every token account the connected wallet holds, under both token programs, with each held mint and the Clock read in one `getMultipleAccounts` call so Token-2022 Scaled UI Amount balances use the active multiplier. Read-only (see "Portfolio").
 - **Jupiter Swap API V2:** live quotes from `/order`; the gated order, signing and `/execute` flow described under Trade.
 - **Independent confirmation:** after a swap is submitted, `getSignatureStatuses` confirms the signature on Solana before the app reports it as confirmed.
 - **Configuration:** all onchain reads need `SOLANA_RPC_URL` (see "Solana RPC configuration"). Without it, these reads are unavailable and purchase stays blocked.
@@ -260,7 +296,7 @@ Gekko Studio currently lists only Solana tokenised products. What is implemented
 
 Discover and Compare label the CoinGecko mint match as a cross-check, not onchain verification; Trade adds the onchain reads.
 
-Not yet implemented: Portfolio holdings view, and any executed swap (every product is blocked by the purchase checks). No RPC provider has been selected; testing used Solana's public mainnet endpoint for read-only methods. The application never handles private keys or seed phrases.
+Not yet implemented: any executed swap (every product is blocked by the purchase checks). No RPC provider has been selected; testing used Solana's public mainnet endpoint for read-only methods. The application never handles private keys or seed phrases.
 
 A Jupiter route or quote will not be treated as proof that a user is eligible or that a token can be received. Unknown issuer terms or eligibility block purchase.
 

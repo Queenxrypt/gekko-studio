@@ -133,7 +133,7 @@ Acceptance:
 - No fabricated data or invented score/ranking.
 - Unknown fields are visible.
 
-Status (December 9, 2026): implemented, pending review. Compare is per underlying asset, up to four products, with live CoinGecko identity, market data and trading venues (`/rwas/{id}/tickers`) for Apple, and curated data for other assets. Venue liquidity and spread are shown per market. Verified issuer terms, onchain mint status and Jupiter route status are not available yet and are shown as "Not checked". See `PRODUCT_SPEC.md` §6.3.
+Status (December 9, 2026): completed (reviewed and approved; committed in c061bc1). Compare is per underlying asset, up to four products, with live CoinGecko identity, market data and trading venues (`/rwas/{id}/tickers`) for Apple, and curated data for other assets. Venue liquidity and spread are shown per market. Verified issuer terms, onchain mint status and Jupiter route status are not available yet and are shown as "Not checked". See `PRODUCT_SPEC.md` §6.3.
 
 ## 7. Milestone 5: Studio
 
@@ -156,7 +156,7 @@ Acceptance:
 - Studio works without wallet connection.
 - Preview clearly separates planned allocation from an actual holding or transaction.
 
-Status (December 10, 2026): implemented, pending review. Studio has a validated hypothetical value, proportional and manual allocation modes, below/exactly/above 100% handling, concentration by product, asset, issuer and category, two scenarios compared side by side, and a per-product purchase preview with purchase blocked. Allocation maths uses integer basis points and cents and is unit-tested. Drafts are stored in this browser only. See `PRODUCT_SPEC.md` §6.4.
+Status (December 10, 2026): completed (reviewed and approved; committed in 3a91bb8). Studio has a validated hypothetical value, proportional and manual allocation modes, below/exactly/above 100% handling, concentration by product, asset, issuer and category, two scenarios compared side by side, and a per-product purchase preview with purchase blocked. Allocation maths uses integer basis points and cents and is unit-tested. Drafts are stored in this browser only. See `PRODUCT_SPEC.md` §6.4.
 
 ## 8. Milestone 6: wallet, purchase gate and Trade
 
@@ -179,11 +179,11 @@ Acceptance:
 - Real swap is attempted only with a product that passes all checks, a consenting user and their own funds.
 - If no candidate passes, blocked purchase state is clearly demonstrated. Do not fake success.
 
-Status (December 10, 2026): completed (reviewed and approved December 10, 2026). Trade shows product identity with onchain token state, live Jupiter quotes for USDC or SOL with exact Scaled UI conversion, G1-G6 with reasons, Wallet Standard connection and balances, and a server-gated order/review/sign/execute/confirm flow. No catalogue product passes the checks (G4 cannot pass; no thresholds or mapping reviews are approved), so the blocked state is what is demonstrated, and no swap was executed. The execution path is unit-tested with test doubles only. `SOLANA_RPC_URL` must be set for token checks and balances; no RPC provider is selected yet (testing used Solana's public mainnet endpoint for read-only calls). See `PRODUCT_SPEC.md` §6.5.
+Status (December 10, 2026): completed (reviewed and approved December 10, 2026; committed in 319a737). Trade shows product identity with onchain token state, live Jupiter quotes for USDC or SOL with exact Scaled UI conversion, G1-G6 with reasons, Wallet Standard connection and balances, and a server-gated order/review/sign/execute/confirm flow. No catalogue product passes the checks (G4 cannot pass; no thresholds or mapping reviews are approved), so the blocked state is what is demonstrated, and no swap was executed. The execution path is unit-tested with test doubles only. `SOLANA_RPC_URL` must be set for token checks and balances; no RPC provider is selected yet (testing used Solana's public mainnet endpoint for read-only calls). See `PRODUCT_SPEC.md` §6.5.
 
 ## 9. Milestone 7: Portfolio
 
-Status (December 10, 2026): next milestone. Not started.
+Status (December 10, 2026): implemented, pending review. Portfolio reads the connected wallet (read-only) through `SOLANA_RPC_URL`: SOL and every token account under both token programs, with held mints and the Clock read together for exact Token-2022 Scaled UI amounts. Holdings are identified by exact mint only (SOL, wrapped SOL, USDC and the four Apple products); other tokens are shown by mint, unvalued. Prices are CoinGecko (product tokens, SOL, USDC) marked live, stale or unavailable. A headline total appears only after a complete read with live prices for every recognised holding; otherwise a labelled priced-holdings estimate is shown. Allocation by asset, issuer and category from exact mappings. No cost basis, PnL or history. Tested with real captured RPC responses, an empty random address, the public System Program address and constructed UI-state responses; no personal wallet was read. See `PRODUCT_SPEC.md` §6.6.
 
 Tasks:
 - Display actual wallet holdings and values.

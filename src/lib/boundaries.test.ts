@@ -23,6 +23,9 @@ const SERVER_ONLY_IMPORTS = [
   "@/lib/trade/service",
   "@/lib/trade/trade.server",
   "@/components/trade/LiveTrade",
+  "@/lib/portfolio/reader",
+  "@/lib/portfolio/service",
+  "@/lib/portfolio/portfolio.server",
 ];
 
 function sourceFiles(dir: string): string[] {
@@ -60,6 +63,9 @@ describe("client/server boundary", () => {
       "lib/solana/rpc.ts",
       "lib/jupiter/client.ts",
       "lib/trade/service.ts",
+      "lib/portfolio/reader.ts",
+      "lib/portfolio/service.ts",
+      "lib/portfolio/portfolio.server.ts",
       "lib/trade/trade.server.ts",
       "app/api/trade/respond.ts",
     ]) {

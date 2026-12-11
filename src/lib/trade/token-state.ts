@@ -82,6 +82,49 @@ export function parseTokenState(mint: string, result: unknown, readAt: string): 
   const values = body.value;
   if (!Array.isArray(values) || values.length !== 2) throw new TokenStateParseError("expected two accounts");
   const [mintAccount, clockAccount] = values;
+  return parseMintAccount(mint, mintAccount, parseClock(clockAccount), readAt);
+}
+
+interface ClockReading {
+  slot: number;
+  unixTimestamp: number;
+}
+
+/** The Clock sysvar account from a jsonParsed getMultipleAccounts response. */
+function parseClock(clockAccount: unknown): ClockReading {
+  const clock = obj(obj(obj(obj(clockAccount, "clock").data, "clock data").parsed, "clock parsed").info, "clock info");
+  return { slot: int(clock.slot, "clock slot"), unixTimestamp: int(clock.unixTimestamp, "clock unixTimestamp") };
+}
+
+/** Per-mint outcome when many mints are read in one call: a parsed state or a plain reason. */
+export type MintStateResult = { ok: true; state: TokenState } | { ok: false; reason: string };
+
+/**
+ * Parse getMultipleAccounts([...mints, CLOCK_SYSVAR], jsonParsed): every mint
+ * shares the Clock from the same response, so each active multiplier is
+ * chosen at that slot. A mint that is missing or malformed fails on its own;
+ * a missing or malformed Clock fails the whole read (no multiplier can be chosen).
+ */
+export function parseTokenStates(mints: readonly string[], result: unknown, readAt: string): Map<string, MintStateResult> {
+  const body = obj(result, "result");
+  const values = body.value;
+  if (!Array.isArray(values) || values.length !== mints.length + 1) {
+    throw new TokenStateParseError(`expected ${mints.length + 1} accounts`);
+  }
+  const clock = parseClock(values[mints.length]);
+  const out = new Map<string, MintStateResult>();
+  mints.forEach((mint, i) => {
+    try {
+      out.set(mint, { ok: true, state: parseMintAccount(mint, values[i], clock, readAt) });
+    } catch (error) {
+      if (!(error instanceof TokenStateParseError)) throw error;
+      out.set(mint, { ok: false, reason: error.message });
+    }
+  });
+  return out;
+}
+
+function parseMintAccount(mint: string, mintAccount: unknown, clock: ClockReading, readAt: string): TokenState {
   if (mintAccount === null) throw new TokenStateParseError("mint account not found");
 
   const account = obj(mintAccount, "mint account");
@@ -109,9 +152,7 @@ export function parseTokenState(mint: string, result: unknown, readAt: string): 
     };
   });
 
-  const clock = obj(obj(obj(obj(clockAccount, "clock").data, "clock data").parsed, "clock parsed").info, "clock info");
-  const slot = int(clock.slot, "clock slot");
-  const unixTimestamp = int(clock.unixTimestamp, "clock unixTimestamp");
+  const { slot, unixTimestamp } = clock;
 
   const scaledExt = extensions.find((e) => e.name === "scaledUiAmountConfig");
   const scaledUi: ScaledUiConfig | null = scaledExt

@@ -130,7 +130,7 @@ Do not invent missing fields or fill gaps with assumptions. Use clear labels suc
 
 Do not introduce a proprietary asset score, risk score, ranking, classification engine, Buy/Watch/Avoid label or personalised recommendation as part of the agreed scope. Comparison should present sourced facts and make differences understandable. Any future scoring or recommendation feature requires a separate product decision and a documented methodology.
 
-Implemented Compare behaviour (December 9, 2026; pending review):
+Implemented Compare behaviour (December 9, 2026; completed and approved, commit c061bc1):
 - One underlying asset at a time, up to four of its Solana products. Each asset's picks are kept separately in this browser, so switching assets keeps them. Duplicates are prevented and the limit is explained when reached.
 - Assets, products and rows come from the catalogue and live data. No asset is hard-coded in the comparison logic. An asset with no Solana products, or only one, is explained rather than compared artificially. For an asset without live CoinGecko data, the market and venue rows collapse into one "Not available" row.
 - Cell states are distinct: Not provided (the source returned nothing), Not available (cannot be shown for this product), Not checked (not reviewed by Gekko Studio), Stale, Unavailable from source (the request failed), and Mismatch (identity check did not match). Each value shows its source: CoinGecko or research.
@@ -159,7 +159,7 @@ Historical performance simulations are not required for the initial MVP. If impl
 
 Studio must work without wallet connection. Local browser persistence is acceptable for MVP drafts, with its limitations disclosed. Do not add a database or authentication system without a concrete requirement and approval.
 
-Implemented Studio behaviour (December 10, 2026; pending review):
+Implemented Studio behaviour (December 10, 2026; completed and approved, commit 3a91bb8):
 - Studio products are the shared Studio selection that Discover and Compare add to. Each is shown with its issuer, underlying asset and Solana mint. Products can be added and removed in Studio.
 - One hypothetical portfolio value in US dollars is shared by both scenarios and validated as typed. Typing it does not deposit or reserve funds.
 - Shares are integer basis points and amounts integer cents, split by largest remainder, so amounts plus the unallocated remainder equal the portfolio value exactly.
@@ -192,7 +192,7 @@ A live quote or order does not establish that the user is eligible or that the t
 
 A real swap is optional for the hackathon and must never be forced to satisfy a demo. Do not execute a transaction without the user's explicit approval and access to their own wallet. If issuer terms, jurisdiction, token behaviour or market quality cannot be verified, block purchase and explain why. A paper/demo preview must be clearly labelled and must not be confused with a real transaction.
 
-Implemented Trade behaviour (December 10, 2026; pending review):
+Implemented Trade behaviour (December 10, 2026; completed and approved on December 10, 2026, commit 319a737):
 - Product picker lists every catalogue product, grouped by underlying asset, each marked "Purchase blocked". Discover, Compare and the Studio preview link to a single product in Trade.
 - Product identity: issuer, underlying asset (and that the token is not the asset), mint, token program, decimals and active Scaled UI multiplier, read onchain with the Clock in one `getMultipleAccounts` call. CoinGecko attribution sits beside the listing data.
 - "Four separate questions": listed, route, purchase checks, executable.
@@ -215,6 +215,18 @@ Requirements:
 - Do not fabricate cost basis, realised/unrealised PnL or historical performance.
 
 CoinGecko Analyst wallet endpoints support Solana and may enrich balances with value and market information. Validate the response and token amount semantics before using it as the sole source of truth. Token-2022 Scaled UI Amount balances require special care. RPC `jsonParsed.uiAmountString` has been observed to apply the multiplier, while transaction pre/post token balance fields may not. Verify this behaviour against current official Solana/Token-2022 documentation and live responses before relying on it.
+
+Implemented Portfolio behaviour (December 10, 2026; pending review):
+- Read-only. Reuses Trade's Wallet Standard connect and disconnect, which shares the public address only. Portfolio never requests a signature, transaction, transfer or approval. Refreshing is manual.
+- Source of truth for balances is Solana RPC through `SOLANA_RPC_URL` (no fallback endpoint): `getBalance` and `getTokenAccountsByOwner` per token program, each settled separately. CoinGecko wallet endpoints are not used. Amounts use raw `amount`, never `uiAmountString`.
+- Held mints with a non-zero balance and the Clock are read in the same `getMultipleAccounts` call, so Token-2022 Scaled UI Amount balances use the active multiplier, exactly (bigint, no floats). A Token-2022 balance whose mint could not be read shows raw units and no display amount or value.
+- Identity by exact mint only: SOL, wrapped SOL, USDC and catalogue products (today the four Apple products). Unrecognised tokens show their mint and amount only, never a self-reported name or symbol, and are not valued.
+- Prices: product token prices from CoinGecko only when CoinGecko's record matched the mint; SOL and USDC from `/coins/markets`. A price is live, stale (last good price up to 6 hours old, or CoinGecko not updated for 30 minutes, with its time and reason) or unavailable (with a reason). Token price is labelled as distinct from the underlying asset's price.
+- Headline total only when all balances were read and every non-zero recognised holding has a live price. Otherwise "Total not available" with each reason, plus a separately labelled priced-holdings estimate that may include stale prices (marked, never presented as current).
+- States: disconnected, no wallet installed, connected with no holdings ($0.00 after a complete read), RPC not configured or unavailable (no balances shown), partial balance read (named, no total), unmapped and unrecognised tokens, stale market data.
+- Allocation by underlying asset, issuer and category from exact catalogue mappings only; SOL, wrapped SOL and USDC grouped as "Not an RWA product". Integer basis points summing to 100%. No scores, rankings or recommendations.
+- No cost basis, PnL, returns or transaction history. The Studio plan is not compared with holdings.
+- Limitations: at most 297 held mints (three `getMultipleAccounts` calls of 99 plus the Clock) are read per refresh, recognised mints first; a Token-2022 balance beyond that shows raw units only. Unrecognised tokens are summarised in one "Not valued" line, and Holdings shows the first 20 with a control to show the rest. Valued Apple-product holdings were verified with unit tests and constructed responses only, because no real wallet holding one was read.
 
 ## 7. New-user education
 
