@@ -4,9 +4,11 @@ import type { CoinGeckoClient } from "./client";
 import {
   parseCoinMarkets,
   parseRwaDetail,
+  parseRwaMarkets,
   parseRwaTickers,
   type CoinMarket,
   type RwaDetail,
+  type RwaMarket,
   type RwaTicker,
 } from "./validate";
 
@@ -15,8 +17,12 @@ import {
  *
  * GET /rwas/{id}?tokens=true
  *   The RWA (underlying asset) with every token that tracks it, including
- *   each token's platform addresses and issuer. Only `tokens` is requested:
- *   the RWA-level tokenized_market_data aggregates all tokens and is not used.
+ *   each token's platform addresses and issuer. Only `tokens` is requested.
+ *
+ * GET /rwas/markets?vs_currency=usd&ids=...
+ *   One combined "tokenised market" price per asset, for the Discover cards.
+ *   CoinGecko documents it as the aggregated tokenised market, not the
+ *   underlying asset's spot price, so it is always labelled that way.
  *
  * GET /coins/markets?vs_currency=usd&ids=...
  *   Per-token market data. Each RWA token ID is also a coin ID (per the
@@ -47,6 +53,12 @@ export async function fetchCoinMarkets(
     { vs_currency: "usd", ids: [...coinIds].sort(), precision: "full" },
     parseCoinMarkets,
   );
+}
+
+export async function fetchRwaMarkets(client: CoinGeckoClient, rwaIds: readonly string[]): Promise<RwaMarket[]> {
+  if (rwaIds.length === 0) return [];
+  for (const id of rwaIds) if (!RWA_ID.test(id)) throw new Error(`Invalid RWA id: ${id}`);
+  return client.get("/rwas/markets", { vs_currency: "usd", ids: [...rwaIds].sort() }, parseRwaMarkets);
 }
 
 /** 100 tickers per page (documented). More pages than this are not read. */

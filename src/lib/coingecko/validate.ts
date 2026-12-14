@@ -10,6 +10,8 @@
  * has the wrong type. Optional numeric fields become null, never 0.
  */
 
+import type { SolanaMarket, SolanaPool } from "@/lib/trade/solana-market";
+
 export class MalformedResponseError extends Error {
   constructor(message: string) {
     super(message);
@@ -155,6 +157,32 @@ export function parseCoinMarkets(json: unknown): CoinMarket[] {
   });
 }
 
+// ---------- /rwas/markets ----------
+// https://docs.coingecko.com/reference/rwas-markets
+
+/** Combined market data of every token tracking one asset, in USD. Not the asset's own spot price. */
+export interface RwaMarket {
+  id: string;
+  currentPrice: number | null;
+  priceChangePercentage24h: number | null;
+  lastUpdated: string | null;
+}
+
+export function parseRwaMarkets(json: unknown): RwaMarket[] {
+  if (!Array.isArray(json)) throw new MalformedResponseError("RWA markets: expected an array");
+  return json.map((item, index) => {
+    const where = `RWA markets[${index}]`;
+    if (!isRecord(item)) throw new MalformedResponseError(`${where}: expected an object`);
+    const market = isRecord(item.tokenized_market_data) ? item.tokenized_market_data : {};
+    return {
+      id: requireString(item, "id", where),
+      currentPrice: optionalNumber(market, "current_price"),
+      priceChangePercentage24h: optionalNumber(market, "price_change_percentage_24h"),
+      lastUpdated: optionalTimestamp(market, "last_updated"),
+    };
+  });
+}
+
 // ---------- /rwas/{id}/tickers ----------
 // https://docs.coingecko.com/reference/rwas-id-tickers
 
@@ -241,4 +269,45 @@ export function parseRwaTickers(json: unknown): RwaTickersPage {
     else invalidTickerCount += 1;
   }
   return { name: requireString(json, "name", "RWA tickers"), tickers, invalidTickerCount };
+}
+
+// ---------- /onchain/networks/solana/tokens/{mint}/pools ----------
+
+function decimalText(value: unknown): number | null {
+  if (typeof value !== "string" || !/^\d+(\.\d+)?(e[+-]?\d+)?$/i.test(value)) return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+function relationshipId(relationships: unknown, name: string): string | null {
+  const entry = isRecord(relationships) ? relationships[name] : null;
+  const data = isRecord(entry) ? entry.data : null;
+  return isRecord(data) ? optionalString(data, "id") : null;
+}
+
+/**
+ * Solana pools trading one mint (shape checked live on 2026-12-14). Pools
+ * that do not contain this exact mint are dropped. Amounts arrive as decimal
+ * strings; missing or unreadable ones become null, never 0.
+ */
+export function parseTokenPools(json: unknown, mint: string): SolanaMarket {
+  if (!isRecord(json) || !Array.isArray(json.data)) throw new MalformedResponseError('pools: "data" must be an array');
+  const token = `solana_${mint}`;
+  const pools = new Map<string, SolanaPool>();
+  for (const item of json.data) {
+    if (!isRecord(item) || !isRecord(item.attributes)) continue;
+    const a = item.attributes;
+    const address = optionalString(a, "address");
+    const venue = relationshipId(item.relationships, "dex");
+    const holdsToken = relationshipId(item.relationships, "base_token") === token || relationshipId(item.relationships, "quote_token") === token;
+    if (!address || !venue || !holdsToken || pools.has(address)) continue;
+    pools.set(address, {
+      address,
+      venue,
+      liquidityUsd: decimalText(a.reserve_in_usd),
+      volume24hUsd: isRecord(a.volume_usd) ? decimalText(a.volume_usd.h24) : null,
+      priceUsd: decimalText(a.token_price_usd),
+    });
+  }
+  return { mint, pools: [...pools.values()] };
 }
