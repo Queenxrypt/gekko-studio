@@ -96,6 +96,16 @@ Use distinct states. A product can be:
 
 These states are not interchangeable. Never label a product buyable merely because it appears in CoinGecko or Jupiter data.
 
+**Inclusion rule (permanent).** An underlying asset qualifies for the Discover catalogue when at least one of its tokenised products passes all four required checks:
+1. CoinGecko lists the product's exact Solana address under that underlying asset, with a named issuer.
+2. The address is an initialised Solana token mint (SPL Token or Token-2022) with supply above zero.
+3. The product is not in an excluded category. Currently excluded: pre-IPO company tokens and leveraged or inverse ETFs. Each product is screened individually against recorded, independent sources: a public listing source showing the underlying company's stock is listed (so the token is not pre-IPO), or for an ETF a listing source plus the fund sponsor's own stated objective showing it is not leveraged or inverse. If the token's name does not identify its underlying, a product-level source from the issuer is also required. A name screen for words such as "2x", "leveraged" or "pre-IPO" is a preliminary signal only: no product passes on the absence of such words. A product without these sources stays unresolved and is not included until it has been researched.
+4. The evidence is recorded in the project with its source and date.
+
+One qualifying product is enough. There is no minimum number of products or issuers. Passing these checks says nothing about issuer terms, user eligibility or purchase: every product stays subject to the purchase checks in §10.
+
+**Initial catalogue scope (December 13, 2026).** The first implementation covers 17 underlying assets and 59 products, chosen as familiar, actively traded examples. They are not the complete set of qualifying Solana tokenised assets. On December 13, 2026, CoinGecko listed 786 underlying assets with at least one Solana token. The other 769 (535 with one Solana token, 234 with several) have not completed the checks and are candidates for future research, not ineligible. Evidence: `docs/research/catalogue-evidence-2026-12-13.json` and `.md`, produced by `scripts/catalogue-evidence.mjs`.
+
 ### 6.2 Asset and product details
 
 Show fields when the source supports them:
@@ -246,7 +256,8 @@ Official Analyst configuration:
 - Authentication header: `x-cg-pro-api-key`
 - Environment variable: `COINGECKO_API_KEY`
 - Keep the key server-side only.
-- Analyst access: available free for the hackathon through December 31, 2026, subject to the official access terms (verified in the official Builder Kit). Earlier research reported 500,000 calls and 500 RPM. **Source confirmation required:** these figures were not found in the Builder Kit or the readable part of the live event page during the December 8 audit.
+- Analyst access: available free for the hackathon through December 31, 2026, subject to the official access terms (verified in the official Builder Kit and, on December 14, 2026, the official access form).
+- Request limits: 500 requests per minute and 500,000 requests per month. **Confirmed on December 14, 2026** for this project's own CoinGecko API key, from the live response of CoinGecko's usage endpoint (`GET /key`: `rate_limit_request_per_minute` and `monthly_call_credit`). These are the limits on that date, not permanent ones: they apply to the hackathon access, which expires on December 31, 2026, and CoinGecko may change them. Re-check `GET /key` before relying on them, and do not hardcode them in the application. The date the monthly allowance resets is not confirmed.
 
 Relevant RWA endpoints, subject to current documentation and actual response validation:
 - `/rwas/list`
@@ -298,6 +309,8 @@ Apple research identified four Solana mints in the available CoinGecko product d
 - Securitize AAPL: `3J7XcwApkHKUKnNL6bbrA5pmFhCKZ3RB9VG63aAukBzD`
 
 These are research candidates, not pre-approved purchase options. On-chain verification completed in the feasibility work was focused on Apple. Do not assume other asset mints have been verified.
+
+Catalogue expansion (December 13, 2026): the curated mapping now covers 59 products across 17 underlying assets under the inclusion rule in §6.1. For each product the evidence records the issuer, CoinGecko token and issuer IDs, full Solana mint, token program, decimals, mint and freeze authorities, extensions, source and date (`docs/research/catalogue-evidence-2026-12-13.json`). Two tokens CoinGecko listed are not included: Backpack's Circle (CRCL) token, whose onchain supply is zero, and JP Gold Coin (JPGC), whose category check is unresolved because no issuer source could be read (it stays out until researched). The four Apple product records above are unchanged, including their issuer names. Products from the same issuers use the same short names, "Ondo" and "Backpack" (CoinGecko calls them "Ondo Finance" and "Backpack Securities"); every other issuer name is CoinGecko's. The category screen (check 3) results and their sources are recorded per product in the evidence file, with the sources in `docs/research/category-sources-2026-12-13.json`. A recorded mapping is not a purchase approval and does not establish issuer control, legal rights, backing or eligibility.
 
 ### 9.3 Token-2022 Scaled UI Amount
 
@@ -354,6 +367,8 @@ Broad discovery can cover a useful selection of underlying assets, while deeper 
 Research coverage found examples including Apple, NVIDIA, Tesla, SPDR S&P 500 ETF and Gold. Reported CoinGecko RWA product counts and mint availability are snapshots from the December 8 research, not permanent facts. Re-fetch current data before displaying counts or building the final curated list.
 
 Apple was the first detailed Solana feasibility case. Do not treat the four Apple mints as purchase-approved. Do not claim equivalent verification for NVIDIA, Tesla, Gold or other assets without repeating the research.
+
+Update (December 13, 2026): NVIDIA, Tesla, Gold and 13 more assets were researched and added under the §6.1 inclusion rule (17 assets, 59 products in the initial scope). That research covers CoinGecko identity and the onchain mint only. Issuer terms and eligibility remain unverified for every product, and purchase remains blocked. Gold tokens can represent different amounts of gold: the issuers' own pages state one troy ounce per token for PAXG, XAUt0, XAUM and DGLD, and one gram for VNXAU (recorded in the category sources file), so the app shows a price caution. Three gold tokens (PAXG, XAUM, DGLD) have the Token-2022 transfer fee extension, so a fee could apply. **Observed on December 14, 2026** (Solana mainnet, slot 481318966, epoch 1114): the fee was 0 for all three (0 basis points, maximum fee 0, no different fee scheduled), and each mint had a fee authority set, which the Token-2022 program allows to change the fee. XAUM's recorded fee authority is its own mint address; whether anyone can sign for it is not known. The fee can change after that date. Trade does not read the current fee or deduct one from quotes: it shows a note on any token with this extension, and purchase check G2 flags it for review.
 
 ## 12. Non-goals and explicit exclusions
 

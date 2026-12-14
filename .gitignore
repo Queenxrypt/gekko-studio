@@ -7,6 +7,9 @@
 
 # Local-only process files (not for the public repository)
 CLAUDE_ALIGNMENT_AUDIT_PROMPT.md
+# Exported Claude conversations
+/claude-feedback*
+/claudefeedback*
 
 # Dependencies
 node_modules/

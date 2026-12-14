@@ -36,9 +36,9 @@ Implemented:
 - CoinGecko Analyst API, accessed server-side only (see "How Coingecko API is used").
 - Solana onchain reads through a server-side RPC endpoint (`SOLANA_RPC_URL`) and Wallet Standard wallet connection (see "How Solana is used").
 - Jupiter Swap API V2 live quotes, and an order, signing and execution flow behind the purchase checks (see "Trade"). No product currently passes the checks, so no swap has been executed.
+- Source control with Git, hosted on GitHub.
 
 Planned, not yet implemented:
-- GitHub source control.
 - Deployment: Vercel is a proposed option, pending confirmation. It has not been approved.
 
 No database or authentication service is planned for the initial MVP. Studio drafts may use local browser storage, with its limitations disclosed.
@@ -248,7 +248,7 @@ No cost basis, profit or loss, returns or transaction history. The 24-hour chang
 
 ## How Coingecko API is used
 
-CoinGecko is the live data source for tokenised products in Discover and Compare. Today this covers Apple (AAPL) and its four Solana products: xStocks AAPLx, Ondo AAPLon, Backpack AAPL and Securitize AAPL. NVIDIA, Tesla and Gold are shown from curated research data and are not yet connected to live CoinGecko data.
+CoinGecko is the live data source for tokenised products in Discover, Compare, Trade and Portfolio. All 17 underlying assets in the catalogue (13 stocks, 3 ETFs and gold) and their 59 Solana products are connected to it. The list of products itself is curated from recorded research (`docs/research/`), and each live load checks it against CoinGecko. When live data cannot be loaded, pages show the last good result marked stale, or the curated data with the reason.
 
 Hackathon Analyst configuration:
 - Base URL: `https://pro-api.coingecko.com/api/v3`
@@ -276,7 +276,8 @@ How the data is used:
 Server-side handling (`src/lib/coingecko/`, `src/lib/catalogue/`):
 - Requests are made only on the server (`import "server-only"`). The key is never sent to the browser, logged or included in error messages. `npm run check:client-bundle` scans the client build for it.
 - Responses are validated at runtime before use. Each request has a 10-second timeout (15 seconds for tickers). Authentication, plan, rate-limit (429), server, timeout, network and malformed-response failures are each handled and reported without the key.
-- Caching uses Next.js `"use cache"`. Successful responses are reused for 60 seconds and refreshed in the background. Failures are cached for about 15–60 seconds to avoid retrying on every request.
+- Caching uses Next.js `"use cache"` (`src/lib/coingecko/cache-policy.ts`). Successful responses are reused for 5 minutes. In production there is no background refresh: after 5 minutes the entry is dropped, and the next visit that needs it waits for a new request. Pages always show when the data was fetched. Failures are cached for about 15 seconds to avoid retrying on every request (longer after a `Retry-After`, see below). The default cache is in memory and local to one server instance: instances do not share entries, so each can make its own request for the same data, and entries are lost on a restart or new deployment. On serverless hosting entries may not persist between requests. The cache therefore reduces requests but does not cap them across instances, and it is not relied on for correctness.
+- Rate limits: after a 429 with a `Retry-After` header (seconds or HTTP date), the CoinGecko client sends no request to any endpoint until the full time has passed, with no upper limit, failing at once with "rate-limited" instead (`RateLimitPause` in `src/lib/coingecko/client.ts`). The failed result is also cached for that time. The pause is held in server memory, so it covers one server process: a separate serverless instance that never received the 429 does not know about it. A deployment-wide pause would need shared storage.
 - If a refresh fails, the last successful result (kept in memory, up to 6 hours) is shown marked as stale, with the time and reason. With no previous result, pages fall back to curated research data and say why. A price is also marked stale if CoinGecko's last update was more than 30 minutes before the fetch.
 
 CoinGecko data is attributed next to where it appears, with "Source: CoinGecko" linked to https://www.coingecko.com, following the [CoinGecko attribution guide](https://brand.coingecko.com/resources/attribution-guide). Attribution does not imply partnership or endorsement.

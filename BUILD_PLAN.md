@@ -197,6 +197,10 @@ Acceptance:
 - No fabricated cost basis, PnL or returns.
 - Empty and partial-data states work.
 
+## 9a. Discover and asset detail improvements (December 13, 2026)
+
+Stage 1, catalogue expansion: implemented, reviewed and approved (December 14, 2026). The catalogue covers 17 underlying assets and 59 Solana products under the inclusion rule in `PRODUCT_SPEC.md` §6.1 (one qualifying product is enough). Evidence is committed under `docs/research/` and checked by tests. The four Apple product IDs and mappings are unchanged. Every product has an "unverified" issuer-terms record and stays blocked by G1-G6. Trade picks an underlying asset first; quotes for tokens with the transfer fee extension carry a note. Stage 1 correction (approved December 13): Apple issuer names restored ("Ondo", "Backpack", used for every product from those issuers); a per-product category screen with recorded sources (`docs/research/category-sources-2026-12-13.json`); CoinGecko successes cached for 5 minutes. Second correction: after a 429 with `Retry-After`, the client sends no CoinGecko request until the full wait has passed (no upper limit); each gold product passes check 3 only on its own issuer source, and JP Gold Coin is left out as unresolved. Later stages (shared check model, onchain token check on the asset page, Discover layout, asset detail redesign, tooltips, mascot art brief) each need separate approval.
+
 ## 10. Milestone 8: stabilisation and submission
 
 Tasks:
