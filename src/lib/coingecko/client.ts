@@ -1,6 +1,7 @@
 import "server-only";
 
 import { getCoinGeckoApiKey, MissingServerEnvError } from "@/lib/env/server";
+import { parseRetryAfter } from "./cache-policy";
 import { CoinGeckoError } from "./errors";
 import { MalformedResponseError } from "./validate";
 
@@ -22,7 +23,39 @@ export interface CoinGeckoClientOptions {
   getApiKey?: () => string;
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
+  /** Defaults to the pause shared by every client in this server process. */
+  rateLimitPause?: RateLimitPause;
+  /** Clock in ms; injectable for tests. */
+  now?: () => number;
 }
+
+/**
+ * Pause after a 429 with Retry-After. While it is active the client sends no
+ * request at all and fails at once with "rate-limited", so no request leaves
+ * this server process before CoinGecko's full Retry-After has passed. This
+ * does not depend on the cache: cached entries can be evicted or not shared,
+ * so the cache alone cannot guarantee the wait. CoinGecko's limit is per key,
+ * so the pause covers every endpoint. It lasts the full requested time: there
+ * is no upper limit. Scope: one server process (see README, CoinGecko).
+ */
+export interface RateLimitPause {
+  /** Epoch ms before which no request may be sent, or null. */
+  until(): number | null;
+  /** Extend the pause to untilMs; never shortens an existing pause. */
+  extendTo(untilMs: number): void;
+}
+
+export function createRateLimitPause(): RateLimitPause {
+  let until: number | null = null;
+  return {
+    until: () => until,
+    extendTo(untilMs) {
+      if (until === null || untilMs > until) until = untilMs;
+    },
+  };
+}
+
+const PROCESS_RATE_LIMIT_PAUSE = createRateLimitPause();
 
 export interface RequestOptions {
   /** Overrides the client timeout for one slow endpoint. */
@@ -49,12 +82,6 @@ function readErrorCode(body: unknown): number | null {
   return typeof code === "number" ? code : null;
 }
 
-function parseRetryAfter(header: string | null): number | null {
-  if (!header) return null;
-  const seconds = Number(header);
-  return Number.isFinite(seconds) && seconds >= 0 ? seconds : null;
-}
-
 function errorForStatus(
   status: number,
   errorCode: number | null,
@@ -77,6 +104,8 @@ export function createCoinGeckoClient(
   const getApiKey = options.getApiKey ?? (() => getCoinGeckoApiKey());
   const fetchImpl = options.fetchImpl ?? fetch;
   const clientTimeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+  const pause = options.rateLimitPause ?? PROCESS_RATE_LIMIT_PAUSE;
+  const now = options.now ?? Date.now;
 
   return {
     async get<T>(
@@ -94,6 +123,15 @@ export function createCoinGeckoClient(
           throw new CoinGeckoError("missing-key", "CoinGecko API key is not configured on the server");
         }
         throw error;
+      }
+
+      const startedAt = now();
+      const pausedUntil = pause.until();
+      if (pausedUntil !== null && startedAt < pausedUntil) {
+        const remaining = Math.ceil((pausedUntil - startedAt) / 1000);
+        throw new CoinGeckoError("rate-limited", `CoinGecko ${path} not requested: waiting for Retry-After (${remaining} s left)`, {
+          retryAfterSeconds: remaining,
+        });
       }
 
       let response: Response;
@@ -120,12 +158,9 @@ export function createCoinGeckoClient(
       }
 
       if (!response.ok) {
-        throw errorForStatus(
-          response.status,
-          readErrorCode(body),
-          parseRetryAfter(response.headers.get("retry-after")),
-          path,
-        );
+        const retryAfterSeconds = parseRetryAfter(response.headers.get("retry-after"), now());
+        if (response.status === 429 && retryAfterSeconds !== null) pause.extendTo(now() + retryAfterSeconds * 1000);
+        throw errorForStatus(response.status, readErrorCode(body), retryAfterSeconds, path);
       }
       if (bodyReadFailed) {
         throw new CoinGeckoError("malformed", `CoinGecko ${path} returned a body that is not valid JSON`, {

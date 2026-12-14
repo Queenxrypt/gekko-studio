@@ -2,28 +2,20 @@ import "server-only";
 
 import { cacheLife } from "next/cache";
 import { createCoinGeckoClient } from "./client";
+import { failureLife, SUCCESS_LIFE } from "./cache-policy";
 import { toFailure, type Fetched } from "./errors";
 import { fetchCoinMarkets, fetchRwaDetail, fetchRwaTickers, type RwaTickers } from "./rwa";
 import type { CoinMarket, RwaDetail } from "./validate";
 
 /**
- * Cached CoinGecko reads ("use cache", Next.js Cache Components).
- *
- * Freshness policy:
- * - Success: reused for 60 s, then refreshed in the background on the next
- *   request (revalidate 60 s). Dropped after 10 minutes without requests.
- *   CoinGecko itself serves these endpoints with max-age 30 s.
- * - Failure: cached briefly (refresh after 15 s, dropped after 60 s) so an
- *   outage or rate limit is not hammered on every page view.
+ * Cached CoinGecko reads ("use cache", Next.js Cache Components). Lifetimes,
+ * including Retry-After handling for rate limits, are in cache-policy.ts.
  *
  * Cached functions return a serializable result instead of throwing: thrown
  * errors lose their type when they cross the cache boundary. The API key is
  * read inside the client at request time and is never part of a cache key
  * or a cached value.
  */
-
-const SUCCESS_LIFE = { stale: 60, revalidate: 60, expire: 600 };
-const FAILURE_LIFE = { stale: 30, revalidate: 15, expire: 60 };
 
 export async function getRwaDetail(rwaId: string): Promise<Fetched<RwaDetail>> {
   "use cache";
@@ -32,9 +24,9 @@ export async function getRwaDetail(rwaId: string): Promise<Fetched<RwaDetail>> {
     cacheLife(SUCCESS_LIFE);
     return { ok: true, data, fetchedAt: new Date().toISOString() };
   } catch (error) {
-    cacheLife(FAILURE_LIFE);
     const failure = toFailure(error);
-    console.warn(`[coingecko] /rwas/${rwaId} failed: ${failure.kind} ${failure.status ?? ""}`);
+    cacheLife(failureLife(failure));
+    console.warn(`[coingecko] /rwas/${rwaId} failed: ${failure.kind} ${failure.status ?? ""}${failure.retryAfterSeconds != null ? ` retry-after ${failure.retryAfterSeconds}s` : ""}`);
     return { ok: false, failure, failedAt: new Date().toISOString() };
   }
 }
@@ -47,9 +39,9 @@ export async function getCoinMarkets(coinIds: readonly string[]): Promise<Fetche
     cacheLife(SUCCESS_LIFE);
     return { ok: true, data, fetchedAt: new Date().toISOString() };
   } catch (error) {
-    cacheLife(FAILURE_LIFE);
     const failure = toFailure(error);
-    console.warn(`[coingecko] /coins/markets failed: ${failure.kind} ${failure.status ?? ""}`);
+    cacheLife(failureLife(failure));
+    console.warn(`[coingecko] /coins/markets failed: ${failure.kind} ${failure.status ?? ""}${failure.retryAfterSeconds != null ? ` retry-after ${failure.retryAfterSeconds}s` : ""}`);
     return { ok: false, failure, failedAt: new Date().toISOString() };
   }
 }
@@ -61,9 +53,9 @@ export async function getRwaTickers(rwaId: string): Promise<Fetched<RwaTickers>>
     cacheLife(SUCCESS_LIFE);
     return { ok: true, data, fetchedAt: new Date().toISOString() };
   } catch (error) {
-    cacheLife(FAILURE_LIFE);
     const failure = toFailure(error);
-    console.warn(`[coingecko] /rwas/${rwaId}/tickers failed: ${failure.kind} ${failure.status ?? ""}`);
+    cacheLife(failureLife(failure));
+    console.warn(`[coingecko] /rwas/${rwaId}/tickers failed: ${failure.kind} ${failure.status ?? ""}${failure.retryAfterSeconds != null ? ` retry-after ${failure.retryAfterSeconds}s` : ""}`);
     return { ok: false, failure, failedAt: new Date().toISOString() };
   }
 }

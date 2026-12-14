@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 
 import { MissingServerEnvError } from "@/lib/env/server";
-import { COINGECKO_BASE_URL, createCoinGeckoClient } from "./client";
+import { COINGECKO_BASE_URL, createCoinGeckoClient, createRateLimitPause } from "./client";
 import { CoinGeckoError } from "./errors";
 import { fetchCoinMarkets, fetchRwaDetail } from "./rwa";
 import { COIN_MARKETS_APPLE_RESPONSE, RWA_APPLE_RESPONSE } from "./test-fixtures";
@@ -22,7 +22,7 @@ function jsonResponse(body: unknown, status = 200, headers: Record<string, strin
 
 function clientWith(respond: () => Response | Promise<Response>) {
   const fetchImpl = vi.fn(async () => respond());
-  const client = createCoinGeckoClient({ getApiKey: () => FAKE_KEY, fetchImpl });
+  const client = createCoinGeckoClient({ rateLimitPause: createRateLimitPause(), getApiKey: () => FAKE_KEY, fetchImpl });
   return { client, fetchImpl };
 }
 
@@ -129,7 +129,7 @@ describe("CoinGecko client: failures", () => {
     const fetchImpl = vi.fn(async () => {
       throw new DOMException("The operation timed out.", "TimeoutError");
     });
-    const client = createCoinGeckoClient({ getApiKey: () => FAKE_KEY, fetchImpl, timeoutMs: 5 });
+    const client = createCoinGeckoClient({ rateLimitPause: createRateLimitPause(), getApiKey: () => FAKE_KEY, fetchImpl, timeoutMs: 5 });
     const error = await captureError(fetchRwaDetail(client, "apple"));
     expect(error.kind).toBe("timeout");
   });
@@ -138,13 +138,14 @@ describe("CoinGecko client: failures", () => {
     const fetchImpl = vi.fn(async () => {
       throw new TypeError("fetch failed");
     });
-    const client = createCoinGeckoClient({ getApiKey: () => FAKE_KEY, fetchImpl });
+    const client = createCoinGeckoClient({ rateLimitPause: createRateLimitPause(), getApiKey: () => FAKE_KEY, fetchImpl });
     expect((await captureError(fetchRwaDetail(client, "apple"))).kind).toBe("network");
   });
 
   it("fails with missing-key before any network call when the key is not configured", async () => {
     const fetchImpl = vi.fn();
     const client = createCoinGeckoClient({
+      rateLimitPause: createRateLimitPause(),
       getApiKey: () => {
         throw new MissingServerEnvError("COINGECKO_API_KEY");
       },
@@ -183,5 +184,67 @@ describe("recorded fixture sanity", () => {
     const rwa = parseRwaDetail(RWA_APPLE_RESPONSE);
     expect(rwa.assetType).toBe("stock");
     expect(rwa.tokens.filter((t) => t.platforms.solana)).toHaveLength(4);
+  });
+});
+
+describe("CoinGecko client: Retry-After pause", () => {
+  const T0 = Date.parse("2026-12-13T12:00:00Z");
+  function pausedClient(responses: Response[]) {
+    let t = T0;
+    const fetchImpl = vi.fn(async () => responses.shift() ?? jsonResponse(RWA_APPLE_RESPONSE));
+    const client = createCoinGeckoClient({ getApiKey: () => FAKE_KEY, fetchImpl, rateLimitPause: createRateLimitPause(), now: () => t });
+    return { client, fetchImpl, setTime: (ms: number) => (t = ms) };
+  }
+
+  it("sends no request before a Retry-After of more than 10 minutes has fully passed", async () => {
+    const { client, fetchImpl, setTime } = pausedClient([jsonResponse({}, 429, { "retry-after": "3600" })]);
+    expect((await captureError(fetchRwaDetail(client, "apple"))).retryAfterSeconds).toBe(3600);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+
+    for (const elapsed of [1, 600, 601, 3599, 3599.999]) {
+      setTime(T0 + elapsed * 1000);
+      const error = await captureError(fetchRwaDetail(client, "apple"));
+      expect(error.kind, String(elapsed)).toBe("rate-limited");
+      expect(error.status).toBeNull(); // failed locally, not by CoinGecko
+    }
+    expect(fetchImpl).toHaveBeenCalledTimes(1); // nothing sent during the wait
+
+    setTime(T0 + 3600 * 1000);
+    await fetchRwaDetail(client, "apple");
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  it("pauses every endpoint, not just the one that was rate-limited", async () => {
+    const { client, fetchImpl, setTime } = pausedClient([jsonResponse({}, 429, { "retry-after": "900" })]);
+    await captureError(fetchRwaDetail(client, "apple"));
+    setTime(T0 + 899_000);
+    await captureError(fetchCoinMarkets(client, ["apple-xstock"]));
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it("honours an HTTP-date Retry-After until that exact time", async () => {
+    const { client, fetchImpl, setTime } = pausedClient([jsonResponse({}, 429, { "retry-after": "Sun, 13 Dec 2026 14:00:00 GMT" })]);
+    expect((await captureError(fetchRwaDetail(client, "apple"))).retryAfterSeconds).toBe(7200);
+    setTime(Date.parse("2026-12-13T13:59:59Z"));
+    expect((await captureError(fetchRwaDetail(client, "apple"))).retryAfterSeconds).toBe(1);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    setTime(Date.parse("2026-12-13T14:00:00Z"));
+    await fetchRwaDetail(client, "apple");
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  it("never shortens an existing pause when a later 429 asks for less", () => {
+    const pause = createRateLimitPause();
+    pause.extendTo(T0 + 3_600_000);
+    pause.extendTo(T0 + 60_000);
+    expect(pause.until()).toBe(T0 + 3_600_000);
+  });
+
+  it("does not pause on a 429 without Retry-After, or on other errors", async () => {
+    const { client, fetchImpl } = pausedClient([jsonResponse({}, 429), new Response("x", { status: 503, headers: { "retry-after": "3600" } })]);
+    await captureError(fetchRwaDetail(client, "apple"));
+    await captureError(fetchRwaDetail(client, "apple"));
+    await fetchRwaDetail(client, "apple");
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
   });
 });

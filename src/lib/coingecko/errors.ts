@@ -45,11 +45,13 @@ export interface CoinGeckoFailure {
   kind: CoinGeckoErrorKind;
   status: number | null;
   errorCode: number | null;
+  /** Seconds CoinGecko asked clients to wait (Retry-After), when it sent one. */
+  retryAfterSeconds?: number | null;
 }
 
 export function toFailure(error: unknown): CoinGeckoFailure {
   if (error instanceof CoinGeckoError) {
-    return { kind: error.kind, status: error.status, errorCode: error.errorCode };
+    return { kind: error.kind, status: error.status, errorCode: error.errorCode, retryAfterSeconds: error.retryAfterSeconds };
   }
   return { kind: "network", status: null, errorCode: null };
 }
