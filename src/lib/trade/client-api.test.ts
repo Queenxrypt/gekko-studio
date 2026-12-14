@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { readBlockedChecks, readQuoteResponse, readWalletResponse } from "./client-api";
+import { readBlockedChecks, readIssuedOrder, readQuoteResponse, readWalletResponse } from "./client-api";
+import { evaluateGate } from "./gate";
 import { parseJupiterOrder } from "./jupiter";
+import { PASSING } from "./purchase-test-fixtures";
 import { JUP_QUOTE_SOL_AAPLX, RPC_AAPLX_WITH_CLOCK } from "./test-fixtures";
 import { parseTokenState } from "./token-state";
 
@@ -31,10 +33,35 @@ describe("readWalletResponse", () => {
   });
 });
 
+describe("readIssuedOrder", () => {
+  const gate = evaluateGate(PASSING);
+  const body = { ok: true, order: { ...order, transaction: "AQID" }, receivedAt: "x", gate };
+
+  it("returns the order with the server's warnings about it, once each", () => {
+    const issued = readIssuedOrder(roundTrip(body))!;
+    expect(issued.order).toMatchObject({ requestId: order.requestId, transaction: "AQID" });
+    expect(issued.warnings).toContain("The issuer can move or destroy tokens in any wallet.");
+    expect(issued.warnings).toEqual([...new Set(gate.checks.flatMap((c) => c.warnings))]);
+  });
+
+  it("gives no order at all when its warnings are missing or the checks did not allow it", () => {
+    const bad: unknown[] = [
+      { ...body, gate: undefined },
+      { ...body, gate: { ...gate, checks: [] } },
+      { ...body, gate: { ...gate, purchaseAllowed: false } },
+      { ...body, gate: { ...gate, checks: gate.checks.map((c) => ({ ...c, warnings: undefined })) } },
+      { ...body, gate: { ...gate, checks: gate.checks.map((c) => ({ ...c, warnings: [1] })) } },
+      { ...body, order: null },
+      { ...body, ok: false },
+    ];
+    for (const b of bad) expect(readIssuedOrder(roundTrip(b))).toBeNull();
+  });
+});
+
 describe("readBlockedChecks", () => {
   it("reads the server's refusal", () => {
-    const checks = readBlockedChecks({ ok: false, error: "purchase-blocked", gate: { checks: [{ id: "G4", name: "n", outcome: "unresolved", summary: "s" }] } });
-    expect(checks).toEqual([{ id: "G4", name: "n", outcome: "unresolved", summary: "s", evidence: [] }]);
+    const checks = readBlockedChecks({ ok: false, error: "purchase-blocked", gate: { checks: [{ id: "G4", name: "n", outcome: "unresolved", summary: "s", cause: "gekko" }] } });
+    expect(checks).toEqual([{ id: "G4", name: "n", outcome: "unresolved", summary: "s", cause: "gekko", warnings: [], evidence: [] }]);
     expect(readBlockedChecks({ error: "other" })).toBeNull();
   });
 });

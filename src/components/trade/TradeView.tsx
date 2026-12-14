@@ -1,18 +1,24 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useReducer, useRef, useState } from "react";
-import { CoinGeckoAttribution } from "@/components/attribution/CoinGeckoAttribution";
+import { CoinGeckoAttribution, OnchainAttribution } from "@/components/attribution/CoinGeckoAttribution";
 import { CopyButton } from "@/components/asset/CopyButton";
+import { IssuerDetails } from "@/components/asset/IssuerDetails";
 import { KeyTerms } from "@/components/education/KeyTerms";
 import { BUTTON, BUTTON_SOLID, CARD, LINK, SECTION_TITLE, Segmented } from "@/components/studio/ui";
 import { apiErrorMessage } from "@/lib/api-error";
+import { issuerFacts, mainPowers, whoCanBuy } from "@/lib/catalogue/issuer-facts";
+import { isListed } from "@/lib/catalogue/status";
 import type { ProductLiveContext } from "@/lib/catalogue/live-types";
 import type { TokenisedProduct, UnderlyingAsset } from "@/lib/catalogue/types";
-import { readBlockedChecks, readOrder, readQuoteResponse, readWalletResponse, type WalletBalances } from "@/lib/trade/client-api";
+import { buyStatus } from "@/lib/trade/buy-status";
+import { readBlockedChecks, readIssuedOrder, readQuoteResponse, readWalletResponse, type WalletBalances } from "@/lib/trade/client-api";
 import { formatRaw } from "@/lib/trade/decimal";
 import { productAmount } from "@/lib/trade/display";
 import { flowReducer, INITIAL_FLOW, isBusy } from "@/lib/trade/flow";
-import { evaluateGate, orderProblems, type UserAccountState } from "@/lib/trade/gate";
+import { evaluateGate, type UserAccountState } from "@/lib/trade/gate";
+import type { SolanaMarketContext } from "@/lib/trade/solana-market";
 import type { JupiterOrder } from "@/lib/trade/jupiter";
 import { runApprovedSwap, type SignOutcome } from "@/lib/trade/run";
 import { describeAmountError, freshness, ORDER_TTL_MS, QUOTE_REFRESH_MS, QUOTE_TTL_MS, validateSwapAmount } from "@/lib/trade/swap-input";
@@ -23,9 +29,7 @@ import { useWallet } from "@/lib/wallet/useWallet";
 import { GateChecks } from "./GateChecks";
 import { OrderReview } from "./OrderReview";
 import { QuoteDetails } from "./QuoteDetails";
-import { TradeQuestions, type Answer } from "./TradeQuestions";
 import { WalletPanel } from "./WalletPanel";
-import { WhyBlocked } from "./WhyBlocked";
 
 type QuoteState =
   | { status: "idle" }
@@ -61,7 +65,7 @@ export function TradeView({
 }: {
   product: TokenisedProduct;
   asset: UnderlyingAsset;
-  initial: { coingecko: ProductLiveContext; tokenState: TokenState | null; tokenStateError: string | null };
+  initial: { coingecko: ProductLiveContext; solanaMarket: SolanaMarketContext; tokenState: TokenState | null; tokenStateError: string | null };
 }) {
   const now = useNow();
   const { wallets, supported, state: wallet, connect, disconnect, reset: resetWallet } = useWallet();
@@ -164,11 +168,18 @@ export function TradeView({
       ? balanceData.productAccount
       : { state: "unavailable" }
     : { state: "no-wallet" };
-  const gate = evaluateGate({
+  const gateInputs = {
     product,
     coingecko: initial.coingecko,
+    solanaMarket: initial.solanaMarket,
     tokenState: latestTokenState,
     userAccount,
+    wallet: owner,
+    // No eligibility provider exists yet, so this is never anything else.
+    eligibility: { state: "not-configured" as const },
+  };
+  const gate = evaluateGate({
+    ...gateInputs,
     quote: ready && amount.ok ? { order: ready.order, requestedInputMint: input.mint, requestedAmount: amount.raw.toString(), receivedAtMs: ready.receivedAtMs } : null,
     quoteError: current?.status === "error" ? current.message : null,
     nowMs: now,
@@ -194,8 +205,8 @@ export function TradeView({
         body: JSON.stringify({ productId: product.id, input: inputId, amount: amount.raw.toString(), taker: owner }),
       });
       const body: unknown = await res.json().catch(() => null);
-      const order = res.ok && typeof body === "object" && body !== null ? readOrder((body as { order?: unknown }).order) : null;
-      if (order) dispatch({ type: "order-received", order, atMs: wallClock(), inputKey });
+      const issued = res.ok ? readIssuedOrder(body) : null;
+      if (issued) dispatch({ type: "order-received", ...issued, atMs: wallClock(), inputKey });
       else {
         setBlockedChecks(readBlockedChecks(body));
         dispatch({ type: "order-failed", message: apiErrorMessage(res.status, body, "A fresh order could not be obtained.") });
@@ -209,12 +220,15 @@ export function TradeView({
 
   const approve = async () => {
     if (inFlight.current || flow.step !== "review" || wallet.status !== "connected") return;
-    // Re-check at the moment of approval: G1-G5 must pass now, and the order
-    // itself must be well formed for exactly the current inputs.
+    // Re-check at the moment of approval: all six checks, on the exact order being approved.
     const checksPassed =
       amount.ok &&
-      gate.checks.slice(0, 5).every((c) => c.outcome === "pass") &&
-      orderProblems({ order: flow.order, requestedInputMint: input.mint, requestedAmount: amount.raw.toString(), receivedAtMs: flow.receivedAtMs }, product.mint).length === 0;
+      evaluateGate({
+        ...gateInputs,
+        quote: { order: flow.order, requestedInputMint: input.mint, requestedAmount: amount.raw.toString(), receivedAtMs: flow.receivedAtMs },
+        quoteError: null,
+        nowMs: wallClock(),
+      }).purchaseAllowed;
     const action = { type: "approve" as const, nowMs: wallClock(), inputKey: quoteKey, checksPassed };
     const next = flowReducer(flow, action);
     dispatch(action);
@@ -255,38 +269,10 @@ export function TradeView({
     }
   };
 
-  // ---- Answers to the four separate questions.
-  const cg = initial.coingecko;
-  const listed: Answer =
-    cg.state === "live" && cg.view.check.status === "matched"
-      ? { tone: "yes", text: "Yes", detail: "CoinGecko lists this exact mint for this issuer’s product." }
-      : cg.state === "stale" && cg.view.check.status === "matched"
-        ? { tone: "pending", text: "Matched earlier", detail: "The latest CoinGecko refresh failed." }
-        : cg.state === "live" || cg.state === "stale"
-          ? { tone: "no", text: "Not matched", detail: "CoinGecko’s data does not match the curated mint." }
-          : { tone: "pending", text: "Unknown", detail: "CoinGecko data is not available right now." };
-  const route: Answer = ready
-    ? quoteFreshness?.state === "expired"
-      ? { tone: "pending", text: "Quote expired", detail: "Refreshing. An expired quote is never used." }
-      : { tone: "yes", text: `Yes, from ${input.symbol}`, detail: "Jupiter quoted this amount just now. A route is not permission to buy." }
-    : current?.status === "error"
-      ? { tone: "no", text: "No route", detail: current.message }
-      : current?.status === "loading"
-        ? { tone: "pending", text: "Checking…", detail: "Asking Jupiter for a live quote." }
-        : { tone: "pending", text: "Not checked", detail: "Enter an amount to ask Jupiter for a quote." };
-  const eligible: Answer = gate.purchaseAllowed
-    ? { tone: "yes", text: "Passed", detail: "All six checks passed." }
-    : {
-        tone: "no",
-        text: `No · ${gate.blockers.length} of 6 not passed`,
-        detail: `Not passed: ${gate.blockers.map((c) => c.id).join(", ")}.${gate.blockers.some((c) => c.id === "G4") ? " Includes issuer terms and your eligibility (G4)." : ""}`,
-      };
-  const executable: Answer = gate.purchaseAllowed
-    ? owner
-      ? { tone: "yes", text: "Ready for review", detail: "Get a fresh order, review it, then approve in your wallet." }
-      : { tone: "pending", text: "Connect a wallet", detail: "All checks passed. A wallet is needed to continue." }
-    : { tone: "no", text: "No", detail: "Purchase is blocked until all six checks pass." };
-
+  const status = buyStatus(gate);
+  const facts = issuerFacts(product);
+  const who = whoCanBuy(facts);
+  const controls = mainPowers(facts);
   const tokenState = latestTokenState;
   const explorerUrl = `https://explorer.solana.com/address/${product.mint}`;
   const holding = balanceData ? productAmount(balanceData.productRaw, tokenState) : null;
@@ -297,76 +283,82 @@ export function TradeView({
 
   return (
     <div className="mt-10 space-y-10">
-      {/* Identity: underlying asset, product, issuer, mint. */}
       <section aria-labelledby="trade-product-heading" className={`${CARD} p-5 sm:p-7`}>
-        <p className="text-xs font-bold tracking-[0.2em] text-cherry uppercase">Tokenised product</p>
-        <h2 id="trade-product-heading" className="mt-1 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+        <h2 id="trade-product-heading" className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
           {product.symbol}
         </h2>
         <p className="mt-1 text-sm text-ink-muted">
-          Issued by <span className="font-semibold text-ink">{product.issuer}</span> · tracks {asset.name} ({asset.identity}). This token is
-          not the underlying asset itself; what it entitles you to depends on the issuer’s terms.
+          by <span className="font-semibold text-ink">{product.issuer}</span> · tracks {asset.name} · on Solana
         </p>
-        <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-line bg-line text-sm sm:grid-cols-2">
-          <div className="bg-ivory px-4 py-3 sm:col-span-2">
-            <dt className="text-xs font-semibold tracking-wide text-ink-muted uppercase">Solana mint address</dt>
-            <dd className="mt-1 flex flex-wrap items-center gap-2">
-              <code className="font-mono text-[0.8rem] break-all">{product.mint}</code>
-              <CopyButton value={product.mint} label={`Copy ${product.symbol} mint address`} />
-              <a href={explorerUrl} target="_blank" rel="noopener noreferrer" className={`text-xs ${LINK}`}>
-                Solana Explorer<span className="sr-only"> (opens in a new tab)</span>
-              </a>
+        <p className="mt-4 max-w-[70ch] leading-relaxed">{facts.whatYouHold}</p>
+        <dl className="mt-4 grid gap-x-8 gap-y-3 text-sm leading-relaxed md:grid-cols-2">
+          <div>
+            <dt className="font-semibold">Who can buy</dt>
+            <dd>
+              {who.summary}
+              {who.professionals ? ` ${who.professionals}` : ""}
+              {who.source ? (
+                <>
+                  {" "}
+                  Source:{" "}
+                  <a href={who.source.url} target="_blank" rel="noopener noreferrer" className={LINK}>
+                    {who.source.title}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </>
+              ) : null}
             </dd>
           </div>
-          <div className="bg-ivory px-4 py-3">
-            <dt className="text-xs font-semibold tracking-wide text-ink-muted uppercase">Token program and decimals</dt>
-            <dd className="mt-1 font-semibold">
-              {tokenState ? `${tokenState.program === "token-2022" ? "Token-2022" : "SPL Token"} · ${tokenState.decimals} decimals` : "Not read"}
-            </dd>
-            {tokenStateError ? <dd className="mt-0.5 text-xs text-ink-muted">{tokenStateError}</dd> : null}
-          </div>
-          <div className="bg-ivory px-4 py-3">
-            <dt className="text-xs font-semibold tracking-wide text-ink-muted uppercase">Amount multiplier</dt>
-            <dd className="mt-1 font-semibold">{tokenState ? (tokenState.multiplier ?? "None (no Scaled UI Amount)") : "Not read"}</dd>
-            {tokenState ? (
-              <dd className="mt-0.5 text-xs leading-relaxed text-ink-muted">
-                Read onchain with the Solana clock at slot {tokenState.slot.toLocaleString("en-US")}. Displayed amounts of this token are raw
-                amounts times this number.
-              </dd>
-            ) : null}
-          </div>
+          {controls ? (
+            <div>
+              <dt className="font-semibold">Issuer controls</dt>
+              <dd>{controls}</dd>
+            </div>
+          ) : null}
         </dl>
-        <CoinGeckoAttribution className="mt-3" context="Product listing and identity check:" />
+        {isListed(product) ? (
+          <p className="mt-4 text-sm">
+            <Link href={`/discover/${asset.id}`} className={LINK}>
+              Restrictions, risks and redeeming
+            </Link>
+          </p>
+        ) : (
+          // Discover doesn't show this product, so its details are here.
+          <details className="mt-4 border-t border-line pt-4 text-sm leading-relaxed">
+            <summary className="cursor-pointer font-semibold hover:text-cherry">Restrictions, risks and redeeming</summary>
+            <IssuerDetails facts={facts} className="mt-3" />
+          </details>
+        )}
+        <details className="mt-4 border-t border-line pt-4 text-sm">
+          <summary className="cursor-pointer font-semibold hover:text-cherry">Token details</summary>
+          <dl className="mt-3 space-y-3">
+            <div>
+              <dt className="text-xs font-semibold text-ink-muted">Solana token address (mint)</dt>
+              <dd className="mt-1 flex flex-wrap items-center gap-2">
+                <code className="font-mono text-[0.8rem] break-all">{product.mint}</code>
+                <CopyButton value={product.mint} label={`Copy ${product.symbol} token address`} />
+                <a href={explorerUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
+                  Solana Explorer<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold text-ink-muted">Onchain settings</dt>
+              <dd className="mt-1">
+                {tokenState
+                  ? `${tokenState.program === "token-2022" ? "Token-2022" : "SPL Token"}, ${tokenState.decimals} decimals${tokenState.multiplier ? `, amounts multiplied by ${tokenState.multiplier}` : ""}. Read at slot ${tokenState.slot.toLocaleString("en-US")}.`
+                  : (tokenStateError ?? "Not read yet.")}
+              </dd>
+            </div>
+          </dl>
+        </details>
       </section>
 
-      <WhyBlocked gate={gate} />
-
-      <KeyTerms terms={["mint", "wallet", "liquidity", "swap", "slippage"]} />
-
-      <section aria-labelledby="trade-questions-heading">
-        <h2 id="trade-questions-heading" className={SECTION_TITLE}>
-          Four separate questions
-        </h2>
-        <p className="mt-2 max-w-[64ch] text-sm leading-relaxed text-ink-muted">
-          A product can be listed and have a working route, and still not be something you are permitted to buy.
-        </p>
-        <div className="mt-4">
-          <TradeQuestions
-            answers={[
-              { question: "Is it listed?", answer: listed },
-              { question: "Is there a route?", answer: route },
-              { question: "Have the purchase checks passed?", answer: eligible },
-              { question: "Can a swap be executed?", answer: executable },
-            ]}
-          />
-        </div>
-      </section>
-
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
         {/* Swap form and live quote. */}
         <section aria-labelledby="trade-swap-heading" className={`${CARD} p-5 sm:p-7`}>
           <h2 id="trade-swap-heading" className={SECTION_TITLE}>
-            Live quote
+            See a live price
           </h2>
           <div className="mt-4 rounded-2xl border border-line bg-ivory px-4 py-4">
             <p className="mb-2 text-xs font-semibold tracking-wide text-ink-muted uppercase">Wallet</p>
@@ -448,7 +440,7 @@ export function TradeView({
                 <span className="text-ink-muted">
                   {balanceRaw !== null
                     ? `Available: ${formatRaw(balanceRaw, input.decimals)} ${input.symbol}.`
-                    : "Connect a wallet to see your balance. A quote does not need one."}
+                    : "Connect a wallet to see your balance. You don’t need one to see a price."}
                   {inputId === "sol" ? " Keep some SOL for network fees." : ""}
                 </span>
               )}
@@ -458,87 +450,79 @@ export function TradeView({
           <div className="mt-6" aria-live="polite">
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-ink-muted" data-testid="quote-status">
               <span>To receive: {product.symbol}</span>
-              {current?.status === "loading" ? <span>· Getting a live quote…</span> : null}
+              {current?.status === "loading" ? <span>· Getting a live price…</span> : null}
               {ready && quoteFreshness?.state === "fresh" ? (
-                <span>· Quote from {Math.max(0, Math.round((now - ready.receivedAtMs) / 1000))} s ago, refreshes automatically</span>
+                <span>· Updated {Math.max(0, Math.round((now - ready.receivedAtMs) / 1000))} s ago</span>
               ) : null}
             </p>
             {ready && quoteFreshness ? (
               <div className="mt-3">
                 {quoteFreshness.state === "expired" ? (
                   <p role="status" className="mb-3 rounded-2xl bg-butter px-4 py-3 text-sm font-semibold">
-                    This quote has expired and is shown for reference only. It is not current.{" "}
+                    This price has expired.{" "}
                     <button type="button" className={LINK} onClick={() => setRefreshNonce((n) => n + 1)}>
-                      Refresh quote
+                      Get a new one
                     </button>
                   </p>
                 ) : null}
                 <QuoteDetails order={ready.order} product={product} input={input} tokenState={tokenState} freshness={quoteFreshness} />
                 <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                  Quote from Jupiter’s Swap API. Jupiter provides routing only and does not endorse Gekko Studio or this product.
+                  Price from Jupiter. Seeing a price doesn’t mean you’re allowed to buy.
                 </p>
               </div>
             ) : current?.status === "error" ? (
               <p role="status" className="mt-3 rounded-2xl bg-blush/50 px-4 py-3 text-sm">
-                <span className="font-semibold">Quote unavailable.</span> {current.message}{" "}
+                <span className="font-semibold">No price available.</span> {current.message}{" "}
                 <button type="button" className={LINK} onClick={() => setRefreshNonce((n) => n + 1)}>
                   Try again
                 </button>
               </p>
             ) : !amount.ok ? (
-              <p className="mt-3 text-sm text-ink-muted">Enter a valid amount to see a live quote.</p>
+              <p className="mt-3 text-sm text-ink-muted">Enter an amount to see a live price.</p>
             ) : null}
           </div>
         </section>
 
-        {/* Purchase checks and the action area. */}
-        <section aria-labelledby="trade-checks-heading" className="space-y-5">
-          <h2 id="trade-checks-heading" className={SECTION_TITLE}>
-            Purchase checks
-          </h2>
-          <GateChecks checks={gate.checks} />
-
-          {gate.purchaseAllowed ? (
-            flow.step === "idle" || flow.step === "ordering" ? (
-              <div className="rounded-[var(--radius-card)] border-2 border-ink bg-stone p-5">
-                <p className="text-sm leading-relaxed">
-                  All checks passed for this amount. Next, Gekko Studio asks Jupiter for a fresh order for your wallet so you can review
-                  it. Nothing is signed yet.
-                </p>
-                <button
-                  type="button"
-                  className={`${BUTTON_SOLID} mt-4 text-sm`}
-                  onClick={() => void requestOrder()}
-                  disabled={!owner || !amount.ok || flow.step === "ordering"}
-                >
-                  {flow.step === "ordering" ? "Getting a fresh order…" : owner ? "Get a fresh order to review" : "Connect a wallet first"}
-                </button>
+        {/* One clear answer about buying, then the order itself. */}
+        <section aria-labelledby="trade-buy-heading" className="space-y-5">
+          <div
+            className={`rounded-[var(--radius-card)] p-5 sm:p-7 ${status.kind === "ready" ? "border-2 border-ink bg-stone" : "bg-butter"}`}
+            data-testid="buy-status"
+            data-kind={status.kind}
+          >
+            <h2 id="trade-buy-heading" className="font-display text-2xl leading-tight font-bold tracking-tight sm:text-3xl">
+              {status.title}
+            </h2>
+            {status.detail ? <p className="mt-2 text-sm leading-relaxed">{status.detail}</p> : null}
+            {gate.purchaseAllowed && (flow.step === "idle" || flow.step === "ordering") ? (
+              <button
+                type="button"
+                className={`${BUTTON_SOLID} mt-4 text-sm`}
+                onClick={() => void requestOrder()}
+                disabled={!owner || !amount.ok || flow.step === "ordering"}
+              >
+                {flow.step === "ordering" ? "Getting your order…" : "Review order"}
+              </button>
+            ) : null}
+            <details className="mt-5 border-t border-ink/15 pt-4 text-sm">
+              <summary className="cursor-pointer font-semibold hover:text-cherry">What we check before a purchase</summary>
+              <div className="mt-3">
+                <GateChecks checks={gate.checks} />
+                <CoinGeckoAttribution className="mt-2" />
+                {initial.solanaMarket.state === "live" ? <OnchainAttribution className="mt-2" context="Solana pool figures:" /> : null}
               </div>
-            ) : null
-          ) : (
-            <div className="rounded-[var(--radius-card)] bg-cherry p-5 text-ivory sm:p-6" data-testid="purchase-blocked">
-              <p className="flex items-center gap-2 font-display text-2xl font-bold">
-                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="5" y="11" width="14" height="9" rx="2" />
-                  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-                </svg>
-                Purchase blocked
-              </p>
-              <p className="mt-2 text-sm leading-relaxed">
-                {gate.blockers.length} of 6 checks have not passed: {gate.blockers.map((c) => `${c.id} ${c.name.toLowerCase()}`).join("; ")}.
-                No transaction can be built or signed for this product. You can still view its details and live quotes.
-              </p>
-            </div>
-          )}
+            </details>
+          </div>
 
           {flow.step === "failed" && blockedChecks ? (
             <p className="text-sm text-ink-muted">
-              The server re-ran the checks and refused: {blockedChecks.filter((c) => c.outcome !== "pass").map((c) => c.id).join(", ")} did not pass.
+              {blockedChecks.find((c) => c.outcome !== "pass")?.summary}
             </p>
           ) : null}
 
           {owner ? (
             <OrderReview
+              key={flow.step === "review" ? flow.order.requestId : "status"}
               flow={flow}
               product={product}
               input={input}
@@ -552,8 +536,7 @@ export function TradeView({
           ) : null}
 
           <p className="text-xs leading-relaxed text-ink-muted">
-            Swaps are individual and one product at a time. Gekko Studio never holds your tokens or keys, and a Solana transaction cannot
-            be reversed once confirmed.
+            Gekko Studio never holds your tokens or keys. Solana transactions can’t be reversed once confirmed.
           </p>
           {flow.step !== "idle" && !busy ? (
             <button type="button" className={BUTTON} onClick={resetFlow}>
@@ -562,6 +545,7 @@ export function TradeView({
           ) : null}
         </section>
       </div>
+      <KeyTerms terms={["wallet", "swap", "slippage", "liquidity", "mint"]} />
     </div>
   );
 }

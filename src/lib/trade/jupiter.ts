@@ -96,6 +96,19 @@ function optString(o: Rec, key: string): string | null {
   return typeof v === "string" && v !== "" ? v : null;
 }
 
+/**
+ * Jupiter sends a market maker's expiry as Unix seconds in text, e.g.
+ * "1797264302" (seen on live orders, December 14, 2026). Converted to an ISO
+ * time here. Anything unreadable is kept as it is, and freshness() then
+ * treats the order as expired rather than ignoring the deadline.
+ */
+function expiry(o: Rec): string | null {
+  const v = o.expireAt;
+  if (v === undefined || v === null || v === "") return null;
+  const text = String(v);
+  return /^\d{9,11}$/.test(text) ? new Date(Number(text) * 1000).toISOString() : text;
+}
+
 /** Parse a 200 response from GET /order. Throws JupiterParseError on bad shapes. */
 export function parseJupiterOrder(json: unknown): JupiterOrder {
   const o = rec(json, "order");
@@ -158,7 +171,7 @@ export function parseJupiterOrder(json: unknown): JupiterOrder {
     transaction: typeof tx === "string" && tx !== "" ? tx : null,
     transactionVersion: version === 0 || version === 1 ? version : null,
     lastValidBlockHeight: typeof lvbh === "string" || typeof lvbh === "number" ? String(lvbh) : null,
-    expireAt: optString(o, "expireAt"),
+    expireAt: expiry(o),
     inUsdValue: optNumber(o, "inUsdValue"),
     outUsdValue: optNumber(o, "outUsdValue"),
     buildError,

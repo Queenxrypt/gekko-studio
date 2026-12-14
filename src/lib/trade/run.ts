@@ -1,6 +1,7 @@
 import { base64ToBytes, bytesToBase64, firstSignature } from "./bytes";
 import type { FlowAction } from "./flow";
 import type { JupiterOrder } from "./jupiter";
+import { sameBytes, splitTransaction } from "./transaction";
 
 /**
  * The side-effect sequence after the user explicitly approved the reviewed
@@ -59,6 +60,17 @@ export async function runApprovedSwap(deps: RunDeps): Promise<void> {
     dispatch(signedResult.kind === "rejected" ? { type: "sign-rejected" } : { type: "sign-failed", message: signedResult.message });
     return;
   }
+  // The wallet must return the same transaction it was given, with only signatures added.
+  let unchanged = false;
+  try {
+    unchanged = sameBytes(splitTransaction(unsigned).message, splitTransaction(signedResult.signed).message);
+  } catch {
+    // Unreadable: treated as changed.
+  }
+  if (!unchanged) {
+    dispatch({ type: "sign-failed", message: "Your wallet changed the transaction you reviewed, so it was not sent." });
+    return;
+  }
   const signature = firstSignature(signedResult.signed);
   dispatch({ type: "signed", signature });
 
@@ -75,7 +87,8 @@ export async function runApprovedSwap(deps: RunDeps): Promise<void> {
   }
 
   const body = asRec(executed.body);
-  if (executed.status === 504 || body.error === "outcome-unknown") {
+  // A server error without one of our own refusals proves nothing about whether the swap was sent.
+  if (executed.status === 504 || body.error === "outcome-unknown" || (executed.status >= 500 && body.ok !== false)) {
     dispatch({ type: "execute-unknown", message: text(body.message) ?? "The result of the swap is not known yet." });
     return;
   }

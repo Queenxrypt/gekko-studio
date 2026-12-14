@@ -26,3 +26,21 @@ export function CoinGeckoAttribution({
     </p>
   );
 }
+
+/** For /onchain data, which comes from GeckoTerminal (same guide). */
+export function OnchainAttribution({ context, className }: { context?: string; className?: string }) {
+  return (
+    <p className={`text-xs leading-relaxed text-ink-muted ${className ?? ""}`}>
+      {context ? <>{context} </> : null}
+      <a
+        href="https://www.geckoterminal.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-semibold text-ink underline decoration-cherry decoration-2 underline-offset-2 hover:text-cherry"
+      >
+        On-chain data provided by GeckoTerminal
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    </p>
+  );
+}

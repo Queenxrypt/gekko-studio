@@ -57,7 +57,8 @@ export function freshness(receivedAtMs: number, nowMs: number, ttlMs: number, ex
   let deadline = receivedAtMs + ttlMs;
   if (expireAt) {
     const providerDeadline = Date.parse(expireAt);
-    if (Number.isFinite(providerDeadline)) deadline = Math.min(deadline, providerDeadline);
+    if (!Number.isFinite(providerDeadline)) return { state: "expired" };
+    deadline = Math.min(deadline, providerDeadline);
   }
   const left = deadline - nowMs;
   return left > 0 ? { state: "fresh", expiresInMs: left } : { state: "expired" };

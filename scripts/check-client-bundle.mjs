@@ -24,6 +24,8 @@ export const FORBIDDEN_MARKERS = [
   "pro-api.coingecko.com",
   "JUPITER_API_KEY",
   "SOLANA_RPC_URL",
+  "UPSTASH_REDIS_REST",
+  "KV_REST_API",
   // Jupiter is called only from server routes (the key, when set, travels in x-api-key).
   "api.jup.ag",
   "x-api-key",
@@ -33,7 +35,7 @@ export const FORBIDDEN_MARKERS = [
   "fakeWalletMode",
 ];
 
-export const SECRET_ENV_VARS = ["COINGECKO_API_KEY", "JUPITER_API_KEY", "SOLANA_RPC_URL"];
+export const SECRET_ENV_VARS = ["COINGECKO_API_KEY", "JUPITER_API_KEY", "SOLANA_RPC_URL", "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN", "KV_REST_API_URL", "KV_REST_API_TOKEN"];
 
 const PRERENDER_EXTENSIONS = [".html", ".rsc", ".body"];
 const MIN_SECRET_LENGTH = 8;

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { freshness, ORDER_TTL_MS } from "./swap-input";
 import { describeExecuteCode, describeOrderBuildError, JupiterParseError, parseExecuteResponse, parseJupiterOrder, readJupiterError } from "./jupiter";
 import { JUP_ERROR_SOL_AAPLON, JUP_QUOTE_SOL_AAPLX, JUP_QUOTE_USDC_AAPLX_RFQ, JUP_QUOTE_USDC_SECURITIZE } from "./test-fixtures";
 
@@ -76,5 +77,22 @@ describe("parseExecuteResponse", () => {
     expect(describeExecuteCode(-1, null)).toMatch(/expired or was not found/);
     expect(describeExecuteCode(-2004, null)).toMatch(/rejected/);
     expect(describeExecuteCode(999, "weird")).toBe("Jupiter reported: weird");
+  });
+});
+
+describe("market maker expiry", () => {
+  const parse = (expireAt: unknown) => parseJupiterOrder({ ...JUP_QUOTE_SOL_AAPLX, expireAt }).expireAt;
+
+  it("reads Unix seconds in text, as live orders send it, and the order really expires then", () => {
+    const at = 1_797_264_302;
+    expect(parse(String(at))).toBe(new Date(at * 1000).toISOString());
+    const received = (at - 5) * 1000;
+    expect(freshness(received, received + 4_999, ORDER_TTL_MS, parse(String(at))).state).toBe("fresh");
+    expect(freshness(received, received + 5_000, ORDER_TTL_MS, parse(String(at))).state).toBe("expired");
+  });
+
+  it("treats an unreadable expiry as expired and a missing one as none", () => {
+    expect(freshness(0, 1, ORDER_TTL_MS, parse("soon")).state).toBe("expired");
+    expect(parse(undefined)).toBeNull();
   });
 });

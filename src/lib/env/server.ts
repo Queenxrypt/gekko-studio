@@ -51,3 +51,20 @@ export function getJupiterApiKey(env: Env = process.env): string | null {
   const value = typeof raw === "string" ? raw.trim() : "";
   return value === "" ? null : value;
 }
+
+/**
+ * Shared store for issued purchase orders (Redis over REST). Null when not
+ * configured or not HTTPS: orders are then refused. URL and token must come
+ * from the same pair of names.
+ */
+export function getOrderStoreConfig(env: Env = process.env): { url: string; token: string } | null {
+  for (const [urlName, tokenName] of [
+    ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"],
+    ["KV_REST_API_URL", "KV_REST_API_TOKEN"],
+  ]) {
+    const url = env[urlName]?.trim() ?? "";
+    const token = env[tokenName]?.trim() ?? "";
+    if (/^https:\/\//.test(url) && token !== "") return { url, token };
+  }
+  return null;
+}

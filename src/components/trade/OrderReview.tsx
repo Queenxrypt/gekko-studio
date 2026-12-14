@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { TokenisedProduct } from "@/lib/catalogue/types";
 import { BUTTON, BUTTON_SOLID } from "@/components/studio/ui";
 import { explorerTxUrl } from "@/lib/trade/bytes";
@@ -34,6 +35,7 @@ export function OrderReview({
   onCancel: () => void;
   onStartOver: () => void;
 }) {
+  const [confirmed, setConfirmed] = useState(false);
   if (flow.step === "idle" || flow.step === "ordering") return null;
 
   if (flow.step === "review") {
@@ -41,7 +43,7 @@ export function OrderReview({
     const expected = productAmount(o.outAmount, tokenState);
     const minimum = productAmount(o.otherAmountThreshold, tokenState);
     const fees = networkFeeLamports(o);
-    const canApprove = expiresInSeconds > 0 && expected !== null && minimum !== null;
+    const canApprove = confirmed && expiresInSeconds > 0 && expected !== null && minimum !== null;
     return (
       <section aria-labelledby="trade-review-heading" className="rounded-[var(--radius-card)] border-2 border-ink bg-ivory p-5 sm:p-7" data-flow="review">
         <h3 id="trade-review-heading" className="font-display text-2xl font-bold">
@@ -59,9 +61,18 @@ export function OrderReview({
           <div className={ROW}><span className="text-ink-muted">Product mint</span><span className="font-mono text-xs break-all">{product.mint}</span></div>
           <div className={ROW}><span className="text-ink-muted">Signing wallet</span><span className="font-mono text-xs break-all">{walletAddress}</span></div>
         </div>
-        <p className="mt-4 rounded-2xl bg-butter px-4 py-3 text-sm font-semibold">
-          Solana transactions cannot be reversed once confirmed. Only approve if you want this exact swap.
-        </p>
+        <div className="mt-4 rounded-2xl bg-butter px-4 py-3 text-sm leading-relaxed">
+          <p className="font-semibold">Before you approve</p>
+          <ul className="mt-1 list-disc space-y-1 pl-5">
+            <li>Solana transactions can’t be reversed once confirmed.</li>
+            {flow.warnings.map((w) => (
+              <li key={w}>{w}</li>
+            ))}
+          </ul>
+          <label className="mt-3 flex items-start gap-2 font-semibold">
+            <input type="checkbox" className="mt-1 size-4 accent-cherry" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />I have read this and want this exact swap.
+          </label>
+        </div>
         <p className="mt-3 text-sm text-ink-muted" aria-live="polite">
           {expiresInSeconds > 0 ? `This order is valid for ${expiresInSeconds} more seconds.` : "This order has expired. Get a fresh one."}
         </p>

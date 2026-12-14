@@ -19,7 +19,8 @@ import { freshness, ORDER_TTL_MS } from "./swap-input";
 export type FlowState =
   | { step: "idle" }
   | { step: "ordering" }
-  | { step: "review"; order: JupiterOrder; receivedAtMs: number; inputKey: string }
+  /** `warnings` belong to this order: the server's checks of it produced them, and nothing later replaces them. */
+  | { step: "review"; order: JupiterOrder; receivedAtMs: number; inputKey: string; warnings: readonly string[] }
   | { step: "signing"; order: JupiterOrder }
   | { step: "submitting"; order: JupiterOrder; signature: string | null }
   | { step: "confirming"; order: JupiterOrder; signature: string; totalOutputAmount: string | null }
@@ -32,7 +33,7 @@ export type FlowState =
 
 export type FlowAction =
   | { type: "request-order" }
-  | { type: "order-received"; order: JupiterOrder; atMs: number; inputKey: string }
+  | { type: "order-received"; order: JupiterOrder; atMs: number; inputKey: string; warnings: readonly string[] }
   | { type: "order-failed"; message: string }
   | { type: "approve"; nowMs: number; inputKey: string | null; checksPassed: boolean }
   | { type: "sign-rejected" }
@@ -61,7 +62,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     case "order-received":
       if (state.step !== "ordering") return state;
       if (!action.order.transaction) return { step: "failed", message: "Jupiter returned no transaction to sign.", signature: null };
-      return { step: "review", order: action.order, receivedAtMs: action.atMs, inputKey: action.inputKey };
+      return { step: "review", order: action.order, receivedAtMs: action.atMs, inputKey: action.inputKey, warnings: action.warnings };
     case "order-failed":
       return state.step === "ordering" ? { step: "failed", message: action.message, signature: null } : state;
     case "approve":

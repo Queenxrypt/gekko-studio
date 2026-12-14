@@ -33,7 +33,7 @@ function render(flow: FlowState, expiresInSeconds = 20) {
 
 describe("OrderReview", () => {
   it("shows the complete review with scaled amounts, fees, route and irreversibility before any signature", () => {
-    const html = render({ step: "review", order, receivedAtMs: 0, inputKey: "k" });
+    const html = render({ step: "review", order, receivedAtMs: 0, inputKey: "k", warnings: ["The issuer can pause all transfers of the token."] });
     expect(html).toContain("Review before signing");
     expect(html).toContain("0.1 SOL");
     expect(html).toContain("0.0174615 AAPLx"); // raw 1739536 x active multiplier, 8 decimals
@@ -42,13 +42,19 @@ describe("OrderReview", () => {
     expect(html).toContain("0.10%");
     expect(html).toContain("0.00214428 SOL"); // 5,000 + 100,000 + 2,039,280 lamports
     expect(html).toContain("Obsidian (SOL → USDC), then Whirlpool (USDC → AAPLx)");
-    expect(html).toContain("cannot be reversed");
+    expect(html).toContain("can’t be reversed");
     expect(html).toContain("valid for 20 more seconds");
-    expect(html).toMatch(/<button[^>]*>Approve and sign in wallet<\/button>/);
+    expect(html).toContain("The issuer can pause all transfers of the token.");
+    expect(html).toContain("I have read this and want this exact swap.");
+  });
+
+  it("keeps approval disabled until the buyer confirms the warnings", () => {
+    const html = render({ step: "review", order, receivedAtMs: 0, inputKey: "k", warnings: ["The issuer can pause all transfers of the token."] });
+    expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Approve and sign in wallet<\/button>/);
   });
 
   it("disables approval once the order has expired", () => {
-    const html = render({ step: "review", order, receivedAtMs: 0, inputKey: "k" }, 0);
+    const html = render({ step: "review", order, receivedAtMs: 0, inputKey: "k", warnings: ["The issuer can pause all transfers of the token."] }, 0);
     expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Approve and sign in wallet<\/button>/);
     expect(html).toContain("This order has expired");
   });

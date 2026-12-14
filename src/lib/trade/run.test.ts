@@ -107,4 +107,24 @@ describe("runApprovedSwap", () => {
     expect(t.types()).toEqual(["sign-failed"]);
     expect(t.d.sign).not.toHaveBeenCalled();
   });
+
+  it("does not submit when the wallet returns a different transaction than the one reviewed", async () => {
+    const changed = SIGNED.slice();
+    changed[changed.length - 1] ^= 1;
+    for (const signed of [changed, SIGNED.slice(0, 40), new Uint8Array()]) {
+      const t = deps({ sign: async () => ({ ok: true, signed }) });
+      await runApprovedSwap(t.d);
+      expect(t.actions).toEqual([{ type: "sign-failed", message: "Your wallet changed the transaction you reviewed, so it was not sent." }]);
+      expect(t.d.execute).not.toHaveBeenCalled();
+    }
+  });
+
+  it("treats an unexplained server error after signing as unknown, and our own refusal as not sent", async () => {
+    const crash = deps({ execute: async () => ({ status: 500, body: null }) });
+    await runApprovedSwap(crash.d);
+    expect(crash.types()).toEqual(["signed", "execute-unknown"]);
+    const refused = deps({ execute: async () => ({ status: 503, body: { ok: false, error: "order-store-unavailable", message: "Nothing was sent." } }) });
+    await runApprovedSwap(refused.d);
+    expect(refused.types()).toEqual(["signed", "execute-failed"]);
+  });
 });

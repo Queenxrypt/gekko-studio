@@ -41,6 +41,7 @@ describe("freshness", () => {
     const received = Date.parse("2026-12-10T12:00:00Z");
     const expireAt = "2026-12-10T12:00:05Z";
     expect(freshness(received, received + 6_000, QUOTE_TTL_MS, expireAt)).toEqual({ state: "expired" });
-    expect(freshness(received, received + 1_000, QUOTE_TTL_MS, "not a date").state).toBe("fresh");
+    // A deadline that exists but cannot be read must never be ignored.
+    expect(freshness(received, received + 1_000, QUOTE_TTL_MS, "not a date").state).toBe("expired");
   });
 });

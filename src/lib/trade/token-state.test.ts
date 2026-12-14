@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { RPC_AAPLON_WITH_CLOCK, RPC_AAPLX_WITH_CLOCK, RPC_GOLD_WITH_CLOCK, RPC_SECURITIZE_WITH_CLOCK } from "./test-fixtures";
-import { describeTokenBehaviour } from "./gate";
+import { highestTransferFeeBps, readTokenControls } from "./controls";
 import { RPC_MINTS_WITH_CLOCK } from "@/lib/portfolio/test-fixtures";
 import { parseTokenState, parseTokenStates, TokenStateParseError } from "./token-state";
 
@@ -133,10 +133,18 @@ describe("gold tokens (real response captured 2026-12-13)", () => {
     expect(s.multiplier).toBeNull();
   });
 
-  it("flags extensions Gekko Studio has not reviewed for review, never as info (fails closed)", () => {
-    const findings = describeTokenBehaviour(state(PAXG));
-    for (const name of ["transferFeeConfig", "mintCloseAuthority", "confidentialTransferFeeConfig"]) {
-      expect(findings.find((f) => f.key === `unknown:${name}`)?.severity, name).toBe("review");
-    }
+  it("names each PAXG and XAUt0 control and the address that holds it", () => {
+    const held = (mint: string) => Object.fromEntries(readTokenControls(state(mint)).filter((c) => c.severity === "disclose").map((c) => [c.key, c.authority]));
+    const PAXOS_KEY = "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk";
+    expect(held(PAXG)).toMatchObject({ "permanent-delegate": PAXOS_KEY, "transfer-fee": PAXOS_KEY, "mint-close": PAXOS_KEY, "confidential-transfer-fee": PAXOS_KEY });
+    expect(Object.keys(held(XAUT0)).sort()).toEqual(["freeze-authority", "mint-authority"]);
+    expect(highestTransferFeeBps(state(PAXG))).toBe(0);
+    expect(highestTransferFeeBps(state(XAUT0))).toBe(0);
+  });
+
+  it("refuses a pause setting it cannot read instead of assuming the token is not paused", () => {
+    const body = clone(RPC_AAPLX_WITH_CLOCK) as { value: [{ data: { parsed: { info: { extensions: { extension: string; state: Record<string, unknown> }[] } } } }] };
+    delete body.value[0].data.parsed.info.extensions.find((e) => e.extension === "pausableConfig")!.state.paused;
+    expect(() => parseTokenState("x", body, READ_AT)).toThrow(/paused/);
   });
 });

@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 // it at build time. Unit tests run in plain Node, so it is stubbed here.
 vi.mock("server-only", () => ({}));
 
-import { getCoinGeckoApiKey, getJupiterApiKey, getSolanaRpcUrl, MissingServerEnvError } from "./server";
+import { getCoinGeckoApiKey, getJupiterApiKey, getOrderStoreConfig, getSolanaRpcUrl, MissingServerEnvError } from "./server";
 
 // Test fixture only: not a real key.
 const FAKE_KEY = "test-fixture-not-a-real-key";
@@ -76,5 +76,16 @@ describe("getJupiterApiKey", () => {
     expect(getJupiterApiKey({})).toBeNull();
     expect(getJupiterApiKey({ JUPITER_API_KEY: "  " })).toBeNull();
     expect(getJupiterApiKey({ JUPITER_API_KEY: " k " })).toBe("k");
+  });
+});
+
+describe("getOrderStoreConfig", () => {
+  const url = "https://store.example.test";
+  it("needs an https URL and a token from the same pair of names", () => {
+    expect(getOrderStoreConfig({ UPSTASH_REDIS_REST_URL: url, UPSTASH_REDIS_REST_TOKEN: "t" })).toEqual({ url, token: "t" });
+    expect(getOrderStoreConfig({ KV_REST_API_URL: url, KV_REST_API_TOKEN: "t" })).toEqual({ url, token: "t" });
+    for (const env of [{}, { UPSTASH_REDIS_REST_URL: url }, { UPSTASH_REDIS_REST_URL: url, KV_REST_API_TOKEN: "t" }, { UPSTASH_REDIS_REST_URL: "http://store.example.test", UPSTASH_REDIS_REST_TOKEN: "t" }]) {
+      expect(getOrderStoreConfig(env)).toBeNull();
+    }
   });
 });

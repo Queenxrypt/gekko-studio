@@ -1,5 +1,5 @@
 import { parseExactDecimal, isRawAmount } from "./decimal";
-import type { CheckOutcome, GateCheck, UserAccountState } from "./gate";
+import type { BlockCause, CheckOutcome, GateCheck, UserAccountState } from "./gate";
 import type { JupiterOrder, RouteStep } from "./jupiter";
 import type { TokenState } from "./token-state";
 
@@ -114,6 +114,24 @@ export function readWalletResponse(v: unknown): WalletBalances | null {
 }
 
 const OUTCOMES: readonly CheckOutcome[] = ["pass", "fail", "unresolved"];
+const CAUSES: readonly BlockCause[] = ["product", "eligibility", "temporary", "order", "gekko", "input"];
+
+/**
+ * An order from /api/trade/order with the warnings from the server's checks
+ * of that same order. Null if either can't be read: an order is never shown
+ * for approval without its own warnings.
+ */
+export function readIssuedOrder(v: unknown): { order: JupiterOrder; warnings: string[] } | null {
+  if (!isRec(v) || v.ok !== true || !isRec(v.gate) || v.gate.purchaseAllowed !== true || !Array.isArray(v.gate.checks) || v.gate.checks.length === 0) return null;
+  const order = readOrder(v.order);
+  if (!order) return null;
+  const warnings = new Set<string>();
+  for (const c of v.gate.checks) {
+    if (!isRec(c) || !Array.isArray(c.warnings) || !c.warnings.every((w) => typeof w === "string")) return null;
+    for (const w of c.warnings) warnings.add(w);
+  }
+  return { order, warnings: [...warnings] };
+}
 
 /** Checks returned with a 403 "purchase-blocked" answer from /api/trade/order. */
 export function readBlockedChecks(v: unknown): GateCheck[] | null {
@@ -122,7 +140,7 @@ export function readBlockedChecks(v: unknown): GateCheck[] | null {
   for (const c of v.gate.checks) {
     if (!isRec(c) || typeof c.id !== "string" || typeof c.name !== "string" || typeof c.summary !== "string") return null;
     if (!OUTCOMES.includes(c.outcome as CheckOutcome)) return null;
-    checks.push({ id: c.id as GateCheck["id"], name: c.name, outcome: c.outcome as CheckOutcome, summary: c.summary, evidence: [] });
+    checks.push({ id: c.id as GateCheck["id"], name: c.name, outcome: c.outcome as CheckOutcome, summary: c.summary, cause: CAUSES.find((x) => x === c.cause) ?? null, warnings: [], evidence: [] });
   }
   return checks;
 }

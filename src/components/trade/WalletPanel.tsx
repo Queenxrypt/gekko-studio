@@ -24,7 +24,7 @@ export function WalletPanel({
   onDisconnect,
   onDismiss,
   locked,
-  noWalletText = "A wallet is only needed to buy, and buying is not available for this product.",
+  noWalletText = "A wallet is only needed to buy, and buying isn’t available in Gekko yet.",
 }: {
   state: WalletState;
   supported: readonly StandardWallet[];

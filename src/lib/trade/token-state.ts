@@ -166,6 +166,8 @@ function parseMintAccount(mint: string, mintAccount: unknown, clock: ClockReadin
   const pausable = extensions.find((e) => e.name === "pausableConfig");
   const defaultState = extensions.find((e) => e.name === "defaultAccountState");
 
+  if (pausable && typeof pausable.state.paused !== "boolean") throw new TokenStateParseError("paused is not a boolean");
+
   return {
     mint,
     program: owner === TOKEN_2022_PROGRAM ? "token-2022" : "token",

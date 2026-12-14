@@ -5,13 +5,21 @@ import type { TokenisedProduct } from "@/lib/catalogue/types";
 import { describeJupiterError, JupiterError, type JupiterClient } from "@/lib/jupiter/client";
 import { describeRpcError, RpcError, type SolanaReader, type WalletRead } from "@/lib/solana/rpc";
 import type { SignatureStatus } from "@/lib/solana/parse";
-import { firstSignature, base64ToBytes } from "./bytes";
+import { base64ToBytes } from "./bytes";
 import { isRawAmount } from "./decimal";
-import { evaluateGate, PURCHASE_POLICY, type GateResult, type PurchasePolicy, type UserAccountState } from "./gate";
+import { NOT_AVAILABLE_YET } from "./buy-status";
+import type { EligibilityProvider, EligibilityState } from "./eligibility";
+import { evaluateGate, passesBeforeOrder, type GateResult, type UserAccountState } from "./gate";
 import type { ExecuteOutcome, JupiterOrder } from "./jupiter";
-import { ORDER_TTL_MS } from "./swap-input";
+import type { IssuedOrder, OrderStore } from "./order-store";
+import { isReleased, PURCHASE_POLICY, type PurchasePolicy } from "./policy";
+import type { SolanaMarketContext } from "./solana-market";
+import { freshness, ORDER_TTL_MS } from "./swap-input";
 import type { TokenState } from "./token-state";
 import { INPUT_TOKENS, isInputTokenId, isSolanaAddress, type InputTokenId } from "./tokens";
+import { parseTransaction, type ParsedTransaction } from "./transaction";
+import { isSignedBy, messageHash } from "./transaction.server";
+import type { TransactionVerifier } from "./verifier.server";
 
 /**
  * Server-side Trade logic behind the /api/trade routes. Dependencies are
@@ -19,11 +27,19 @@ import { INPUT_TOKENS, isInputTokenId, isSolanaAddress, type InputTokenId } from
  * transaction, is unit-tested without network access.
  *
  * Safety properties:
+ * - Purchases are off unless the product is on the release list (policy.ts).
+ *   That is checked first, before anything is read or requested.
  * - A quote never carries a transaction (no taker is sent).
- * - A transaction is requested from Jupiter only after G1-G5 pass on freshly
- *   read data, and returned only if G6 then passes on that order.
- * - /execute accepts only a requestId this server issued, for the same
- *   product, within the order lifetime, and only once.
+ * - A transaction is requested from Jupiter only after G1-G4 pass on freshly
+ *   read data, and returned only if all six checks pass on that order AND the
+ *   transaction itself was decoded, checked and simulated (verifier.server.ts).
+ * - Issued orders live in a store shared by every server instance. Without
+ *   one, no order is issued and nothing is submitted.
+ * - /execute accepts only an order this app issued, for the same product and
+ *   within its lifetime. The signed transaction must be byte for byte the one
+ *   that was issued and carry a valid signature by the same wallet. All six
+ *   checks and the transaction check then run again, and an atomic claim
+ *   allows one submission, ever.
  */
 
 export interface TradeDeps {
@@ -31,6 +47,13 @@ export interface TradeDeps {
   reader: SolanaReader;
   jupiter: JupiterClient;
   getAssetLive: (assetId: string) => Promise<AssetLiveView>;
+  getSolanaMarket: (mint: string) => Promise<SolanaMarketContext>;
+  /** Null when not configured: orders are then refused. */
+  orderStore: OrderStore | null;
+  /** Null when transactions cannot be checked: orders are then refused. */
+  verifier: TransactionVerifier | null;
+  /** None exists yet. Without one, eligibility is "not configured" and G4 stays unresolved. */
+  eligibility?: EligibilityProvider;
   now: () => number;
   policy?: PurchasePolicy;
 }
@@ -61,12 +84,10 @@ export interface BlockedResult {
   gate: GateResult;
 }
 
-interface IssuedOrder {
-  productId: string;
-  taker: string;
-  issuedAtMs: number;
-  used: boolean;
-}
+const STORE_UNAVAILABLE = fail(503, "order-store-unavailable", "Orders cannot be recorded safely right now, so none can be issued or submitted. Nothing was sent.");
+const NOT_RELEASED = fail(403, "purchases-off", NOT_AVAILABLE_YET);
+const UNCHECKED = fail(503, "transaction-unchecked", "The order’s transaction could not be checked right now, so it was not offered or sent. Try again shortly.");
+const ORDER_EXPIRED = fail(410, "order-expired", "This order expired. Get a fresh order and review it again.");
 
 export interface TradeService {
   quote(params: { productId: unknown; input: unknown; amount: unknown }): Promise<QuoteResult | Failure>;
@@ -91,7 +112,6 @@ function jupiterFailure(error: unknown): Failure {
 
 export function createTradeService(deps: TradeDeps): TradeService {
   const policy = deps.policy ?? PURCHASE_POLICY;
-  const issued = new Map<string, IssuedOrder>();
 
   function findProduct(productId: unknown): TokenisedProduct | null {
     return typeof productId === "string" ? (deps.products.find((p) => p.id === productId) ?? null) : null;
@@ -117,14 +137,36 @@ export function createTradeService(deps: TradeDeps): TradeService {
     }
   }
 
-  async function preGate(product: TokenisedProduct, taker: string | null) {
-    const [coingecko, tokenState, wallet] = await Promise.all([
+  async function checkEligibility(wallet: string, productId: string): Promise<EligibilityState> {
+    if (!deps.eligibility) return { state: "not-configured" };
+    const terms = Object.hasOwn(policy.issuerTerms, productId) ? policy.issuerTerms[productId] : null;
+    try {
+      return await deps.eligibility.check({ wallet, productId, termsVersion: terms?.version ?? null, requiredChecks: terms?.requiredChecks ?? [] });
+    } catch {
+      return { state: "unavailable" };
+    }
+  }
+
+  /** Decode, check and simulate the transaction. Null when it is fine, otherwise the refusal. */
+  async function transactionProblem(bytes: Uint8Array, order: JupiterOrder, taker: string): Promise<Failure | null> {
+    if (!deps.verifier) return UNCHECKED;
+    const expected = { taker, inputMint: order.inputMint, outputMint: order.outputMint, inAmount: BigInt(order.inAmount), minOutAmount: BigInt(order.otherAmountThreshold) };
+    const result = await deps.verifier.verify(bytes, expected, policy.order.networkFeeMaxLamports).catch(() => ({ state: "unavailable" as const }));
+    if (result.state === "ok") return null;
+    return result.state === "unavailable" ? UNCHECKED : fail(422, "transaction-rejected", `${result.problems[0] ?? "The order’s transaction did not pass its checks."} Nothing was sent.`);
+  }
+
+  /** Everything the gate needs except the order itself, read now. */
+  async function readGateInputs(product: TokenisedProduct, taker: string) {
+    const [coingecko, tokenState, walletRead, solanaMarket, eligibility] = await Promise.all([
       liveContext(product),
       deps.reader.readTokenState(product.mint).catch(() => null),
-      taker ? deps.reader.readWallet(taker, product.mint).catch(() => null) : Promise.resolve(null),
+      deps.reader.readWallet(taker, product.mint).catch(() => null),
+      deps.getSolanaMarket(product.mint).catch((): SolanaMarketContext => ({ state: "unavailable", reason: "network" })),
+      checkEligibility(taker, product.id),
     ]);
-    const userAccount: UserAccountState = taker === null ? { state: "no-wallet" } : wallet ? wallet.product.account : { state: "unavailable" };
-    return { coingecko, tokenState, userAccount };
+    const userAccount: UserAccountState = walletRead ? walletRead.product.account : { state: "unavailable" };
+    return { product, coingecko, tokenState, userAccount, solanaMarket, eligibility, wallet: taker, quoteError: null, policy };
   }
 
   return {
@@ -174,14 +216,16 @@ export function createTradeService(deps: TradeDeps): TradeService {
       const v = validateSwap(params);
       if (!v.ok) return v;
       if (!isSolanaAddress(params.taker)) return fail(400, "invalid-taker", "Connect a wallet before requesting an order.");
+      if (!isReleased(v.product.id, policy)) return NOT_RELEASED;
       const taker = params.taker;
-      const pre = await preGate(v.product, taker);
-      const nowMs = deps.now();
-      const before = evaluateGate({ product: v.product, ...pre, quote: null, quoteError: null, nowMs, policy });
-      // G1-G5 must pass before Jupiter is even asked for a transaction.
-      if (before.checks.slice(0, 5).some((c) => c.outcome !== "pass")) {
+      const pre = await readGateInputs(v.product, taker);
+      const before = evaluateGate({ ...pre, quote: null, nowMs: deps.now() });
+      // G1-G4 must pass before Jupiter is even asked for a transaction. G5 and G6 judge the order itself.
+      if (!passesBeforeOrder(before)) {
         return { ok: false, status: 403, error: "purchase-blocked", message: "Purchase checks have not passed.", gate: before };
       }
+      if (!deps.orderStore) return STORE_UNAVAILABLE;
+      if (!deps.verifier) return UNCHECKED;
       let order: JupiterOrder;
       try {
         order = await deps.jupiter.order({ inputMint: INPUT_TOKENS[v.input].mint, outputMint: v.product.mint, amount: v.amount, taker });
@@ -190,12 +234,9 @@ export function createTradeService(deps: TradeDeps): TradeService {
       }
       const receivedAtMs = deps.now();
       const gate = evaluateGate({
-        product: v.product,
         ...pre,
         quote: { order, requestedInputMint: INPUT_TOKENS[v.input].mint, requestedAmount: v.amount, receivedAtMs },
-        quoteError: null,
         nowMs: receivedAtMs,
-        policy,
       });
       if (!gate.purchaseAllowed) {
         return { ok: false, status: 403, error: "purchase-blocked", message: "The live order did not pass its checks.", gate };
@@ -203,7 +244,32 @@ export function createTradeService(deps: TradeDeps): TradeService {
       if (order.buildError || !order.transaction) {
         return fail(422, "order-not-buildable", order.buildError?.message ?? "Jupiter returned no transaction to sign.");
       }
-      issued.set(order.requestId, { productId: v.product.id, taker, issuedAtMs: receivedAtMs, used: false });
+      let tx: ParsedTransaction;
+      let bytes: Uint8Array;
+      try {
+        bytes = base64ToBytes(order.transaction);
+        tx = parseTransaction(bytes);
+      } catch {
+        return fail(422, "order-not-buildable", "The order’s transaction has a format Gekko Studio cannot check, so it was not offered for signing.");
+      }
+      if (!tx.signers.some((s) => s.address === taker)) {
+        return fail(422, "order-not-buildable", "The order’s transaction is not for your wallet, so it was not offered for signing.");
+      }
+      const refused = await transactionProblem(bytes, order, taker);
+      if (refused) return refused;
+      try {
+        await deps.orderStore.save(order.requestId, {
+          productId: v.product.id,
+          input: v.input,
+          amount: v.amount,
+          taker,
+          issuedAtMs: receivedAtMs,
+          messageHash: messageHash(tx.message),
+          order: { ...order, transaction: null },
+        });
+      } catch {
+        return STORE_UNAVAILABLE;
+      }
       return { ok: true, order, receivedAt: new Date(receivedAtMs).toISOString(), gate };
     },
 
@@ -213,29 +279,58 @@ export function createTradeService(deps: TradeDeps): TradeService {
       if (typeof params.requestId !== "string" || typeof params.signedTransaction !== "string") {
         return fail(400, "invalid-request", "A request ID and a signed transaction are required.");
       }
-      const entry = issued.get(params.requestId);
+      if (!isReleased(product.id, policy)) return NOT_RELEASED;
+      const requestId = params.requestId;
+      if (!deps.orderStore) return STORE_UNAVAILABLE;
+      let entry: IssuedOrder | null;
+      try {
+        entry = await deps.orderStore.get(requestId);
+      } catch {
+        return STORE_UNAVAILABLE;
+      }
       if (!entry || entry.productId !== product.id) return fail(404, "unknown-order", "This order was not issued by Gekko Studio. Get a fresh order.");
-      if (entry.used) return fail(409, "already-submitted", "This order was already submitted. It will not be sent twice.");
-      if (deps.now() - entry.issuedAtMs > ORDER_TTL_MS) return fail(410, "order-expired", "This order expired. Get a fresh order and review it again.");
+      const { issuedAtMs, order, taker } = entry;
+      const expired = () => freshness(issuedAtMs, deps.now(), ORDER_TTL_MS, order.expireAt).state === "expired";
+      if (expired()) return ORDER_EXPIRED;
+
+      let tx: ParsedTransaction;
       let bytes: Uint8Array;
       try {
         bytes = base64ToBytes(params.signedTransaction);
+        tx = parseTransaction(bytes);
       } catch {
         return fail(400, "invalid-transaction", "The signed transaction could not be read.");
       }
-      if (firstSignature(bytes) === null) return fail(400, "unsigned-transaction", "The transaction is not signed.");
+      if (messageHash(tx.message) !== entry.messageHash) {
+        return fail(400, "transaction-mismatch", "The signed transaction is not the one you reviewed. Nothing was sent.");
+      }
+      if (!isSignedBy(tx, taker)) return fail(400, "unsigned-transaction", "The transaction is not signed by the wallet that requested it. Nothing was sent.");
 
-      // Re-check the gate on fresh data immediately before submission.
-      const pre = await preGate(product, entry.taker);
-      const gate = evaluateGate({ product, ...pre, quote: null, quoteError: null, nowMs: deps.now(), policy });
-      if (gate.checks.slice(0, 5).some((c) => c.outcome !== "pass")) {
+      // All six checks again, on fresh data and on the exact order that was reviewed.
+      const gate = evaluateGate({
+        ...(await readGateInputs(product, taker)),
+        quote: { order, requestedInputMint: INPUT_TOKENS[entry.input].mint, requestedAmount: entry.amount, receivedAtMs: issuedAtMs },
+        nowMs: deps.now(),
+      });
+      if (expired()) return ORDER_EXPIRED;
+      if (!gate.purchaseAllowed) {
         return { ok: false, status: 403, error: "purchase-blocked", message: "Purchase checks no longer pass.", gate };
       }
-      entry.used = true; // before the network call: never submit twice
+      const refused = await transactionProblem(bytes, order, taker);
+      if (refused) return refused;
+      if (expired()) return ORDER_EXPIRED;
+      // Last step before sending. Once claimed, the order can never be sent again, even if sending fails.
       try {
-        return { ok: true, outcome: await deps.jupiter.execute(params.signedTransaction, params.requestId) };
+        if (!(await deps.orderStore.claim(requestId))) return fail(409, "already-submitted", "This order was already submitted. It will not be sent twice.");
+      } catch {
+        return STORE_UNAVAILABLE;
+      }
+      if (expired()) return ORDER_EXPIRED;
+      try {
+        return { ok: true, outcome: await deps.jupiter.execute(params.signedTransaction, requestId) };
       } catch (error) {
-        if (error instanceof JupiterError && (error.kind === "timeout" || error.kind === "network")) {
+        // Only an explicit refusal proves that nothing was sent.
+        if (error instanceof JupiterError && error.kind !== "rejected" && error.kind !== "rate-limited") {
           return fail(504, "outcome-unknown", "The swap was sent, but its result is not known yet. Check the explorer before trying again.");
         }
         return jupiterFailure(error);

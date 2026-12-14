@@ -43,17 +43,12 @@ export function QuoteDetails({
           <dd className="mt-1 font-display text-2xl font-bold" data-testid="quote-out">
             {expected !== null ? `${expected} ${product.symbol}` : "Not shown"}
           </dd>
-          <dd className="mt-0.5 text-xs leading-relaxed text-ink-muted">
-            {expected === null
-              ? `The token’s decimals and multiplier could not be read, so ${order.outAmount} raw base units cannot be converted to ${product.symbol}.`
-              : tokenState?.multiplier
-                ? `Raw ${order.outAmount} base units × multiplier ${tokenState.multiplier}, ${tokenState.decimals} decimals.`
-                : `Raw ${order.outAmount} base units, ${tokenState?.decimals} decimals.`}
-          </dd>
+          {expected === null ? (
+            <dd className="mt-0.5 text-xs leading-relaxed text-ink-muted">We couldn’t read this token’s settings, so the amount can’t be worked out.</dd>
+          ) : null}
           {hasTransferFee(tokenState) ? (
             <dd className="mt-1.5 rounded-lg bg-butter px-2.5 py-1.5 text-xs leading-relaxed font-semibold text-ink" data-testid="transfer-fee-note">
-              This token has a transfer fee setting onchain, so a fee could apply. Gekko Studio does not check the
-              current fee or include it in these figures. If a fee applies, you would receive less.
+              This token can charge a transfer fee, which is not included here. If a fee applies, you would receive less.
             </dd>
           ) : null}
         </div>
