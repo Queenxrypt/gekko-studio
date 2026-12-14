@@ -35,8 +35,7 @@ export const SECTIONS: readonly Section[] = [
     id: "trade",
     name: "Trade",
     href: "/trade",
-    purpose:
-      "Review and, where permitted and supported, acquire an individual tokenised product.",
+    purpose: "See a live price and who can buy, one tokenised product at a time.",
   },
   {
     id: "portfolio",

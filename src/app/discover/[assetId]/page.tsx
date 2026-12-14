@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { CoinGeckoAttribution } from "@/components/attribution/CoinGeckoAttribution";
 import { LiveProductsSection } from "@/components/asset/LiveProductsSection";
 import { ProductsSection } from "@/components/asset/ProductsSection";
 import { AssetGraphic } from "@/components/discover/AssetGraphic";
 import { getAssetTheme, getGraphicKind } from "@/components/discover/assetTheme";
+import { PriceTag } from "@/components/discover/PriceTag";
 import { PageFrame } from "@/components/shell/PageFrame";
 import { getAssetSummaries, getAssetSummary } from "@/lib/catalogue";
+import { getAssetPrices } from "@/lib/catalogue/live.server";
 import { CATEGORY_LABELS } from "@/lib/catalogue/types";
 
 export function generateStaticParams() {
@@ -30,7 +33,7 @@ export default async function AssetDetailPage(
   const summary = getAssetSummary(assetId);
   if (!summary) notFound();
 
-  const { asset, productCount } = summary;
+  const { asset } = summary;
   const theme = getAssetTheme(asset.id);
 
   return (
@@ -68,73 +71,41 @@ export default async function AssetDetailPage(
         <p className="mt-2 text-lg">
           {asset.identity} · {asset.ticker} ({asset.tickerContext})
         </p>
+        <p className="mt-1 max-w-[48ch]">{asset.description}</p>
       </header>
 
-      {/* Underlying vs tokenised: two different things */}
-      <section aria-labelledby="distinction-heading" className="mt-10">
-        <h2
-          id="distinction-heading"
-          className="font-display text-3xl font-bold tracking-tight"
-        >
-          Two different things
-        </h2>
-        <div className="mt-5 grid gap-5 md:grid-cols-[1fr_1.15fr]">
-          <div className="rounded-[var(--radius-card)] border-2 border-ink bg-ivory p-6">
-            <p className="text-xs font-bold tracking-[0.2em] text-ink-muted uppercase">
-              Underlying asset
-            </p>
-            <p className="mt-2 font-display text-2xl font-bold">{asset.identity}</p>
-            <dl className="mt-4 space-y-3 text-sm">
-              <div>
-                <dt className="font-semibold">Ticker</dt>
-                <dd className="text-ink-muted">
-                  {asset.ticker} ({asset.tickerContext})
-                </dd>
-              </div>
-              <div>
-                <dt className="font-semibold">Category</dt>
-                <dd className="text-ink-muted">{CATEGORY_LABELS[asset.category]}</dd>
-              </div>
-              <div>
-                <dt className="font-semibold">Reference price</dt>
-                <dd className="text-ink-muted">
-                  Not shown. Gekko Studio has no separate reference-price
-                  source yet, and a tokenised product’s price is not this
-                  asset’s price.
-                </dd>
-              </div>
-            </dl>
-          </div>
-          <div className="rounded-[var(--radius-card)] bg-blush p-6">
-            <p className="text-xs font-bold tracking-[0.2em] text-ink uppercase">
-              Tokenised products
-            </p>
-            <p className="mt-2 font-display text-2xl font-bold">
-              Tokens on Solana, created by separate issuers
-            </p>
-            <ul className="mt-4 space-y-2 text-sm leading-relaxed">
-              <li>Each product has its own issuer and its own Solana mint address.</li>
-              <li>
-                Its market price comes from its own markets and can differ from
-                the underlying asset’s price.
-              </li>
-              <li>
-                What a holder is entitled to, and who may buy it, depends on
-                the issuer’s terms.
-              </li>
-            </ul>
-          </div>
+      <section aria-label="Price" className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+        <Suspense fallback={<PriceTag price={null} loading large />}>
+          <LivePrice assetId={asset.id} />
+        </Suspense>
+        <div className="max-w-[46ch] space-y-1 text-sm leading-relaxed text-ink-muted">
+          <p>
+            This is the combined price of tokens that track {asset.name}, on every network. It can differ from{" "}
+            {asset.category === "commodities" ? "the metal’s own price" : "the price on the stock exchange"}.
+          </p>
+          <CoinGeckoAttribution />
         </div>
       </section>
 
-      {/* Products on Solana: curated data first, live CoinGecko data streams in */}
-      {productCount > 0 && asset.coingecko ? (
+      {asset.coingecko ? (
         <Suspense fallback={<ProductsSection summary={summary} live={null} />}>
           <LiveProductsSection summary={summary} />
         </Suspense>
       ) : (
         <ProductsSection summary={summary} live={{ state: "not-integrated" }} />
       )}
+
+      <aside className="mt-10 rounded-[var(--radius-card)] bg-blush/60 p-6 text-sm leading-relaxed sm:p-7">
+        <h2 className="font-display text-xl font-bold">A token isn’t the asset itself</h2>
+        <p className="mt-2 max-w-[70ch]">
+          {asset.identity} trades in its usual markets. The products above are separate tokens that track it, made by separate issuers. What you
+          get, and whether you may buy, depends on the issuer’s terms. Being listed here isn’t a recommendation or a sign that you can buy.
+        </p>
+      </aside>
     </PageFrame>
   );
+}
+
+async function LivePrice({ assetId }: { assetId: string }) {
+  return <PriceTag price={(await getAssetPrices())[assetId] ?? null} large />;
 }

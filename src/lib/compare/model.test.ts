@@ -39,8 +39,8 @@ function cellOf(model: ComparisonModel, key: RowKey, productId: string) {
 const rowKeys = (model: ComparisonModel) => model.groups.flatMap((g) => g.rows.map((r) => r.key));
 
 // Synthetic assets: categories and product counts unlike the real catalogue.
-const metal: UnderlyingAsset = { id: "test-metal", name: "Test Metal", identity: "A metal", ticker: "TMX", tickerContext: "Test code", category: "commodities" };
-const fund: UnderlyingAsset = { id: "test-fund", name: "Test Fund", identity: "A fund", ticker: "TFD", tickerContext: "Test exchange", category: "etfs", coingecko: { rwaId: "test-fund" } };
+const metal: UnderlyingAsset = { id: "test-metal", name: "Test Metal", identity: "A metal", description: "Test asset.", ticker: "TMX", tickerContext: "Test code", category: "commodities" };
+const fund: UnderlyingAsset = { id: "test-fund", name: "Test Fund", identity: "A fund", description: "Test asset.", ticker: "TFD", tickerContext: "Test exchange", category: "etfs", coingecko: { rwaId: "test-fund" } };
 const product = (assetId: string, n: number): TokenisedProduct => ({
   id: `${assetId}-p${n}`,
   assetId,
@@ -127,13 +127,13 @@ describe("live CoinGecko values (real recorded responses)", () => {
     expect(cellOf(model, "venues", SECURITIZE)).toMatchObject({ state: "not-provided", note: "CoinGecko lists no markets for this token." });
   });
 
-  it("keeps issuer documents, restrictions and onchain state as 'Not checked', and purchase blocked", () => {
+  it("shows who can buy, issuer controls and redeeming for every product, and never a purchase status", () => {
     for (const p of appleProducts) {
-      expect(cellOf(model, "issuer-docs", p.id).state).toBe("not-checked");
-      expect(cellOf(model, "restrictions", p.id).state).toBe("not-checked");
-      expect(cellOf(model, "onchain-check", p.id).state).toBe("not-checked");
-      expect(cellOf(model, "purchase-checks", p.id)).toMatchObject({ state: "not-checked", text: "Purchase blocked" });
+      for (const key of ["what-you-hold", "who-can-buy", "issuer-controls", "selling"] as const) expect(cellOf(model, key, p.id), `${p.id} ${key}`).toMatchObject({ state: "value", source: "Research" });
     }
+    expect(cellOf(model, "issuer-controls", SECURITIZE).text).toMatch(/block wallets it hasn’t approved/);
+    expect(JSON.stringify(model)).not.toMatch(/purchase blocked|checks not run/i);
+    expect(model.products.find((p) => p.id === SECURITIZE)?.listed).toBe(false);
   });
 });
 

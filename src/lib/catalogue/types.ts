@@ -20,6 +20,8 @@ export interface UnderlyingAsset {
   name: string;
   /** Full identity, e.g. "Apple Inc. common stock". */
   identity: string;
+  /** One short sentence on what it is, e.g. what the company does. Public facts, entered by hand. */
+  description: string;
   /** Ticker or code of the underlying asset, e.g. "AAPL" or "XAU". */
   ticker: string;
   /** Where the ticker comes from, e.g. "Nasdaq" or "ISO 4217 code". */
@@ -77,28 +79,4 @@ export interface TokenisedProduct {
     /** ISO date the IDs were recorded from the API response. */
     recordedOn: string;
   };
-}
-
-/** One entry of the six distinct availability states (PRODUCT_SPEC.md §6.1). */
-export type StatusTone =
-  | "confirmed" // checked live against CoinGecko and matched
-  | "recorded" // known from curated research only
-  | "unchecked" // not checked
-  | "problem" // checked and did not match, or could not be resolved
-  | "blocked"; // purchase blocked
-
-export interface ProductStatus {
-  key:
-    | "coingecko-listing"
-    | "tokenised-identification"
-    | "solana-mapping"
-    | "onchain-verification"
-    | "jupiter-route"
-    | "purchase-checks";
-  /** Neutral name of the check, never phrased as an outcome. */
-  label: string;
-  /** Short visible state, e.g. "Not run". */
-  state: string;
-  tone: StatusTone;
-  detail: string;
 }

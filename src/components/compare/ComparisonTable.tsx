@@ -56,8 +56,8 @@ export function ComparisonTable({
           style={{ "--cols": products.length } as React.CSSProperties}
         >
           <caption className="sr-only">
-            {model.assetName} tokenised products compared field by field. Values come from CoinGecko or the curated
-            research mapping, as marked in each cell.
+            {model.assetName} tokenised products compared field by field. Values come from CoinGecko or
+            Gekko Studio’s research, as marked in each cell.
           </caption>
           <colgroup>
             <col className="w-[7rem] sm:w-[12rem]" />

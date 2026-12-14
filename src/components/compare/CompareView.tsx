@@ -104,7 +104,7 @@ export function CompareView({
           <p className="mt-1 text-sm text-ink-muted">
             {active.productCount === 0
               ? "No tokenised products recorded."
-              : `${active.productCount} tokenised ${active.productCount === 1 ? "product" : "products"} in the curated research mapping. Compare up to ${COMPARE_LIMIT_PER_ASSET}.`}{" "}
+              : `${active.productCount} tokenised ${active.productCount === 1 ? "product" : "products"} to compare. Pick up to ${COMPARE_LIMIT_PER_ASSET}.`}{" "}
             <Link href={`/discover/${active.id}`} className={LINK}>View {active.name} in Discover</Link>
           </p>
           {model.priceNote ? (
@@ -115,8 +115,7 @@ export function CompareView({
             <div className={`mt-5 ${PANEL}`}>
               <p className="font-display text-xl font-bold">There is nothing to compare for {active.name} yet.</p>
               <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink-muted">
-                Gekko Studio has not recorded a tokenised {active.name} product on Solana. Products appear here once
-                their Solana mint is recorded from a sourced mapping.
+                Gekko Studio has no tokenised {active.name} product on Solana yet.
               </p>
             </div>
           ) : (
@@ -166,9 +165,8 @@ export function CompareView({
               )}
 
               <p className="mt-6 rounded-2xl bg-butter px-5 py-4 text-sm leading-relaxed">
-                <strong>A comparison, not a recommendation.</strong> Gekko Studio does not rank or score products. A
-                CoinGecko listing, price or market does not mean a product can be bought here, or that it is
-                available to you. Purchase checks have not run.
+                <strong>A comparison, not a recommendation.</strong> Gekko Studio does not rank or score products.
+                Being compared here doesn’t mean a product is available to you.
               </p>
             </>
           )}
@@ -237,7 +235,7 @@ function ProductPicker({
         {atLimit ? <span className="font-normal text-ink-muted"> · limit reached, remove one to add another</span> : null}
       </p>
       <ul className="mt-2 flex flex-wrap gap-2">
-        {model.products.map((p) => {
+        {model.products.filter((p) => p.listed || pickedIds.includes(p.id)).map((p) => {
           const picked = pickedIds.includes(p.id);
           const label = `${p.issuer} ${p.symbol}`;
           return (

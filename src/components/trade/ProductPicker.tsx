@@ -1,11 +1,10 @@
 import Link from "next/link";
 import type { TokenisedProduct, UnderlyingAsset } from "@/lib/catalogue/types";
-import { PURCHASE_POLICY } from "@/lib/trade/gate";
 
 /**
  * Catalogue products, one underlying asset at a time: pick the asset, then
- * one of its products. Every product carries its blocked status: being listed
- * here does not make a product purchasable.
+ * one of its products. What buying involves is answered after a product is
+ * picked, so nothing here suggests that it can or cannot be bought.
  */
 export function ProductPicker({
   assets,
@@ -24,11 +23,10 @@ export function ProductPicker({
   return (
     <section aria-labelledby="trade-pick-heading" className="mt-10">
       <h2 id="trade-pick-heading" className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-        Choose a tokenised product
+        Choose a product
       </h2>
       <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-ink-muted">
-        Each product is a separate token from a separate issuer, even when it tracks the same underlying asset. Pick the
-        underlying asset first.
+        Pick an asset, then one of the tokens that track it. Each issuer sets its own terms.
       </p>
       <nav aria-label="Underlying assets" className="mt-5">
         <ul className="flex flex-wrap gap-2">
@@ -65,8 +63,6 @@ export function ProductPicker({
               .filter((p) => p.assetId === active.id)
               .map((p) => {
                 const selected = p.id === activeId;
-                // Without verified eligibility (G4) a purchase can never pass; the other checks run on selection.
-                const blocked = !PURCHASE_POLICY.eligibilityVerifiedFor.includes(p.id);
                 return (
                   <li key={p.id}>
                     <Link
@@ -77,10 +73,7 @@ export function ProductPicker({
                       }`}
                     >
                       <span className="font-display text-xl font-extrabold">{p.symbol}</span>
-                      <span className={`text-sm ${selected ? "text-ivory/85" : "text-ink-muted"}`}>Issuer: {p.issuer}</span>
-                      <span className={`mt-2 inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${selected ? "bg-cherry text-ivory" : "bg-blush/70 text-ink"}`}>
-                        <span aria-hidden="true">■</span> {blocked ? "Purchase blocked" : "Checks run when selected"}
-                      </span>
+                      <span className={`text-sm ${selected ? "text-ivory/85" : "text-ink-muted"}`}>by {p.issuer}</span>
                     </Link>
                   </li>
                 );
@@ -91,8 +84,8 @@ export function ProductPicker({
       {activeId === null ? (
         <p className="mt-5 rounded-2xl bg-butter px-5 py-4 text-sm font-semibold">
           {active
-            ? "Pick a product to see its details, purchase checks and a live price quote."
-            : "Pick an underlying asset, then one of its products, to see its details, purchase checks and a live price quote."}
+            ? "Pick a product to see who can buy it and a live price."
+            : "Pick an asset to see its products."}
         </p>
       ) : null}
     </section>

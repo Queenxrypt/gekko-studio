@@ -9,7 +9,6 @@ import {
   composeLiveView,
   LAST_GOOD_MAX_AGE_MS,
   matchedTokenIds,
-  summariseLiveView,
 } from "./mapping-check";
 import type { TokenisedProduct } from "./types";
 
@@ -213,13 +212,5 @@ describe("applyFallback: curated fallback and stale handling", () => {
   it("drops the last good result once it is too old", () => {
     const old = { view: live, storedAtMs: now - LAST_GOOD_MAX_AGE_MS - 1 };
     expect(applyFallback(unavailable, old, now).state).toBe("unavailable");
-  });
-});
-
-describe("summariseLiveView", () => {
-  it("counts matched products", () => {
-    const detail = withToken(rwa(), "apple-xstock", { platforms: {} });
-    const view = composeLiveView("apple", apple, ok(detail), ok(markets()));
-    expect(summariseLiveView(view, 4)).toEqual({ state: "live", matched: 3, total: 4, at: FETCHED_AT });
   });
 });

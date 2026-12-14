@@ -1,7 +1,6 @@
 import type { Fetched } from "@/lib/coingecko/errors";
 import type { CoinMarket, RwaDetail } from "@/lib/coingecko/validate";
 import type {
-  AssetLiveSummary,
   AssetLiveView,
   MappingCheck,
   MarketView,
@@ -164,7 +163,7 @@ export interface LastGood {
 /**
  * When live data is unavailable, fall back to the last successful view if it
  * is recent enough, clearly marked stale. Otherwise stay unavailable, and
- * the UI shows curated research data only.
+ * the UI shows Gekko Studio’s own research only.
  */
 export function applyFallback(
   view: AssetLiveView,
@@ -174,11 +173,4 @@ export function applyFallback(
   if (view.state !== "unavailable") return view;
   if (!lastGood || nowMs - lastGood.storedAtMs > LAST_GOOD_MAX_AGE_MS) return view;
   return { ...lastGood.view, state: "stale", failedAt: view.failedAt, reason: view.reason };
-}
-
-export function summariseLiveView(view: AssetLiveView, productCount: number): AssetLiveSummary {
-  if (view.state === "not-integrated") return { state: view.state, matched: 0, total: productCount, at: null };
-  if (view.state === "unavailable") return { state: view.state, matched: 0, total: productCount, at: view.failedAt };
-  const matched = Object.values(view.products).filter((p) => p.check.status === "matched").length;
-  return { state: view.state, matched, total: productCount, at: view.fetchedAt };
 }

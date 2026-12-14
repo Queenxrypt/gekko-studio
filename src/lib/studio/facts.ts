@@ -1,4 +1,4 @@
-import { getAllProducts, getUnderlyingAssets } from "@/lib/catalogue";
+import { getRecordedProducts, getUnderlyingAssets } from "@/lib/catalogue";
 import { CATEGORY_LABELS, type TokenisedProduct, type UnderlyingAsset } from "@/lib/catalogue/types";
 import type { ProductFacts } from "./breakdown";
 
@@ -8,7 +8,7 @@ import type { ProductFacts } from "./breakdown";
  * left out rather than given a guessed asset or category.
  */
 export function buildProductFacts(
-  products: readonly TokenisedProduct[] = getAllProducts(),
+  products: readonly TokenisedProduct[] = getRecordedProducts(),
   assets: readonly UnderlyingAsset[] = getUnderlyingAssets(),
 ): Map<string, ProductFacts> {
   const assetById = new Map(assets.map((a) => [a.id, a]));

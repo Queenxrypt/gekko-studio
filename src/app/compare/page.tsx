@@ -5,7 +5,7 @@ import { CompareView } from "@/components/compare/CompareView";
 import { LiveCompare } from "@/components/compare/LiveCompare";
 import { KeyTerms } from "@/components/education/KeyTerms";
 import { PageFrame } from "@/components/shell/PageFrame";
-import { getAllProducts, getProductsForAsset, getUnderlyingAssets } from "@/lib/catalogue";
+import { getListedProducts, getRecordedProductsForAsset, getUnderlyingAssets } from "@/lib/catalogue";
 import { buildComparison, compareAssetOptions, type CompareAssetOption } from "@/lib/compare/model";
 import { getSection } from "@/lib/sections";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Compare | Gekko Studio" };
 
 export default function ComparePage(props: PageProps<"/compare">) {
   const section = getSection("compare");
-  const options = compareAssetOptions(getUnderlyingAssets(), getAllProducts());
+  const options = compareAssetOptions(getUnderlyingAssets(), getListedProducts());
 
   return (
     <PageFrame>
@@ -56,7 +56,7 @@ async function CompareForAsset({
   if (!known) return <CompareView options={options} activeAssetId={assetId} model={null} />;
 
   // Curated data first; live CoinGecko data streams in.
-  const curated = buildComparison(known, getProductsForAsset(known.id), null, null);
+  const curated = buildComparison(known, getRecordedProductsForAsset(known.id), null, null);
   return (
     <Suspense fallback={<CompareView options={options} activeAssetId={known.id} model={curated} />}>
       <LiveCompare options={options} assetId={known.id} />

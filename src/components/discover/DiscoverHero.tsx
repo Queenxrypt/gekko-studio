@@ -18,11 +18,11 @@ export function DiscoverHero() {
           id="discover-heading"
           className="max-w-[14ch] font-display text-[2.9rem] leading-[0.95] font-extrabold tracking-[-0.045em] sm:text-7xl 2xl:text-[5.5rem]"
         >
-          Own a piece of what you believe in.
+          Explore tokenised assets
         </h1>
         <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-ivory/95 sm:text-xl">
-          Explore tokenised real-world assets on Solana. Compare products,
-          understand issuers and build your portfolio.
+          Find tokens on Solana that track stocks, ETFs and gold. See prices,
+          who can buy and what each issuer controls.
         </p>
       </div>
 

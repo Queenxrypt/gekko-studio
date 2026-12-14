@@ -11,7 +11,7 @@ export function CompareStatusBanner({ model }: { model: ComparisonModel }) {
   switch (model.liveState) {
     case "loading":
       title = "Loading live CoinGecko data…";
-      body = "Showing the curated research mapping until it arrives.";
+      body = "Showing Gekko Studio’s own research until it arrives.";
       break;
     case "live":
       tone = "border-ink bg-ivory";
@@ -26,10 +26,10 @@ export function CompareStatusBanner({ model }: { model: ComparisonModel }) {
     case "unavailable":
       tone = "border-cherry bg-butter";
       title = "Live CoinGecko data unavailable";
-      body = `${model.liveFailure ?? ""} Showing curated research data only.`;
+      body = `${model.liveFailure ?? ""} Showing Gekko Studio’s own research only.`;
       break;
     default:
-      title = "Curated research data only";
+      title = "Gekko Studio’s research only";
       body = "Live CoinGecko data is not enabled for this asset yet.";
   }
 

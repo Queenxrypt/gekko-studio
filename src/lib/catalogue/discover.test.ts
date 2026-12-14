@@ -3,8 +3,6 @@ import { TOKENISED_PRODUCTS, UNDERLYING_ASSETS } from "./catalogue";
 import {
   countByCategory,
   filterAssets,
-  getProductStatuses,
-  shortenAddress,
   summariseAssets,
 } from "./discover";
 import type { TokenisedProduct, UnderlyingAsset } from "./types";
@@ -27,7 +25,7 @@ describe("summariseAssets", () => {
   const lone: UnderlyingAsset = {
     id: "lone",
     name: "Lone",
-    identity: "Lone Corp. common stock",
+    identity: "Lone Corp. common stock", description: "Test asset.",
     ticker: "LONE",
     tickerContext: "test",
     category: "stocks",
@@ -52,7 +50,7 @@ describe("summariseAssets", () => {
     const asset: UnderlyingAsset = {
       id: "x",
       name: "X",
-      identity: "X",
+      identity: "X", description: "Test asset.",
       ticker: "X",
       tickerContext: "test",
       category: "stocks",
@@ -137,126 +135,5 @@ describe("countByCategory", () => {
       etfs: 1,
       commodities: 1,
     });
-  });
-});
-
-describe("getProductStatuses", () => {
-  const statuses = getProductStatuses(TOKENISED_PRODUCTS[0]);
-
-  it("returns the six distinct states in order", () => {
-    expect(statuses.map((s) => s.key)).toEqual([
-      "coingecko-listing",
-      "tokenised-identification",
-      "solana-mapping",
-      "onchain-verification",
-      "jupiter-route",
-      "purchase-checks",
-    ]);
-  });
-
-  it("fails closed: purchase is blocked and live checks are not claimed", () => {
-    const byKey = Object.fromEntries(statuses.map((s) => [s.key, s]));
-    expect(byKey["purchase-checks"].tone).toBe("blocked");
-    expect(byKey["onchain-verification"].tone).toBe("unchecked");
-    expect(byKey["jupiter-route"].tone).toBe("unchecked");
-    expect(byKey["purchase-checks"].state).toBe("Not run");
-    expect(byKey["purchase-checks"].detail).toMatch(
-      /blocked until all required checks/i,
-    );
-  });
-
-  it("never phrases a label or state as an outcome", () => {
-    for (const s of statuses) {
-      expect(s.label).not.toMatch(/\b(passed|verified|approved)\b/i);
-      expect(s.state).not.toMatch(/\b(passed|verified|approved)\b/i);
-    }
-  });
-});
-
-describe("shortenAddress", () => {
-  it("keeps both ends of a long address", () => {
-    expect(shortenAddress("XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp")).toBe(
-      "XsbE…JzJp",
-    );
-  });
-
-  it("leaves short values unchanged", () => {
-    expect(shortenAddress("abc")).toBe("abc");
-  });
-});
-
-describe("getProductStatuses with live CoinGecko context", () => {
-  const product = TOKENISED_PRODUCTS[0];
-  const matched = {
-    productId: product.id,
-    check: {
-      status: "matched" as const,
-      tokenId: "apple-xstock",
-      tokenName: "Apple xStock",
-      issuerId: "xstocks-ecosystem",
-      issuerName: "xStocks",
-      networkCount: 6,
-    },
-    market: null,
-    marketNote: null,
-  };
-  const at = "2026-12-09T14:35:00.000Z";
-  const byKey = (list: ReturnType<typeof getProductStatuses>) =>
-    Object.fromEntries(list.map((s) => [s.key, s]));
-
-  const contexts = [
-    { state: "loading" as const },
-    { state: "not-integrated" as const },
-    { state: "unavailable" as const, reason: "server" as const },
-    { state: "live" as const, fetchedAt: at, view: matched },
-    { state: "stale" as const, fetchedAt: at, failedAt: at, reason: "rate-limited" as const, view: matched },
-    {
-      state: "live" as const,
-      fetchedAt: at,
-      view: { ...matched, check: { status: "mint-mismatch" as const, tokenId: "apple-xstock", returnedSolanaAddress: null } },
-    },
-  ];
-
-  it.each(contexts.map((c) => [c.state, c]))(
-    "keeps onchain, Jupiter and purchase checks unchanged (%s)",
-    (_state, context) => {
-      const s = byKey(getProductStatuses(product, context));
-      expect(s["onchain-verification"].state).toBe("Not checked");
-      expect(s["jupiter-route"].state).toBe("Not checked");
-      expect(s["purchase-checks"]).toMatchObject({ state: "Not run", tone: "blocked" });
-    },
-  );
-
-  it("shows a live match as confirmed, but not as onchain verification", () => {
-    const s = byKey(getProductStatuses(product, contexts[3]));
-    expect(s["coingecko-listing"]).toMatchObject({ state: "Confirmed live", tone: "confirmed" });
-    expect(s["solana-mapping"]).toMatchObject({ state: "Matches CoinGecko", tone: "confirmed" });
-    expect(s["solana-mapping"].detail).toMatch(/not an onchain check/);
-  });
-
-  it("does not present stale results as live", () => {
-    const s = byKey(getProductStatuses(product, contexts[4]));
-    expect(s["coingecko-listing"]).toMatchObject({ state: "Confirmed earlier", tone: "recorded" });
-    expect(s["coingecko-listing"].detail).toMatch(/refresh failed/);
-  });
-
-  it("shows a mint mismatch as a problem, never as confirmed", () => {
-    const s = byKey(getProductStatuses(product, contexts[5]));
-    expect(s["solana-mapping"]).toMatchObject({ state: "Mismatch", tone: "problem" });
-    expect(s["coingecko-listing"].tone).toBe("problem");
-  });
-
-  it("falls back to curated research, with the reason, when live data is unavailable", () => {
-    const s = byKey(getProductStatuses(product, contexts[2]));
-    expect(s["coingecko-listing"]).toMatchObject({ state: "Recorded in research", tone: "recorded" });
-    expect(s["coingecko-listing"].detail).toMatch(/Live check unavailable/);
-  });
-
-  it("never uses outcome words in any context", () => {
-    for (const context of contexts) {
-      for (const s of getProductStatuses(product, context)) {
-        expect(`${s.label} ${s.state}`).not.toMatch(/\b(passed|verified|approved|buyable|purchasable)\b/i);
-      }
-    }
   });
 });

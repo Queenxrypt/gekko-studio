@@ -6,7 +6,7 @@ import { buildProductFacts } from "./facts";
 const asset: UnderlyingAsset = {
   id: "test-fund",
   name: "Test Fund",
-  identity: "A synthetic fund used only in tests",
+  identity: "A synthetic fund used only in tests", description: "Test asset.",
   ticker: "TST",
   tickerContext: "Test",
   category: "etfs",

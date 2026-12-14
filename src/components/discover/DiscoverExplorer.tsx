@@ -9,17 +9,17 @@ import {
   type AssetSummary,
   type CategoryFilter,
 } from "@/lib/catalogue/discover";
-import type { AssetLiveSummary } from "@/lib/catalogue/live-types";
+import type { AssetPrice } from "@/lib/catalogue/live-types";
 import { AssetCard } from "./AssetCard";
 
 /** Search plus category filters, applied together, over the asset catalogue. */
 export function DiscoverExplorer({
   summaries,
-  liveSummaries = null,
+  prices = null,
 }: {
   summaries: readonly AssetSummary[];
-  /** Live CoinGecko check results per asset id; null while loading. */
-  liveSummaries?: Record<string, AssetLiveSummary> | null;
+  /** Tokenised market price per asset ID; null while loading. */
+  prices?: Record<string, AssetPrice> | null;
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryFilter>("all");
@@ -41,14 +41,11 @@ export function DiscoverExplorer({
     <section aria-labelledby="catalogue-heading" className="mt-12">
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-xs font-bold tracking-[0.25em] text-cherry uppercase">
-            Catalogue
-          </p>
           <h2
             id="catalogue-heading"
-            className="mt-1 font-display text-3xl font-bold tracking-tight"
+            className="font-display text-3xl font-bold tracking-tight"
           >
-            Underlying assets
+            Explore assets
           </h2>
         </div>
 
@@ -120,14 +117,14 @@ export function DiscoverExplorer({
           {category !== "all" ? ` in ${activeLabel}` : ""}
           {query.trim() ? ` matching “${query.trim()}”` : ""}.
         </p>
-        <CoinGeckoAttribution context="Listing checks on these cards." />
+        <CoinGeckoAttribution context="Prices combine the tokens that track each asset. They can differ from the asset’s own price." />
       </div>
 
       {results.length > 0 ? (
         <ul className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 2xl:grid-cols-4">
           {results.map((summary) => (
             <li key={summary.asset.id} className="flex">
-              <AssetCard summary={summary} live={liveSummaries ? (liveSummaries[summary.asset.id] ?? null) : null} loading={liveSummaries === null} />
+              <AssetCard summary={summary} price={prices?.[summary.asset.id] ?? null} loading={prices === null} />
             </li>
           ))}
         </ul>

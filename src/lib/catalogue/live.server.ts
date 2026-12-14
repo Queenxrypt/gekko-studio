@@ -1,11 +1,12 @@
 import "server-only";
 
 import { connection } from "next/server";
-import { getCoinMarkets, getRwaDetail, getRwaTickers } from "@/lib/coingecko/cached";
+import { getCoinMarkets, getRwaDetail, getRwaMarkets, getRwaTickers } from "@/lib/coingecko/cached";
 import { TOKENISED_PRODUCTS, UNDERLYING_ASSETS } from "./catalogue";
-import type { AssetLiveSummary, AssetLiveView, AssetVenueView } from "./live-types";
-import { summariseLiveView, type LastGood } from "./mapping-check";
+import type { AssetLiveView, AssetPrice, AssetVenueView } from "./live-types";
+import type { LastGood } from "./mapping-check";
 import { createLiveService } from "./live-service";
+import { createPriceService, type PriceMemory } from "./price-service";
 import { createVenueService } from "./venue-service";
 import type { VenueLastGood } from "./venues";
 
@@ -35,17 +36,14 @@ export async function getAssetLiveView(assetId: string): Promise<AssetLiveView> 
   return getAssetLiveViewFor(asset, products);
 }
 
-/** Live summaries for Discover cards, for every asset with live data enabled. */
-export async function getLiveSummaries(): Promise<Record<string, AssetLiveSummary>> {
+const priceMemory: PriceMemory = { last: null };
+
+const getPrices = createPriceService({ getRwaMarkets, now: () => Date.now(), memory: priceMemory });
+
+/** Tokenised market price per asset ID, for Discover and the asset page. One request covers every asset. */
+export async function getAssetPrices(): Promise<Record<string, AssetPrice>> {
   await connection();
-  const entries = await Promise.all(
-    UNDERLYING_ASSETS.map(async (asset) => {
-      const products = TOKENISED_PRODUCTS.filter((p) => p.assetId === asset.id);
-      const view = await getAssetLiveViewFor(asset, products);
-      return [asset.id, summariseLiveView(view, products.length)] as const;
-    }),
-  );
-  return Object.fromEntries(entries);
+  return getPrices(UNDERLYING_ASSETS);
 }
 
 const venueLastGood = new Map<string, VenueLastGood>();

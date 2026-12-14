@@ -1,226 +1,181 @@
 import Link from "next/link";
-import { CoinGeckoAttribution } from "@/components/attribution/CoinGeckoAttribution";
-import { getProductStatuses } from "@/lib/catalogue/discover";
-import { describeFailure, type MarketView, type ProductLiveContext } from "@/lib/catalogue/live-types";
+import { Change } from "@/components/discover/PriceTag";
+import { FACTS_READ_ON, issuerFacts, mainPowers, whoCanBuy } from "@/lib/catalogue/issuer-facts";
+import type { ProductLiveContext } from "@/lib/catalogue/live-types";
 import type { TokenisedProduct } from "@/lib/catalogue/types";
-import { formatSignedPercent, formatUsd, formatUsdCompact, formatUtc } from "@/lib/format";
+import { formatUsd, formatUsdCompact, formatUtc } from "@/lib/format";
 import { CopyButton } from "./CopyButton";
+import { IssuerDetails } from "./IssuerDetails";
 import { SelectionActions } from "./SelectionActions";
-import { StatusList } from "./StatusList";
 
-const DT = "text-xs font-semibold tracking-wide text-ink-muted uppercase";
-const NOTE = "mt-0.5 text-sm leading-relaxed text-ink-muted";
-const CELL = "bg-ivory px-4 py-4";
+const LINK = "font-semibold text-cherry underline underline-offset-2";
+const SUMMARY = "cursor-pointer py-3 font-semibold hover:text-cherry";
 
 /**
- * One tokenised product on Solana: curated identity (issuer, mint), the live
- * CoinGecko cross-check and market data when available, and availability
- * states. Market data is this token's price, never the underlying asset's.
+ * One tokenised product. The things that could matter most to a buyer (who
+ * may buy, what the issuer can do) are always visible. Everything else is one
+ * tap away, with the token address and sources in their own section. Whether
+ * a purchase is possible is answered in Trade, not here.
  */
-export function ProductCard({
-  product,
-  assetName,
-  live,
-}: {
-  product: TokenisedProduct;
-  /** Underlying asset name, used to say this is not its price. */
-  assetName: string;
-  live: ProductLiveContext;
-}) {
+export function ProductCard({ product, assetName, live }: { product: TokenisedProduct; assetName: string; live: ProductLiveContext }) {
   const label = `${product.issuer} ${product.symbol}`;
-  const explorerUrl = `https://explorer.solana.com/address/${product.mint}`;
-  const liveView = live.state === "live" || live.state === "stale" ? live.view : null;
-  const check = liveView?.check;
-  const market = liveView?.market ?? null;
+  const facts = issuerFacts(product);
+  const who = whoCanBuy(facts);
+  const controls = mainPowers(facts);
 
   return (
-    <article className="rounded-[var(--radius-card)] border border-line bg-stone p-5 sm:p-7">
-      <header className="flex flex-wrap items-start justify-between gap-3">
+    <article className="flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-stone p-5 sm:p-7">
+      <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         <div>
-          <p className="text-xs font-bold tracking-[0.2em] text-cherry uppercase">
-            Tokenised product
-          </p>
-          <h3 className="mt-1 font-display text-3xl font-extrabold tracking-tight">
-            {product.symbol}
-          </h3>
+          <h3 className="font-display text-3xl font-extrabold tracking-tight">{product.symbol}</h3>
           <p className="text-sm text-ink-muted">
-            Issuer: <span className="font-semibold text-ink">{product.issuer}</span>
+            by <span className="font-semibold text-ink">{product.issuer}</span> · on Solana
           </p>
         </div>
-        <span className="rounded-full bg-ink px-3 py-1 text-xs font-semibold text-ivory">
-          Network: Solana
-        </span>
+        <ProductPrice live={live} />
       </header>
 
-      <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-line bg-line text-sm">
-        <div className={CELL}>
-          <dt className={DT}>Solana mint address</dt>
-          <dd className="mt-1 flex flex-wrap items-center gap-2">
-            <code className="font-mono text-[0.8rem] break-all">{product.mint}</code>
-            <CopyButton value={product.mint} label={`Copy ${label} mint address`} />
-            <a
-              href={explorerUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-semibold text-cherry underline underline-offset-2"
-            >
-              Solana Explorer<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </dd>
-          <dd className={NOTE}>From the curated research mapping.</dd>
-        </div>
+      <p className="mt-4 leading-relaxed">{facts.whatYouHold}</p>
 
-        {check?.status === "matched" ? (
-          <div className={CELL}>
-            <dt className={DT}>CoinGecko identity</dt>
-            <dd className="mt-1">
-              <span className="font-semibold">{check.tokenName}</span>
-              <span className="text-ink-muted"> · issuer {check.issuerName}</span>
-            </dd>
-            <dd className={NOTE}>
-              Token ID <code className="font-mono text-[0.8rem] text-ink">{check.tokenId}</code>
-              {" · "}issuer ID <code className="font-mono text-[0.8rem] text-ink">{check.issuerId}</code>
-            </dd>
+      <dl className="mt-5 space-y-4 border-t border-line pt-5 text-sm leading-relaxed">
+        <div>
+          <dt className="font-semibold">Who can buy</dt>
+          <dd className="mt-0.5">
+            {who.summary}
+            {who.professionals ? ` ${who.professionals}` : ""}
+          </dd>
+        </div>
+        {controls ? (
+          <div>
+            <dt className="font-semibold">Issuer controls</dt>
+            <dd className="mt-0.5">{controls}</dd>
           </div>
         ) : null}
-
-        <div className="grid gap-px bg-line sm:grid-cols-2">
-          <MarketCells live={live} market={market} marketNote={liveView?.marketNote ?? null} assetName={assetName} />
-          <div className={CELL}>
-            <dt className={DT}>Issuer terms, rights and restrictions</dt>
-            <dd className="mt-1 font-semibold">Not verified</dd>
-            <dd className={NOTE}>
-              Check the issuer’s official documents. Nothing is inferred from
-              the product name or from market data.
-            </dd>
-          </div>
-        </div>
       </dl>
 
-      {market && check?.status === "matched" ? (
-        <MarketFootnote live={live} market={market} networkCount={check.networkCount} />
-      ) : null}
+      <div className="mt-5 divide-y divide-line border-y border-line text-sm leading-relaxed">
+        <details>
+          <summary className={SUMMARY}>Restrictions, risks and redeeming</summary>
+          <IssuerDetails facts={facts} className="pb-5" />
+        </details>
 
-      <h4 className="mt-8 font-display text-lg font-bold">Availability</h4>
-      <div className="mt-3">
-        <StatusList statuses={getProductStatuses(product, live)} />
+        <details>
+          <summary className={SUMMARY}>Token details</summary>
+          <TokenDetails product={product} live={live} label={label} />
+        </details>
       </div>
 
-      <footer className="mt-7 flex flex-col gap-4 border-t border-line pt-6">
+      <footer className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-3 pt-6">
+        <Link
+          href={`/trade?product=${product.id}`}
+          className="rounded-full border-2 border-cherry bg-cherry px-5 py-2 text-sm font-semibold text-ivory hover:border-cherry-deep hover:bg-cherry-deep"
+          aria-label={`View ${label} in Trade`}
+        >
+          View in Trade
+        </Link>
         <SelectionActions productId={product.id} productLabel={label} assetName={assetName} />
-        <p className="text-sm font-semibold text-ink-muted">
-          Purchase blocked: required checks have not run.{" "}
-          <Link href={`/trade?product=${product.id}`} className="text-cherry underline underline-offset-2">
-            See the purchase checks and a live quote in Trade
-          </Link>
-        </p>
       </footer>
     </article>
   );
 }
 
-function orNotProvided(value: number | null, format: (n: number) => string) {
-  return value === null ? "Not provided by CoinGecko" : format(value);
-}
-
-function MarketCells({
-  live,
-  market,
-  marketNote,
-  assetName,
-}: {
-  live: ProductLiveContext;
-  market: MarketView | null;
-  marketNote: string | null;
-  assetName: string;
-}) {
-  if (!market) {
-    let note: string;
-    switch (live.state) {
-      case "loading":
-        note = "Loading live CoinGecko data…";
-        break;
-      case "not-integrated":
-        note = "Live CoinGecko data is not enabled for this product.";
-        break;
-      case "unavailable":
-        note = `Live data unavailable. ${describeFailure(live.reason)}`;
-        break;
-      default:
-        note =
-          live.view.check.status === "matched"
-            ? (marketNote ?? "Live market data could not be loaded.")
-            : "Hidden: this product did not match CoinGecko’s data.";
-    }
-    return (
-      <div className={CELL}>
-        <dt className={DT}>Product market price</dt>
-        <dd className="mt-1 font-semibold">Not available</dd>
-        <dd className={NOTE}>{note}</dd>
-      </div>
-    );
-  }
-
+function External({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <>
-      <div className={CELL}>
-        <dt className={DT}>Product market price</dt>
-        <dd className="mt-1 font-display text-2xl font-bold">
-          {orNotProvided(market.currentPrice, formatUsd)}
-        </dd>
-        <dd className={NOTE}>
-          {market.priceChangePercentage24h === null
-            ? "24h change not provided"
-            : `${formatSignedPercent(market.priceChangePercentage24h)} in 24h`}
-          . This token’s price, not {assetName}’s own price.
-        </dd>
-      </div>
-      <div className={CELL}>
-        <dt className={DT}>Market cap</dt>
-        <dd className="mt-1 font-semibold">{orNotProvided(market.marketCap, formatUsdCompact)}</dd>
-        <dd className={NOTE}>All networks CoinGecko tracks</dd>
-      </div>
-      <div className={CELL}>
-        <dt className={DT}>24h trading volume</dt>
-        <dd className="mt-1 font-semibold">{orNotProvided(market.totalVolume, formatUsdCompact)}</dd>
-        <dd className={NOTE}>All networks CoinGecko tracks</dd>
-      </div>
-    </>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={LINK}>
+      {children}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
   );
 }
 
-function MarketFootnote({
-  live,
-  market,
-  networkCount,
-}: {
-  live: ProductLiveContext;
-  market: MarketView;
-  networkCount: number;
-}) {
-  const scope =
-    networkCount > 1
-      ? `CoinGecko tracks this token on ${networkCount} networks; market cap and volume are not Solana-only.`
-      : "CoinGecko tracks this token on Solana only.";
+function ProductPrice({ live }: { live: ProductLiveContext }) {
+  const view = live.state === "live" || live.state === "stale" ? live.view : null;
+  const market = view?.market ?? null;
+  if (market && market.currentPrice !== null) {
+    const stale = live.state === "stale" || market.providerStale;
+    return (
+      <div className="sm:text-right">
+        <p className="text-xs font-semibold text-ink-muted">Token price</p>
+        <p className="font-display text-2xl font-bold tabular-nums">{formatUsd(market.currentPrice)}</p>
+        {market.priceChangePercentage24h !== null ? <Change pct={market.priceChangePercentage24h} /> : null}
+        {stale ? <p className="text-xs text-ink-muted">Older price{market.lastUpdated ? `, from ${formatUtc(market.lastUpdated)}` : ""}</p> : null}
+      </div>
+    );
+  }
   return (
-    <div className="mt-3 space-y-1.5 text-xs leading-relaxed text-ink-muted">
-      {live.state === "stale" ? (
-        <p className="rounded-xl bg-butter px-3 py-2 font-semibold text-ink">
-          Stale: shown from {formatUtc(live.fetchedAt)}. The latest refresh failed.{" "}
-          {describeFailure(live.reason)}
-        </p>
+    <div className="sm:text-right">
+      <p className="text-xs font-semibold text-ink-muted">Token price</p>
+      <p className="mt-0.5 text-sm font-semibold text-ink-muted">{live.state === "loading" ? "Loading price…" : "No price right now"}</p>
+      {view && view.check.status !== "matched" ? (
+        <p className="mt-1 max-w-[16rem] text-xs">CoinGecko’s details for this token don’t match ours, so its price is hidden.</p>
       ) : null}
-      {market.providerStale ? (
-        <p className="rounded-xl bg-butter px-3 py-2 font-semibold text-ink">
-          Stale: CoinGecko last updated this price at{" "}
-          {market.lastUpdated ? formatUtc(market.lastUpdated) : "an unknown time"}.
-        </p>
-      ) : null}
-      <p>
-        USD. {scope}
-        {market.lastUpdated ? ` CoinGecko last updated ${formatUtc(market.lastUpdated)}.` : ""}
-      </p>
-      <CoinGeckoAttribution />
     </div>
+  );
+}
+
+const DT = "text-xs font-semibold text-ink-muted";
+
+function TokenDetails({ product, live, label }: { product: TokenisedProduct; live: ProductLiveContext; label: string }) {
+  const facts = issuerFacts(product);
+  const view = live.state === "live" || live.state === "stale" ? live.view : null;
+  const check = view?.check.status === "matched" ? view.check : null;
+  const market = view?.market ?? null;
+  return (
+    <dl className="space-y-4 pb-5">
+      <div>
+        <dt className={DT}>Solana token address (mint)</dt>
+        <dd className="mt-1 flex flex-wrap items-center gap-2">
+          <code className="font-mono text-[0.8rem] break-all">{product.mint}</code>
+          <CopyButton value={product.mint} label={`Copy ${label} token address`} />
+          <External href={`https://explorer.solana.com/address/${product.mint}`}>Solana Explorer</External>
+        </dd>
+      </div>
+      <div>
+        <dt className={DT}>How the address was confirmed</dt>
+        <dd className="mt-1">
+          {facts.mintSource ? (
+            <>
+              The issuer publishes it: <External href={facts.mintSource.url}>{facts.mintSource.title}</External>.
+            </>
+          ) : (
+            "Not confirmed with the issuer."
+          )}{" "}
+          {check ? `CoinGecko lists the same address${live.state === "live" ? "" : " (older check)"}.` : "CoinGecko’s listing can’t be checked right now."}
+        </dd>
+      </div>
+      {facts.legalIssuer ? (
+        <div>
+          <dt className={DT}>Legal issuer</dt>
+          <dd className="mt-1">{facts.legalIssuer}</dd>
+        </div>
+      ) : null}
+      {market ? (
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <dt className={DT}>Market cap, all networks</dt>
+            <dd className="mt-1 font-semibold">{market.marketCap === null ? "Not provided" : formatUsdCompact(market.marketCap)}</dd>
+          </div>
+          <div>
+            <dt className={DT}>24h volume, all networks</dt>
+            <dd className="mt-1 font-semibold">{market.totalVolume === null ? "Not provided" : formatUsdCompact(market.totalVolume)}</dd>
+          </div>
+        </div>
+      ) : null}
+      {check ? (
+        <div>
+          <dt className={DT}>CoinGecko listing</dt>
+          <dd className="mt-1">
+            <External href={`https://www.coingecko.com/en/coins/${check.tokenId}`}>{check.tokenName}</External>
+          </dd>
+        </div>
+      ) : null}
+      <div>
+        <dt className={DT}>Dates</dt>
+        <dd className="mt-1">
+          Issuer documents and token settings read {FACTS_READ_ON}.
+          {live.state === "live" || live.state === "stale" ? ` Market data from ${formatUtc(market?.lastUpdated ?? live.fetchedAt)}.` : ""}
+        </dd>
+      </div>
+    </dl>
   );
 }

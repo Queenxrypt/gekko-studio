@@ -6,6 +6,8 @@ import {
   type ProductLiveView,
   type VenueMarket,
 } from "@/lib/catalogue/live-types";
+import { issuerFacts, mainPowers, whoCanBuy } from "@/lib/catalogue/issuer-facts";
+import { isListed } from "@/lib/catalogue/status";
 import { CATEGORY_LABELS, type TokenisedProduct, type UnderlyingAsset } from "@/lib/catalogue/types";
 import { formatSignedPercent, formatUsd, formatUsdCompact, formatUtc } from "@/lib/format";
 
@@ -79,10 +81,10 @@ export type RowKey =
   | "venues"
   | "spread-depth"
   | "product-info"
-  | "issuer-docs"
-  | "restrictions"
-  | "onchain-check"
-  | "purchase-checks";
+  | "what-you-hold"
+  | "who-can-buy"
+  | "issuer-controls"
+  | "selling";
 
 export interface CompareRow {
   key: RowKey;
@@ -93,7 +95,7 @@ export interface CompareRow {
 }
 
 export interface CompareGroup {
-  key: "identity" | "market" | "venues" | "information" | "checks";
+  key: "identity" | "market" | "venues" | "information";
   label: string;
   rows: CompareRow[];
 }
@@ -102,6 +104,8 @@ export interface CompareProduct {
   id: string;
   symbol: string;
   issuer: string;
+  /** False when it is no longer offered for discovery. It stays visible only if already picked. */
+  listed: boolean;
 }
 
 export interface ComparisonModel {
@@ -220,7 +224,6 @@ export function buildComparison(
     market: [] as CompareRow[],
     venues: [] as CompareRow[],
     information: [] as CompareRow[],
-    checks: [] as CompareRow[],
   };
   const row = (group: keyof typeof rows, key: RowKey, label: string, help: string | null, build: (p: TokenisedProduct, ctx: LiveContext) => CompareCell) => {
     const cells: Record<string, CompareCell> = {};
@@ -237,16 +240,16 @@ export function buildComparison(
   row("identity", "product-name", "Product name", null, (p, ctx) => {
     const m = matched(ctx);
     if (m) return cell(ctx.kind === "data" && ctx.stale ? "stale" : "value", m.tokenName, `Symbol ${p.symbol}`, "CoinGecko");
-    return cell("value", p.symbol, "Symbol from the curated research mapping.", "Research");
+    return cell("value", p.symbol, "Symbol from Gekko Studio’s research.", "Research");
   });
   row("identity", "issuer", "Issuer", null, (p, ctx) => {
     const m = matched(ctx);
     if (m) return cell(ctx.kind === "data" && ctx.stale ? "stale" : "value", m.issuerName, `CoinGecko issuer ID ${m.issuerId}`, "CoinGecko");
-    return cell("value", p.issuer, "From the curated research mapping.", "Research");
+    return cell("value", p.issuer, "From Gekko Studio’s research.", "Research");
   });
   row("identity", "network", "Network", null, (p) => cell("value", p.network === "solana" ? "Solana" : p.network, null, "Research"));
   row("identity", "mint", "Solana mint", "Full address. Check it character by character before using it anywhere.", (p) =>
-    cell("value", p.mint, "From the curated research mapping.", "Research", { copy: p.mint, href: `https://explorer.solana.com/address/${p.mint}` }),
+    cell("value", p.mint, "From Gekko Studio’s research.", "Research", { copy: p.mint, href: `https://explorer.solana.com/address/${p.mint}` }),
   );
   row("identity", "coingecko-check", "CoinGecko identity check", "Exact Solana mint, token ID and issuer ID. Not an onchain check.", (_p, ctx) => {
     if (ctx.kind === "loading") return cell("loading", null, "Checking CoinGecko…", null);
@@ -300,20 +303,17 @@ export function buildComparison(
     if (ctx.kind === "unavailable") return cell("unavailable-from-source", null, ctx.reason, "CoinGecko");
     return cell("not-available", null, ctx.kind === "not-integrated" ? NOT_INTEGRATED_NOTE : unmatchedNote(ctx.view), null);
   });
-  row("information", "issuer-docs", "Issuer documentation", null, () =>
-    cell("not-checked", null, "Gekko Studio has not reviewed this issuer's official documents. Read them on the issuer's own site.", null),
-  );
-  row("information", "restrictions", "Restrictions and eligibility", null, () =>
-    cell("not-checked", null, "Not verified. Nothing is inferred from the name, ticker or market data. Many tokenised stocks are not available to everyone.", null),
-  );
-
-  // Checks
-  row("checks", "onchain-check", "Onchain mint check", null, () =>
-    cell("not-checked", null, "The token program, extensions and current state have not been read from Solana.", null),
-  );
-  row("checks", "purchase-checks", "Purchase checks", null, () =>
-    cell("not-checked", "Purchase blocked", "Required checks have not run. Comparing is not a recommendation to buy.", null),
-  );
+  // What the issuer's documents and the token's settings say (catalogue/issuer-facts.ts).
+  row("information", "what-you-hold", "What you hold", null, (p) => cell("value", issuerFacts(p).whatYouHold, null, "Research"));
+  row("information", "who-can-buy", "Who can buy", "What the issuer says. It is not a decision about you.", (p) => {
+    const who = whoCanBuy(issuerFacts(p));
+    return cell("value", who.summary, who.professionals, "Research");
+  });
+  row("information", "issuer-controls", "Issuer controls", null, (p) => {
+    const powers = mainPowers(issuerFacts(p));
+    return powers ? cell("value", powers, null, "Research") : cell("not-available", null, "None recorded.", null);
+  });
+  row("information", "selling", "Selling and redeeming", null, (p) => cell("value", issuerFacts(p).sellingAndRedeeming, null, "Research"));
 
   const groups: CompareGroup[] = (
     [
@@ -321,7 +321,6 @@ export function buildComparison(
       ["market", "Market data"],
       ["venues", "Trading venues"],
       ["information", "Information"],
-      ["checks", "Checks"],
     ] as const
   )
     .filter(([key]) => rows[key].length > 0)
@@ -337,7 +336,7 @@ export function buildComparison(
     venueState: venues === null ? "loading" : venues.state,
     venuesFetchedAt: venues && (venues.state === "live" || venues.state === "stale") ? venues.fetchedAt : null,
     venuesTruncated: Boolean(venues && (venues.state === "live" || venues.state === "stale") && venues.truncated),
-    products: products.map((p) => ({ id: p.id, symbol: p.symbol, issuer: p.issuer })),
+    products: products.map((p) => ({ id: p.id, symbol: p.symbol, issuer: p.issuer, listed: isListed(p) })),
     groups,
   };
 }

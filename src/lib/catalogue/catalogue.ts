@@ -1,14 +1,14 @@
 import type { TokenisedProduct, UnderlyingAsset } from "./types";
 
 /**
- * Catalogue for Discover. NOT live CoinGecko data and NOT demonstration data.
+ * Every recorded product. NOT live CoinGecko data and NOT demonstration data.
  *
- * Inclusion rule (PRODUCT_SPEC.md §6.1): an underlying asset is listed when at
- * least one of its tokenised products passes all four checks: CoinGecko lists
- * its exact Solana address under the asset with a named issuer; the address is
- * an initialised token mint with supply above zero; it is not in an excluded
- * category; and the evidence is recorded. One product is enough. There is no
- * minimum number of products or issuers.
+ * Recording rule (PRODUCT_SPEC.md §6.1): a product is recorded here when it
+ * passes all four checks: CoinGecko lists its exact Solana address under the
+ * asset with a named issuer; the address is an initialised token mint with
+ * supply above zero; it is not in an excluded category; and the evidence is
+ * recorded. Which recorded products appear in Discover is a separate, stricter
+ * decision in status.ts. One listed product is enough to show an asset.
  *
  * Scope: the 17 assets below are the initial catalogue scope, chosen as
  * familiar, actively traded examples. They are not every qualifying asset.
@@ -63,26 +63,27 @@ const GOLD_PRICE_NOTE =
 
 /** Stocks, then ETFs, then commodities, each alphabetical by name. */
 export const UNDERLYING_ASSETS: readonly UnderlyingAsset[] = [
-  stock("amd", "Advanced Micro Devices", "Advanced Micro Devices, Inc. common stock", "AMD", "Nasdaq"),
-  stock("alphabet-class-a", "Alphabet Class A", "Alphabet Inc. Class A common stock", "GOOGL", "Nasdaq"),
-  stock("amazon", "Amazon", "Amazon.com, Inc. common stock", "AMZN", "Nasdaq"),
-  stock("apple", "Apple", "Apple Inc. common stock", "AAPL", "Nasdaq"),
-  stock("broadcom", "Broadcom", "Broadcom Inc. common stock", "AVGO", "Nasdaq"),
-  stock("circle-internet-group", "Circle Internet Group", "Circle Internet Group, Inc. Class A common stock", "CRCL", "NYSE"),
-  stock("coinbase", "Coinbase", "Coinbase Global, Inc. Class A common stock", "COIN", "Nasdaq"),
-  stock("meta-platforms", "Meta Platforms", "Meta Platforms, Inc. Class A common stock", "META", "Nasdaq"),
-  stock("microsoft", "Microsoft", "Microsoft Corporation common stock", "MSFT", "Nasdaq"),
-  stock("nvidia", "NVIDIA", "NVIDIA Corporation common stock", "NVDA", "Nasdaq"),
-  stock("palantir-technologies", "Palantir Technologies", "Palantir Technologies Inc. Class A common stock", "PLTR", "Nasdaq"),
-  stock("microstrategy", "Strategy", "Strategy Inc (formerly MicroStrategy) Class A common stock", "MSTR", "Nasdaq"),
-  stock("tesla", "Tesla", "Tesla, Inc. common stock", "TSLA", "Nasdaq"),
-  etf("invesco-qqq-etf", "Invesco QQQ ETF", "Invesco QQQ Trust, Series 1, an exchange-traded fund", "QQQ", "Nasdaq"),
-  etf("spdr-gold-shares", "SPDR Gold Shares", "SPDR Gold Trust shares, an exchange-traded fund", "GLD", "NYSE Arca"),
-  etf("spdr-s-p-500-etf-trust", "SPDR S&P 500 ETF Trust", "SPDR S&P 500 ETF Trust, an exchange-traded fund", "SPY", "NYSE Arca"),
+  stock("amd", "Advanced Micro Devices", "Advanced Micro Devices, Inc. common stock", "AMD", "Nasdaq", "Designs processors and graphics chips for computers, consoles and data centres."),
+  stock("alphabet-class-a", "Alphabet Class A", "Alphabet Inc. Class A common stock", "GOOGL", "Nasdaq", "The parent company of Google and YouTube."),
+  stock("amazon", "Amazon", "Amazon.com, Inc. common stock", "AMZN", "Nasdaq", "Online shopping, cloud computing and streaming."),
+  stock("apple", "Apple", "Apple Inc. common stock", "AAPL", "Nasdaq", "Makes the iPhone, Mac and related services."),
+  stock("broadcom", "Broadcom", "Broadcom Inc. common stock", "AVGO", "Nasdaq", "Makes chips and software for networks and data centres."),
+  stock("circle-internet-group", "Circle Internet Group", "Circle Internet Group, Inc. Class A common stock", "CRCL", "NYSE", "The company behind the USDC stablecoin."),
+  stock("coinbase", "Coinbase", "Coinbase Global, Inc. Class A common stock", "COIN", "Nasdaq", "Runs one of the largest US crypto exchanges."),
+  stock("meta-platforms", "Meta Platforms", "Meta Platforms, Inc. Class A common stock", "META", "Nasdaq", "Owns Facebook, Instagram and WhatsApp."),
+  stock("microsoft", "Microsoft", "Microsoft Corporation common stock", "MSFT", "Nasdaq", "Makes Windows, Office and the Azure cloud."),
+  stock("nvidia", "NVIDIA", "NVIDIA Corporation common stock", "NVDA", "Nasdaq", "Designs chips used for AI, gaming and data centres."),
+  stock("palantir-technologies", "Palantir Technologies", "Palantir Technologies Inc. Class A common stock", "PLTR", "Nasdaq", "Builds data analysis software for governments and companies."),
+  stock("microstrategy", "Strategy", "Strategy Inc (formerly MicroStrategy) Class A common stock", "MSTR", "Nasdaq", "A software company best known for holding bitcoin."),
+  stock("tesla", "Tesla", "Tesla, Inc. common stock", "TSLA", "Nasdaq", "Makes electric cars and energy storage."),
+  etf("invesco-qqq-etf", "Invesco QQQ ETF", "Invesco QQQ Trust, Series 1, an exchange-traded fund", "QQQ", "Nasdaq", "A fund that follows the 100 largest non-financial companies on Nasdaq."),
+  etf("spdr-gold-shares", "SPDR Gold Shares", "SPDR Gold Trust shares, an exchange-traded fund", "GLD", "NYSE Arca", "A fund that holds gold and follows its price."),
+  etf("spdr-s-p-500-etf-trust", "SPDR S&P 500 ETF Trust", "SPDR S&P 500 ETF Trust, an exchange-traded fund", "SPY", "NYSE Arca", "A fund that follows 500 of the largest US companies."),
   {
     id: "gold",
     name: "Gold",
     identity: "Gold, the physical commodity",
+    description: "The precious metal, traded by weight around the world.",
     ticker: "XAU",
     tickerContext: "ISO 4217 code",
     category: "commodities",
@@ -91,12 +92,12 @@ export const UNDERLYING_ASSETS: readonly UnderlyingAsset[] = [
   },
 ];
 
-function stock(id: string, name: string, identity: string, ticker: string, exchange: string): UnderlyingAsset {
-  return { id, name, identity, ticker, tickerContext: exchange, category: "stocks", coingecko: { rwaId: id } };
+function stock(id: string, name: string, identity: string, ticker: string, exchange: string, description: string): UnderlyingAsset {
+  return { id, name, identity, description, ticker, tickerContext: exchange, category: "stocks", coingecko: { rwaId: id } };
 }
 
-function etf(id: string, name: string, identity: string, ticker: string, exchange: string): UnderlyingAsset {
-  return { id, name, identity, ticker, tickerContext: exchange, category: "etfs", coingecko: { rwaId: id } };
+function etf(id: string, name: string, identity: string, ticker: string, exchange: string, description: string): UnderlyingAsset {
+  return { id, name, identity, description, ticker, tickerContext: exchange, category: "etfs", coingecko: { rwaId: id } };
 }
 
 /** The four Apple products: mapping recorded on 8 December 2026, IDs unchanged. */

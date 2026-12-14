@@ -1,14 +1,19 @@
 import { TOKENISED_PRODUCTS, UNDERLYING_ASSETS } from "./catalogue";
 import { summariseAssets, type AssetSummary } from "./discover";
+import { isListed } from "./status";
 import type { TokenisedProduct, UnderlyingAsset } from "./types";
 
 /**
- * Data access for Discover. Screens call these functions instead of reading
- * catalogue constants directly, so Milestone 2 can swap in the server-side
- * CoinGecko client without changing the UI.
+ * Data access for the catalogue. Two sets on purpose (status.ts):
+ * - "listed" products are the ones to offer for discovery;
+ * - "recorded" products are all of them, so a token in a wallet, a saved plan
+ *   or a direct link is still recognised after it leaves the listing.
  */
+const LISTED_PRODUCTS: readonly TokenisedProduct[] = TOKENISED_PRODUCTS.filter(isListed);
+
+/** Assets with their listed products. */
 export function getAssetSummaries(): AssetSummary[] {
-  return summariseAssets(UNDERLYING_ASSETS, TOKENISED_PRODUCTS);
+  return summariseAssets(UNDERLYING_ASSETS, LISTED_PRODUCTS);
 }
 
 export function getAssetSummary(assetId: string): AssetSummary | undefined {
@@ -41,11 +46,15 @@ export function getUnderlyingAssets(): readonly UnderlyingAsset[] {
   return UNDERLYING_ASSETS;
 }
 
-/** Every catalogue product of one underlying asset (any number, including none). */
-export function getProductsForAsset(assetId: string): TokenisedProduct[] {
+/** Every recorded product of one underlying asset, listed or not. */
+export function getRecordedProductsForAsset(assetId: string): TokenisedProduct[] {
   return TOKENISED_PRODUCTS.filter((p) => p.assetId === assetId);
 }
 
-export function getAllProducts(): readonly TokenisedProduct[] {
+export function getListedProducts(): readonly TokenisedProduct[] {
+  return LISTED_PRODUCTS;
+}
+
+export function getRecordedProducts(): readonly TokenisedProduct[] {
   return TOKENISED_PRODUCTS;
 }

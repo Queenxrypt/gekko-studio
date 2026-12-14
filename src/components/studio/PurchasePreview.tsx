@@ -45,10 +45,9 @@ export function PurchasePreview({
           Purchase preview for {scenarioName}
         </h2>
         <p className="mt-3 max-w-prose rounded-2xl bg-butter px-4 py-3 text-sm leading-relaxed">
-          <strong>Nothing is bought here.</strong> No wallet is connected and no money moves. If purchasing is ever
-          available, each product would be a separate swap, one at a time, and only after its purchase checks pass.
-          Those checks have not run, so every product below is blocked. A listing or a plan does not mean a product can
-          be bought or is available to you.
+          <strong>Nothing is bought here.</strong> This is a plan: no wallet is connected and no money moves. Each
+          product would be a separate swap. Open one in Trade to see who can buy it. A plan doesn’t mean a product is
+          available to you.
         </p>
       </div>
 
@@ -80,12 +79,9 @@ export function PurchasePreview({
                         {mint}
                       </p>
                     ) : null}
-                    <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-ink px-2.5 py-0.5 text-xs font-semibold">
-                      <span aria-hidden="true">■</span> Purchase blocked · checks not run
-                    </p>
                     <Link
                       href={`/trade?product=${line.productId}`}
-                      className="ml-3 text-xs font-semibold text-cherry underline underline-offset-2"
+                      className="mt-2 inline-block text-xs font-semibold text-cherry underline underline-offset-2"
                       aria-label={`View ${f?.symbol ?? line.productId} by ${f?.issuer ?? "its issuer"} in Trade`}
                     >
                       View in Trade

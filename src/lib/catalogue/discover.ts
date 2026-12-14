@@ -1,12 +1,9 @@
 import {
   CATEGORY_LABELS,
   type AssetCategory,
-  type ProductStatus,
   type TokenisedProduct,
   type UnderlyingAsset,
 } from "./types";
-import { describeFailure, type ProductLiveContext } from "./live-types";
-import { formatUtc } from "@/lib/format";
 
 export type CategoryFilter = "all" | AssetCategory;
 
@@ -60,6 +57,7 @@ function searchableText(summary: AssetSummary): string {
     [
       asset.name,
       asset.identity,
+      asset.description,
       asset.ticker,
       CATEGORY_LABELS[asset.category],
       ...products.flatMap((p) => [p.symbol, p.issuer, `${p.issuer} ${p.symbol}`]),
@@ -96,110 +94,4 @@ export function countByCategory(
     counts[summary.asset.category] += 1;
   }
   return counts;
-}
-
-/**
- * The six distinct availability states for a product (PRODUCT_SPEC.md §6.1).
- * Derived only from what has actually been checked:
- * - The first three use the live CoinGecko cross-check when available, and
- *   fall back to curated research otherwise.
- * - Onchain verification, Jupiter route and purchase checks are not
- *   implemented, so they stay "not checked" / "not run". A CoinGecko match
- *   never changes them: purchase stays blocked.
- */
-export function getProductStatuses(
-  product: TokenisedProduct,
-  live: ProductLiveContext = { state: "not-integrated" },
-): ProductStatus[] {
-  const recordedOn = product.mapping.recordedOn;
-  const research = (detail: string): Pick<ProductStatus, "state" | "tone" | "detail"> => ({
-    state: "Recorded in research",
-    tone: "recorded",
-    detail,
-  });
-  const researchNote =
-    live.state === "unavailable"
-      ? ` Live check unavailable: ${describeFailure(live.reason)}`
-      : live.state === "loading"
-        ? " Live check loading."
-        : " Not re-checked live.";
-
-  let listing = research(`Recorded on ${recordedOn}.${researchNote}`);
-  let identification = research(`Recorded on ${recordedOn}.${researchNote}`);
-  let mapping: Pick<ProductStatus, "state" | "tone" | "detail"> = {
-    state: "Research candidate",
-    tone: "recorded",
-    detail: "Listed in the curated mapping. Not approved.",
-  };
-
-  if (live.state === "live" || live.state === "stale") {
-    const check = live.view.check;
-    const when = formatUtc(live.fetchedAt);
-    const isStale = live.state === "stale";
-    if (check.status === "matched") {
-      listing = isStale
-        ? { state: "Confirmed earlier", tone: "recorded", detail: `Matched at ${when}. The latest live refresh failed, so this may be out of date.` }
-        : { state: "Confirmed live", tone: "confirmed", detail: `Listed by CoinGecko as "${check.tokenId}". Checked ${when}.` };
-      identification = isStale
-        ? { state: "Confirmed earlier", tone: "recorded", detail: `CoinGecko listed it as a token tracking this underlying asset at ${when}.` }
-        : { state: "Confirmed live", tone: "confirmed", detail: `CoinGecko lists it as a token tracking this underlying asset, issued by ${check.issuerName}.` };
-      mapping = isStale
-        ? { state: "Matched earlier", tone: "recorded", detail: `CoinGecko's Solana address equalled the curated mint at ${when}. This is not an onchain check.` }
-        : { state: "Matches CoinGecko", tone: "confirmed", detail: "CoinGecko's Solana address for this token equals the curated mint exactly. This is not an onchain check." };
-    } else {
-      const unresolved = { state: "Unresolved", tone: "problem" as const };
-      if (check.status === "mint-mismatch") {
-        listing = { ...unresolved, detail: `CoinGecko lists "${check.tokenId}", but with a different Solana address.` };
-        identification = { ...unresolved, detail: "Identity not confirmed because the Solana address does not match." };
-        mapping = {
-          state: "Mismatch",
-          tone: "problem",
-          detail: `CoinGecko returned ${check.returnedSolanaAddress ? `the Solana address ${check.returnedSolanaAddress}` : "no Solana address"} for this token. Live data is hidden until the mapping is reviewed.`,
-        };
-      } else if (check.status === "identity-mismatch") {
-        listing = { ...unresolved, detail: check.reason };
-        identification = { ...unresolved, detail: check.reason };
-        mapping = { state: "Mismatch", tone: "problem", detail: `${check.reason} Live data is hidden until the mapping is reviewed.` };
-      } else if (check.status === "not-found") {
-        const detail = "CoinGecko does not list this mint or the recorded token ID for this asset.";
-        listing = { state: "Not found", tone: "problem", detail };
-        identification = { ...unresolved, detail };
-        mapping = { ...unresolved, detail: `${detail} Live data is hidden.` };
-      }
-    }
-  }
-
-  return [
-    { key: "coingecko-listing", label: "CoinGecko listing", ...listing },
-    { key: "tokenised-identification", label: "Tokenised product identification", ...identification },
-    { key: "solana-mapping", label: "Solana mint mapping", ...mapping },
-    {
-      key: "onchain-verification",
-      label: "Onchain mint verification",
-      state: "Not checked",
-      tone: "unchecked",
-      detail: "Gekko Studio has not verified this mint onchain yet.",
-    },
-    {
-      key: "jupiter-route",
-      label: "Live Jupiter route",
-      state: "Not checked",
-      tone: "unchecked",
-      detail: "No live route has been requested.",
-    },
-    {
-      key: "purchase-checks",
-      label: "Purchase checks",
-      state: "Not run",
-      tone: "blocked",
-      detail:
-        "Purchasing is blocked until all required checks have run and passed.",
-    },
-  ];
-}
-
-/** Shortened mint for compact display; always pair with the full value. */
-export function shortenAddress(address: string, edge = 4): string {
-  if (address.length <= edge * 2 + 1) return address;
-  return `${address.slice(0, edge)}…${address.slice(-edge)}`;
 }

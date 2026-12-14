@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { getAllProducts, getAssetName, getProductsByIds } from "@/lib/catalogue";
+import { getListedProducts, getAssetName, getProductsByIds } from "@/lib/catalogue";
 import { BUTTON, CARD, LINK, PANEL, SECTION_TITLE } from "./ui";
 
 /**
@@ -19,7 +19,7 @@ export function StudioProducts({
   onRemove: (productId: string) => void;
 }) {
   const products = getProductsByIds(studioIds);
-  const available = getAllProducts().filter((p) => !studioIds.includes(p.id));
+  const available = getListedProducts().filter((p) => !studioIds.includes(p.id));
 
   return (
     <section aria-labelledby="studio-products-heading" className="mt-8">

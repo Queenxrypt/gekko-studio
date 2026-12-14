@@ -1,4 +1,4 @@
-import { getProductsForAsset, getUnderlyingAssets } from "@/lib/catalogue";
+import { getRecordedProductsForAsset, getUnderlyingAssets } from "@/lib/catalogue";
 import { getAssetCompareData } from "@/lib/catalogue/live.server";
 import { buildComparison, type CompareAssetOption } from "@/lib/compare/model";
 import { CompareView } from "./CompareView";
@@ -14,6 +14,6 @@ export async function LiveCompare({
   const asset = getUnderlyingAssets().find((a) => a.id === assetId);
   if (!asset) return <CompareView options={options} activeAssetId={assetId} model={null} />;
   const { live, venues } = await getAssetCompareData(asset.id);
-  const model = buildComparison(asset, getProductsForAsset(asset.id), live, venues);
+  const model = buildComparison(asset, getRecordedProductsForAsset(asset.id), live, venues);
   return <CompareView options={options} activeAssetId={asset.id} model={model} />;
 }

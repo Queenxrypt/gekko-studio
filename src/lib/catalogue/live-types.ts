@@ -83,14 +83,21 @@ export type AssetLiveView =
     } & LiveData)
   | { state: "unavailable"; rwaId: string; failedAt: string; reason: CoinGeckoErrorKind };
 
-/** Compact summary for Discover cards. */
-export interface AssetLiveSummary {
-  state: AssetLiveView["state"];
-  matched: number;
-  total: number;
-  /** fetchedAt for live/stale, failedAt for unavailable. */
-  at: string | null;
+/**
+ * The tokenised market price of one asset: CoinGecko's combined price of every
+ * token that tracks it, on every network. It is NOT the price of the share,
+ * fund or metal itself, so it is always labelled TOKENISED_PRICE_LABEL.
+ */
+export interface AssetPrice {
+  priceUsd: number;
+  change24hPct: number | null;
+  /** True when the figure is older than usual: the refresh failed or CoinGecko's own update is late. */
+  stale: boolean;
+  /** CoinGecko's own last-updated time, or when it was fetched. */
+  at: string;
 }
+
+export const TOKENISED_PRICE_LABEL = "Tokenised market price";
 
 /** Plain-language reason, never containing secrets or raw provider text. */
 export function describeFailure(kind: CoinGeckoErrorKind): string {
