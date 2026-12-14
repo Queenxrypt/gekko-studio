@@ -502,3 +502,155 @@ export const JUP_QUOTE_USDC_SECURITIZE = {
 export const JUP_ERROR_SOL_AAPLON = {
   "error": "Only USDC is available for swapping with Ondo tokens"
 } as const;
+
+/**
+ * Captured 2026-12-13 (getMultipleAccounts, jsonParsed): Paxos PAXG
+ * (Token-2022 with transferFeeConfig and other extensions), Tether XAUt0
+ * (original SPL Token program, no extensions), then the Clock. Public onchain
+ * data, read-only.
+ */
+export const RPC_GOLD_WITH_CLOCK = {
+  "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 481064488
+  },
+  "value": [
+    {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "mintCloseAuthority",
+                "state": {
+                  "closeAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk"
+                }
+              },
+              {
+                "extension": "permanentDelegate",
+                "state": {
+                  "delegate": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk"
+                }
+              },
+              {
+                "extension": "transferFeeConfig",
+                "state": {
+                  "newerTransferFee": {
+                    "epoch": 974,
+                    "maximumFee": 0,
+                    "transferFeeBasisPoints": 0
+                  },
+                  "olderTransferFee": {
+                    "epoch": 974,
+                    "maximumFee": 0,
+                    "transferFeeBasisPoints": 0
+                  },
+                  "transferFeeConfigAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+                  "withdrawWithheldAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+                  "withheldAmount": 0
+                }
+              },
+              {
+                "extension": "confidentialTransferMint",
+                "state": {
+                  "auditorElgamalPubkey": null,
+                  "authority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+                  "autoApproveNewAccounts": false
+                }
+              },
+              {
+                "extension": "confidentialTransferFeeConfig",
+                "state": {
+                  "authority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+                  "harvestToMintEnabled": true,
+                  "withdrawWithheldAuthorityElgamalPubkey": "JtHMep09Cn/hbtk35WhESnMWz/fHSkVULuCwpLLu7m0=",
+                  "withheldAmount": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+                }
+              },
+              {
+                "extension": "transferHook",
+                "state": {
+                  "authority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+                  "programId": null
+                }
+              },
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+                  "metadataAddress": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
+                  "name": "PAX Gold",
+                  "symbol": "PAXG",
+                  "updateAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+                  "uri": "https://token-metadata.paxos.com/paxg_metadata/prod/solana/paxg_metadata.json"
+                }
+              }
+            ],
+            "freezeAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+            "isInitialized": true,
+            "mintAuthority": "vrmi2ELTKnUYZnNMiv6nkZv5SKptA2uu9nFSYrehgj1",
+            "supply": "4909716637"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 861
+      },
+      "executable": false,
+      "lamports": 6883440,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 861
+    },
+    {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "freezeAuthority": "9FJsE8HkoJgxbbydk2R1Gc3hUruNJWwXR6AKYZWWY7Sy",
+            "isInitialized": true,
+            "mintAuthority": "9FJsE8HkoJgxbbydk2R1Gc3hUruNJWwXR6AKYZWWY7Sy",
+            "supply": "2327314189"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token",
+        "space": 82
+      },
+      "executable": false,
+      "lamports": 332583048,
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "rentEpoch": 18446744073709552000,
+      "space": 82
+    },
+    {
+      "data": {
+        "parsed": {
+          "info": {
+            "epoch": 1113,
+            "epochStartTimestamp": 1797123724,
+            "leaderScheduleEpoch": 1114,
+            "slot": 481064488,
+            "unixTimestamp": 1797177072
+          },
+          "type": "clock"
+        },
+        "program": "sysvar",
+        "space": 40
+      },
+      "executable": false,
+      "lamports": 1169280,
+      "owner": "Sysvar1111111111111111111111111111111111111",
+      "rentEpoch": 18446744073709552000,
+      "space": 40
+    }
+  ]
+};

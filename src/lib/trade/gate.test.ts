@@ -56,6 +56,39 @@ describe("purchase gate with the shipped policy", () => {
     }
   });
 
+  it("blocks every catalogue product whatever CoinGecko's state, cache status or data freshness", () => {
+    const view = LIVE_MATCHED.state === "live" ? LIVE_MATCHED.view : null;
+    if (!view) throw new Error("fixture");
+    const contexts: ProductLiveContext[] = [
+      { state: "loading" },
+      { state: "not-integrated" },
+      { state: "unavailable", reason: "rate-limited" },
+      { state: "unavailable", reason: "server" },
+      LIVE_MATCHED,
+      { ...LIVE_MATCHED, view: { ...view, market: view.market && { ...view.market, providerStale: true } } },
+      { ...LIVE_MATCHED, view: { ...view, market: null, marketNote: "Live market data could not be loaded." } },
+      { state: "stale", fetchedAt: new Date(NOW - 3_600_000).toISOString(), failedAt: new Date(NOW).toISOString(), reason: "rate-limited", view },
+    ];
+    for (const coingecko of contexts) {
+      for (const product of TOKENISED_PRODUCTS) {
+        const result = evaluateGate({ ...base, product, coingecko });
+        expect(result.purchaseAllowed, `${product.id} ${coingecko.state}`).toBe(false);
+        expect(result.checks.find((c) => c.id === "G4")?.outcome).toBe("unresolved");
+      }
+    }
+  });
+
+  it("never passes G1 on a stale or unavailable CoinGecko check, even with every approval granted", () => {
+    const view = LIVE_MATCHED.state === "live" ? LIVE_MATCHED.view : null;
+    if (!view) throw new Error("fixture");
+    const stale: ProductLiveContext = { state: "stale", fetchedAt: new Date(NOW - 60_000).toISOString(), failedAt: new Date(NOW).toISOString(), reason: "rate-limited", view };
+    for (const coingecko of [stale, { state: "unavailable", reason: "rate-limited" } as ProductLiveContext]) {
+      const result = evaluateGate({ ...base, coingecko, policy: APPROVE_ALL });
+      expect(result.checks.find((c) => c.id === "G1")?.outcome, coingecko.state).not.toBe("pass");
+      expect(result.purchaseAllowed).toBe(false);
+    }
+  });
+
   it("keeps G1-G6 distinct with visible reasons", () => {
     const result = evaluateGate(base);
     expect(result.checks.map((c) => c.id)).toEqual(["G1", "G2", "G3", "G4", "G5", "G6"]);

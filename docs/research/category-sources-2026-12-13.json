@@ -1,0 +1,448 @@
+{
+  "recordedOn": "2026-12-13",
+  "purpose": "Sources for inclusion check 3 (not in an excluded category). Excluded categories: pre-IPO company tokens; leveraged or inverse ETFs. Name screening is a preliminary signal only and never passes a product on its own.",
+  "sources": {
+    "nasdaq-symbol-directory": {
+      "title": "Nasdaq Trader symbol directory (all securities listed on US exchanges, with exchange and ETF flag)",
+      "urls": [
+        "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
+        "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt"
+      ],
+      "fileCreationTime": "File Creation Time: 1211202618:01 (both files)",
+      "retrievedOn": "2026-12-13",
+      "exchangeCodes": "nasdaqlisted.txt: every symbol is Nasdaq-listed (Market Category Q/G/S are Nasdaq tiers). otherlisted.txt Exchange column: N = NYSE, P = NYSE Arca."
+    },
+    "ssga-spy": {
+      "title": "State Street, SPDR S&P 500 ETF Trust (SPY)",
+      "url": "https://www.ssga.com/us/en/intermediary/etfs/spdr-sp-500-etf-trust-spy",
+      "retrievedOn": "2026-12-13",
+      "quote": "seeks to provide investment results that, before expenses, correspond generally to the price and yield performance of the S&P 500"
+    },
+    "ssga-gld": {
+      "title": "State Street, SPDR Gold Shares (GLD)",
+      "url": "https://www.ssga.com/us/en/intermediary/etfs/spdr-gold-shares-gld",
+      "retrievedOn": "2026-12-13",
+      "quote": "is for the shares to reflect the performance of the price of gold bullion, less GLD's expenses"
+    },
+    "invesco-qqq": {
+      "title": "Invesco, Invesco QQQ ETF (QQQ), About",
+      "url": "https://www.invesco.com/qqq-etf/en/about.html",
+      "retrievedOn": "2026-12-13",
+      "quote": "Invesco QQQ ETF tracks the Nasdaq-100 Index"
+    },
+    "backed-qqqx": {
+      "title": "Backed Finance (xStocks), Nasdaq xStock (QQQx)",
+      "url": "https://assets.backed.fi/products/nasdaq-xstock",
+      "retrievedOn": "2026-12-13",
+      "quote": "QQQx tracks the price of Invesco QQQ Trust (the underlying)."
+    },
+    "backed-spyx": {
+      "title": "Backed Finance (xStocks), SP500 xStock (SPYx)",
+      "url": "https://assets.backed.fi/products/sp500-xstock",
+      "retrievedOn": "2026-12-13",
+      "quote": "SPYx tracks the price of SPDR S&P 500 ETF Trust (the underlying)."
+    },
+    "backed-gldx": {
+      "title": "Backed Finance (xStocks), Gold xStock (GLDx)",
+      "url": "https://assets.backed.fi/products/gold-xstock",
+      "retrievedOn": "2026-12-13",
+      "quote": "GLDx tracks the price of SPDR Gold Shares (the underlying)."
+    },
+    "paxos-paxg": {
+      "title": "Paxos, PAX Gold (PAXG) product page",
+      "url": "https://www.paxos.com/pax-gold",
+      "retrievedOn": "2026-12-13",
+      "quote": "backed by one fine troy ounce of London Good Delivery gold",
+      "note": "Redirected to https://www.paxos.com/assets/paxg."
+    },
+    "paxg-site": {
+      "title": "PAXG official site (paxg.com, linked from Paxos)",
+      "url": "https://www.paxg.com/",
+      "retrievedOn": "2026-12-13",
+      "solanaAddressShown": "In the 'Buy PAXG' link target (jumper.xyz, Solana chain), not as visible text."
+    },
+    "tenet-xaut": {
+      "title": "TENET (formerly USDT0), Tether Gold (XAUT) asset page",
+      "url": "https://usdt0.to/assets/xaut",
+      "retrievedOn": "2026-12-13",
+      "quote": "backed 1:1 by physical gold in Swiss vaults"
+    },
+    "tenet-xaut-solana": {
+      "title": "TENET (formerly USDT0), Solana ecosystem page",
+      "url": "https://usdt0.to/ecosystem/solana",
+      "retrievedOn": "2026-12-13",
+      "quote": "1 token = 1 troy ounce of physical gold",
+      "solanaAddressShown": "In the block-explorer link for 'XAUT0 on Solana', not as visible text."
+    },
+    "matrixdock-xaum": {
+      "title": "Matrixdock, XAUm product page",
+      "url": "https://www.matrixdock.com/xaum",
+      "retrievedOn": "2026-12-13",
+      "quote": "Backed by 99.99% fine gold from refiners on the LBMA Good Delivery List, each token represents 1 troy oz.",
+      "solanaAddressShown": "In the page's Solscan links."
+    },
+    "dgld-home": {
+      "title": "Gold Token SA (MKS PAMP group), DGLD home page",
+      "url": "https://www.dgld.ch/",
+      "retrievedOn": "2026-12-13",
+      "quote": "corresponding to one fine troy ounce of allocated LBMA-certified gold",
+      "solanaAddressShown": "Visible under 'Smart contracts'."
+    },
+    "dgld-faq": {
+      "title": "Gold Token SA, DGLD FAQ",
+      "url": "https://www.dgld.ch/about-faq",
+      "retrievedOn": "2026-12-13",
+      "quote": "DGLD is not a security"
+    },
+    "vnx-vnxau": {
+      "title": "VNX Commodities AG, VNXAU transparency page",
+      "url": "https://vnx.li/vnxau-transparency.html",
+      "retrievedOn": "2026-12-13",
+      "quote": "Each VNXAU token represents one gram of allocated physical gold held in vaults in Liechtenstein and Switzerland",
+      "solanaAddressShown": "Visible under 'Contract addresses'."
+    }
+  },
+  "assets": {
+    "amd": {
+      "classification": "listed-company-stock",
+      "listing": {
+        "source": "nasdaq-symbol-directory",
+        "file": "nasdaqlisted.txt",
+        "line": "AMD|Advanced Micro Devices, Inc. - Common Stock|Q|N|N|40|N|N",
+        "ticker": "AMD",
+        "securityName": "Advanced Micro Devices, Inc. - Common Stock",
+        "exchange": "Nasdaq",
+        "etfFlag": "N",
+        "testIssue": "N"
+      },
+      "nameKeywords": [
+        "AMD",
+        "Advanced Micro Devices"
+      ]
+    },
+    "alphabet-class-a": {
+      "classification": "listed-company-stock",
+      "listing": {
+        "source": "nasdaq-symbol-directory",
+        "file": "nasdaqlisted.txt",
+        "line": "GOOGL|Alphabet Inc. - Class A Common Stock|Q|N|N|40|N|N",
+        "ticker": "GOOGL",
+        "securityName": "Alphabet Inc. - Class A Common Stock",
+        "exchange": "Nasdaq",
+        "etfFlag": "N",
+        "testIssue": "N"
+      },
+      "nameKeywords": [
+        "Alphabet",
+        "GOOGL"
+      ]
+    },
+    "amazon": {
+      "classification": "listed-company-stock",
+      "listing": {
+        "source": "nasdaq-symbol-directory",
+        "file": "nasdaqlisted.txt",
+        "line": "AMZN|Amazon.com, Inc. - Common Stock|Q|N|N|40|N|N",
+        "ticker": "AMZN",
+        "securityName": "Amazon.com, Inc. - Common Stock",
+        "exchange": "Nasdaq",
+        "etfFlag": "N",
+        "testIssue": "N"
+      },
+      "nameKeywords": [
+        "Amazon"
+      ]
+    },
+    "apple": {
+      "classification": "listed-company-stock",
+      "listing": {
+        "source": "nasdaq-symbol-directory",
+        "file": "nasdaqlisted.txt",
+        "line": "AAPL|Apple Inc. - Common Stock|Q|N|N|40|N|N",
+        "ticker": "AAPL",
+        "securityName": "Apple Inc. - Common Stock",
+        "exchange": "Nasdaq",
+        "etfFlag": "N",
+        "testIssue": "N"
+      },
+      "nameKeywords": [
+        "Apple"
+      ]
+    },
+    "broadcom": {
+      "classification": "listed-company-stock",
+      "listing": {
+        "source": "nasdaq-symbol-directory",
+        "file": "nasdaqlisted.txt",
+        "line": "AVGO|Broadcom Inc. - Common Stock|Q|N|N|40|N|N",
+        "ticker": "AVGO",
+        "securityName": "Broadcom Inc. - Common Stock",
+        "exchange": "Nasdaq",
+        "etfFlag": "N",
+        "testIssue": "N"
+      },
+      "nameKeywords": [
+        "Broadcom"
+      ]
+    },
+    "circle-internet-group": {
+      "classification": "listed-company-stock",
+      "listing": {
+        "source": "nasdaq-symbol-directory",
+        "file": "otherlisted.txt",
+        "line": "CRCL|Circle Internet Group, Inc. Class A Common Stock|N|CRCL|N|100|N|CRCL",
+        "ticker": "CRCL",
+        "securityName": "Circle Internet Group, Inc. Class A Common Stock",
+        "exchange": "NYSE",
+        "etfFlag": "N",
+        "testIssue": "N"
+      },
+      "nameKeywords": [
+        "Circle"
+      ]
+    },
+    "coinbase": {
+      "classification": "listed-company-stock",
+      "listing": {
+        "source": "nasdaq-symbol-directory",
+        "file": "nasdaqlisted.txt",
+        "line": "COIN|Coinbase Global, Inc. - Class A Common Stock|Q|N|N|100|N|N",
+        "ticker": "COIN",
+        "securityName": "Coinbase Global, Inc. - Class A Common Stock",
+        "exchange": "Nasdaq",
+        "etfFlag": "N",
+        "testIssue": "N"
+      },
+      "nameKeywords": [
+        "Coinbase"
+      ]
+    },
+    "meta-platforms": {
+      "classification": "listed-company-stock",
+      "listing": {
+        "source": "nasdaq-symbol-directory",
+        "file": "nasdaqlisted.txt",
+        "line": "META|Meta Platforms, Inc. - Class A Common Stock|Q|N|N|40|N|N",
+        "ticker": "META",
+        "securityName": "Meta Platforms, Inc. - Class A Common Stock",
+        "exchange": "Nasdaq",
+        "etfFlag": "N",
+        "testIssue": "N"
+      },
+      "nameKeywords": [
+        "Meta"
+      ]
+    },
+    "microsoft": {
+      "classification": "listed-company-stock",
+      "listing": {
+        "source": "nasdaq-symbol-directory",
+        "file": "nasdaqlisted.txt",
+        "line": "MSFT|Microsoft Corporation - Common Stock|Q|N|N|40|N|N",
+        "ticker": "MSFT",
+        "securityName": "Microsoft Corporation - Common Stock",
+        "exchange": "Nasdaq",
+        "etfFlag": "N",
+        "testIssue": "N"
+      },
+      "nameKeywords": [
+        "Microsoft"
+      ]
+    },
+    "nvidia": {
+      "classification": "listed-company-stock",
+      "listing": {
+        "source": "nasdaq-symbol-directory",
+        "file": "nasdaqlisted.txt",
+        "line": "NVDA|NVIDIA Corporation - Common Stock|Q|N|N|100|N|N",
+        "ticker": "NVDA",
+        "securityName": "NVIDIA Corporation - Common Stock",
+        "exchange": "Nasdaq",
+        "etfFlag": "N",
+        "testIssue": "N"
+      },
+      "nameKeywords": [
+        "NVIDIA"
+      ]
+    },
+    "palantir-technologies": {
+      "classification": "listed-company-stock",
+      "listing": {
+        "source": "nasdaq-symbol-directory",
+        "file": "nasdaqlisted.txt",
+        "line": "PLTR|Palantir Technologies Inc. - Class A Common Stock|Q|N|N|100|N|N",
+        "ticker": "PLTR",
+        "securityName": "Palantir Technologies Inc. - Class A Common Stock",
+        "exchange": "Nasdaq",
+        "etfFlag": "N",
+        "testIssue": "N"
+      },
+      "nameKeywords": [
+        "Palantir"
+      ]
+    },
+    "microstrategy": {
+      "classification": "listed-company-stock",
+      "listing": {
+        "source": "nasdaq-symbol-directory",
+        "file": "nasdaqlisted.txt",
+        "line": "MSTR|Strategy Inc - Class A Common Stock|Q|N|N|100|N|N",
+        "ticker": "MSTR",
+        "securityName": "Strategy Inc - Class A Common Stock",
+        "exchange": "Nasdaq",
+        "etfFlag": "N",
+        "testIssue": "N"
+      },
+      "nameKeywords": [
+        "Strategy",
+        "MicroStrategy"
+      ]
+    },
+    "tesla": {
+      "classification": "listed-company-stock",
+      "listing": {
+        "source": "nasdaq-symbol-directory",
+        "file": "nasdaqlisted.txt",
+        "line": "TSLA|Tesla, Inc.  - Common Stock|Q|N|N|40|N|N",
+        "ticker": "TSLA",
+        "securityName": "Tesla, Inc.  - Common Stock",
+        "exchange": "Nasdaq",
+        "etfFlag": "N",
+        "testIssue": "N"
+      },
+      "nameKeywords": [
+        "Tesla"
+      ]
+    },
+    "invesco-qqq-etf": {
+      "classification": "unleveraged-etf",
+      "listing": {
+        "source": "nasdaq-symbol-directory",
+        "file": "nasdaqlisted.txt",
+        "line": "QQQ|Invesco QQQ Trust, Series 1|G|N|N|40|Y|N",
+        "ticker": "QQQ",
+        "securityName": "Invesco QQQ Trust, Series 1",
+        "exchange": "Nasdaq",
+        "etfFlag": "Y",
+        "testIssue": "N"
+      },
+      "fundObjective": {
+        "source": "invesco-qqq",
+        "leveragedOrInverse": false
+      },
+      "nameKeywords": [
+        "Invesco QQQ",
+        "QQQ"
+      ]
+    },
+    "spdr-gold-shares": {
+      "classification": "unleveraged-etf",
+      "listing": {
+        "source": "nasdaq-symbol-directory",
+        "file": "otherlisted.txt",
+        "line": "GLD|SPDR Gold Shares|P|GLD|Y|40|N|GLD",
+        "ticker": "GLD",
+        "securityName": "SPDR Gold Shares",
+        "exchange": "NYSE Arca",
+        "etfFlag": "Y",
+        "testIssue": "N"
+      },
+      "fundObjective": {
+        "source": "ssga-gld",
+        "leveragedOrInverse": false
+      },
+      "nameKeywords": [
+        "SPDR Gold",
+        "GLD"
+      ]
+    },
+    "spdr-s-p-500-etf-trust": {
+      "classification": "unleveraged-etf",
+      "listing": {
+        "source": "nasdaq-symbol-directory",
+        "file": "otherlisted.txt",
+        "line": "SPY|State Street SPDR S&P 500 ETF Trust|P|SPY|Y|40|N|SPY",
+        "ticker": "SPY",
+        "securityName": "State Street SPDR S&P 500 ETF Trust",
+        "exchange": "NYSE Arca",
+        "etfFlag": "Y",
+        "testIssue": "N"
+      },
+      "fundObjective": {
+        "source": "ssga-spy",
+        "leveragedOrInverse": false
+      },
+      "nameKeywords": [
+        "SPDR S&P 500",
+        "SPY"
+      ]
+    },
+    "gold": {
+      "classification": "commodity",
+      "basis": "The underlying is physical gold, not a company or a fund, so neither excluded category applies to the asset. Each gold token also needs its own issuer source showing it represents physical gold; without one it stays unresolved.",
+      "nameKeywords": [
+        "Gold"
+      ]
+    }
+  },
+  "products": {
+    "nasdaq-xstock": {
+      "source": "backed-qqqx",
+      "tracks": "Invesco QQQ Trust (QQQ)",
+      "link": "The issuer page's slug equals the CoinGecko token ID. The page shows no Solana address, so it does not establish the mint (purchase check G1 covers mint identity)."
+    },
+    "sp500-xstock": {
+      "source": "backed-spyx",
+      "tracks": "SPDR S&P 500 ETF Trust (SPY)",
+      "link": "The issuer page's slug equals the CoinGecko token ID. The page shows no Solana address, so it does not establish the mint (purchase check G1 covers mint identity)."
+    },
+    "gold-xstock": {
+      "source": "backed-gldx",
+      "tracks": "SPDR Gold Shares (GLD)",
+      "link": "The issuer page's slug equals the CoinGecko token ID. The page shows no Solana address, so it does not establish the mint (purchase check G1 covers mint identity)."
+    },
+    "pax-gold": {
+      "classification": "physical-gold",
+      "source": "paxos-paxg",
+      "alsoSources": [
+        "paxg-site"
+      ],
+      "unit": "one fine troy ounce",
+      "solanaAddress": "Matches the catalogue mint in a link on paxg.com (paxg-site); not shown as visible text."
+    },
+    "tether-gold-tokens": {
+      "classification": "physical-gold",
+      "source": "tenet-xaut-solana",
+      "alsoSources": [
+        "tenet-xaut"
+      ],
+      "unit": "one troy ounce",
+      "solanaAddress": "Matches the catalogue mint in the explorer link on the TENET Solana page; not shown as visible text."
+    },
+    "matrixdock-gold": {
+      "classification": "physical-gold",
+      "source": "matrixdock-xaum",
+      "unit": "one troy ounce",
+      "solanaAddress": "Matches the catalogue mint in Matrixdock's Solscan links."
+    },
+    "gold-token-sa-dgld-tokenized-gold": {
+      "classification": "physical-gold",
+      "source": "dgld-home",
+      "alsoSources": [
+        "dgld-faq"
+      ],
+      "unit": "one fine troy ounce",
+      "solanaAddress": "Matches the catalogue mint, shown as visible text on dgld.ch."
+    },
+    "vnx-gold": {
+      "classification": "physical-gold",
+      "source": "vnx-vnxau",
+      "unit": "one gram",
+      "solanaAddress": "Matches the catalogue mint, shown as visible text on vnx.li."
+    },
+    "jp-gold-coin": {
+      "classification": null,
+      "unresolved": "No issuer source could be read on 2026-12-13: https://jpgoldcoin.app/ returned 404 ('Application not found'); https://japaulgold.com/ and https://www.japaulgold.com/ did not resolve; the whitepaper at https://whitepaper.jpgoldcoin.app/ is an image-only PDF that could not be read here. Stays outside the catalogue until researched."
+    }
+  }
+}

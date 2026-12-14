@@ -37,7 +37,7 @@ export function ProductsSection({
         </div>
         {productCount > 0 ? (
           <CoinGeckoAttribution
-            context={attributionContext(live)}
+            context={attributionContext(live, products)}
             className="sm:max-w-xs sm:text-right"
           />
         ) : null}
@@ -46,6 +46,9 @@ export function ProductsSection({
       {productCount > 0 ? (
         <>
           <LiveStateBanner live={live} />
+          {asset.priceNote ? (
+            <p className="mt-3 rounded-2xl bg-butter px-5 py-3 text-sm font-semibold">{asset.priceNote}</p>
+          ) : null}
           <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
             <span className="font-semibold">Issuers:</span>
             {issuers.map((issuer) => (
@@ -95,11 +98,12 @@ export function ProductsSection({
   );
 }
 
-function attributionContext(live: AssetLiveView | null): string {
+function attributionContext(live: AssetLiveView | null, products: AssetSummary["products"]): string {
   if (live && (live.state === "live" || live.state === "stale")) {
     return `Product identity checked against CoinGecko RWA data, fetched ${formatUtc(live.fetchedAt)}.`;
   }
-  return "Products identified from CoinGecko RWA data in research on 8 Dec 2026; not live.";
+  const dates = [...new Set(products.map((p) => p.mapping.recordedOn))].sort().join(" and ");
+  return `Products identified from CoinGecko RWA data in research recorded on ${dates}; not live.`;
 }
 
 /** One clear line on where the data on this page comes from right now. */

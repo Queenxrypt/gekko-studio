@@ -8,18 +8,22 @@
  * and no user is assumed eligible from location or nationality.
  */
 
+import { TOKENISED_PRODUCTS } from "@/lib/catalogue/catalogue";
+
 export type IssuerTermsStatus = "unverified";
 
 export interface IssuerTermsRecord {
   status: IssuerTermsStatus;
-  /** What the December 8, 2026 research found, in plain language. */
+  /** What research found, in plain language. */
   researchNote: string;
-  reviewedOn: string;
+  /** When issuer material was last looked at, or null if it has not been reviewed. */
+  reviewedOn: string | null;
 }
 
 const REVIEWED_ON = "2026-12-08";
 
-export const ISSUER_TERMS: Readonly<Record<string, IssuerTermsRecord>> = {
+/** Issuer material reviewed for the four Apple products in the December 8, 2026 research. */
+const REVIEWED: Readonly<Record<string, IssuerTermsRecord>> = {
   "apple-xstocks-aaplx": {
     status: "unverified",
     researchNote:
@@ -43,6 +47,22 @@ export const ISSUER_TERMS: Readonly<Record<string, IssuerTermsRecord>> = {
     reviewedOn: REVIEWED_ON,
   },
 };
+
+/**
+ * Every catalogue product has a record. Products without reviewed issuer
+ * material are recorded as unverified and not reviewed: being in the
+ * catalogue (CoinGecko match, onchain token) says nothing about issuer terms.
+ */
+export const ISSUER_TERMS: Readonly<Record<string, IssuerTermsRecord>> = Object.fromEntries(
+  TOKENISED_PRODUCTS.map((p) => [
+    p.id,
+    REVIEWED[p.id] ?? {
+      status: "unverified",
+      researchNote: `${p.issuer}’s terms for this product have not been reviewed by Gekko Studio. Whether a given user may buy depends on the issuer’s current terms and the user’s jurisdiction.`,
+      reviewedOn: null,
+    },
+  ]),
+);
 
 export function getIssuerTerms(productId: string): IssuerTermsRecord | null {
   return ISSUER_TERMS[productId] ?? null;

@@ -265,7 +265,9 @@ function g3(inputs: GateInputs, policy: PurchasePolicy): GateCheck {
 function g4(inputs: GateInputs, policy: PurchasePolicy): GateCheck {
   const name = "Issuer terms and your eligibility";
   const terms = getIssuerTerms(inputs.product.id);
-  const evidence = terms ? [terms.researchNote, `Last reviewed ${terms.reviewedOn}.`] : ["No issuer terms are recorded."];
+  const evidence = terms
+    ? [terms.researchNote, terms.reviewedOn ? `Last reviewed ${terms.reviewedOn}.` : "Issuer terms not reviewed yet."]
+    : ["No issuer terms are recorded."];
   if (terms && policy.eligibilityVerifiedFor.includes(inputs.product.id)) {
     return check("G4", name, "pass", "Issuer terms and eligibility were verified from authoritative sources.", evidence);
   }

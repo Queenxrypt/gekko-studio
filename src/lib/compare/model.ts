@@ -107,6 +107,8 @@ export interface CompareProduct {
 export interface ComparisonModel {
   assetId: string;
   assetName: string;
+  /** Caution when product prices are not directly comparable (e.g. gold units), or null. */
+  priceNote: string | null;
   /** Overall state of live CoinGecko data for the asset. */
   liveState: AssetLiveView["state"] | "loading";
   liveFetchedAt: string | null;
@@ -328,6 +330,7 @@ export function buildComparison(
   return {
     assetId: asset.id,
     assetName: asset.name,
+    priceNote: asset.priceNote ?? null,
     liveState: live === null ? "loading" : live.state,
     liveFetchedAt: live && (live.state === "live" || live.state === "stale") ? live.fetchedAt : null,
     liveFailure: live && (live.state === "stale" || live.state === "unavailable") ? describeFailure(live.reason) : null,

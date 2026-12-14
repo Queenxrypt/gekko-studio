@@ -1,0 +1,3753 @@
+{
+  "checkedAt": "2026-12-13T18:04:07.828Z",
+  "sources": {
+    "coingecko": "GET https://pro-api.coingecko.com/api/v3/rwas/{id}?tokens=true (Analyst API)",
+    "solana": "Solana mainnet RPC getMultipleAccounts (jsonParsed, commitment confirmed) with the Clock sysvar",
+    "slot": 481101676,
+    "clockUnixTimestamp": 1797185065
+  },
+  "candidateNote": "Future research candidates: on 13 December 2026 CoinGecko listed 786 underlying assets with at least one Solana token. The other 769 (535 with one Solana token, 234 with several) have not completed these checks. They are candidates for future research, not ineligible.",
+  "categorySourcesFile": "docs/research/category-sources-2026-12-13.json",
+  "categorySources": {
+    "recordedOn": "2026-12-13",
+    "purpose": "Sources for inclusion check 3 (not in an excluded category). Excluded categories: pre-IPO company tokens; leveraged or inverse ETFs. Name screening is a preliminary signal only and never passes a product on its own.",
+    "sources": {
+      "nasdaq-symbol-directory": {
+        "title": "Nasdaq Trader symbol directory (all securities listed on US exchanges, with exchange and ETF flag)",
+        "urls": [
+          "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
+          "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt"
+        ],
+        "fileCreationTime": "File Creation Time: 1211202618:01 (both files)",
+        "retrievedOn": "2026-12-13",
+        "exchangeCodes": "nasdaqlisted.txt: every symbol is Nasdaq-listed (Market Category Q/G/S are Nasdaq tiers). otherlisted.txt Exchange column: N = NYSE, P = NYSE Arca."
+      },
+      "ssga-spy": {
+        "title": "State Street, SPDR S&P 500 ETF Trust (SPY)",
+        "url": "https://www.ssga.com/us/en/intermediary/etfs/spdr-sp-500-etf-trust-spy",
+        "retrievedOn": "2026-12-13",
+        "quote": "seeks to provide investment results that, before expenses, correspond generally to the price and yield performance of the S&P 500"
+      },
+      "ssga-gld": {
+        "title": "State Street, SPDR Gold Shares (GLD)",
+        "url": "https://www.ssga.com/us/en/intermediary/etfs/spdr-gold-shares-gld",
+        "retrievedOn": "2026-12-13",
+        "quote": "is for the shares to reflect the performance of the price of gold bullion, less GLD's expenses"
+      },
+      "invesco-qqq": {
+        "title": "Invesco, Invesco QQQ ETF (QQQ), About",
+        "url": "https://www.invesco.com/qqq-etf/en/about.html",
+        "retrievedOn": "2026-12-13",
+        "quote": "Invesco QQQ ETF tracks the Nasdaq-100 Index"
+      },
+      "backed-qqqx": {
+        "title": "Backed Finance (xStocks), Nasdaq xStock (QQQx)",
+        "url": "https://assets.backed.fi/products/nasdaq-xstock",
+        "retrievedOn": "2026-12-13",
+        "quote": "QQQx tracks the price of Invesco QQQ Trust (the underlying)."
+      },
+      "backed-spyx": {
+        "title": "Backed Finance (xStocks), SP500 xStock (SPYx)",
+        "url": "https://assets.backed.fi/products/sp500-xstock",
+        "retrievedOn": "2026-12-13",
+        "quote": "SPYx tracks the price of SPDR S&P 500 ETF Trust (the underlying)."
+      },
+      "backed-gldx": {
+        "title": "Backed Finance (xStocks), Gold xStock (GLDx)",
+        "url": "https://assets.backed.fi/products/gold-xstock",
+        "retrievedOn": "2026-12-13",
+        "quote": "GLDx tracks the price of SPDR Gold Shares (the underlying)."
+      },
+      "paxos-paxg": {
+        "title": "Paxos, PAX Gold (PAXG) product page",
+        "url": "https://www.paxos.com/pax-gold",
+        "retrievedOn": "2026-12-13",
+        "quote": "backed by one fine troy ounce of London Good Delivery gold",
+        "note": "Redirected to https://www.paxos.com/assets/paxg."
+      },
+      "paxg-site": {
+        "title": "PAXG official site (paxg.com, linked from Paxos)",
+        "url": "https://www.paxg.com/",
+        "retrievedOn": "2026-12-13",
+        "solanaAddressShown": "In the 'Buy PAXG' link target (jumper.xyz, Solana chain), not as visible text."
+      },
+      "tenet-xaut": {
+        "title": "TENET (formerly USDT0), Tether Gold (XAUT) asset page",
+        "url": "https://usdt0.to/assets/xaut",
+        "retrievedOn": "2026-12-13",
+        "quote": "backed 1:1 by physical gold in Swiss vaults"
+      },
+      "tenet-xaut-solana": {
+        "title": "TENET (formerly USDT0), Solana ecosystem page",
+        "url": "https://usdt0.to/ecosystem/solana",
+        "retrievedOn": "2026-12-13",
+        "quote": "1 token = 1 troy ounce of physical gold",
+        "solanaAddressShown": "In the block-explorer link for 'XAUT0 on Solana', not as visible text."
+      },
+      "matrixdock-xaum": {
+        "title": "Matrixdock, XAUm product page",
+        "url": "https://www.matrixdock.com/xaum",
+        "retrievedOn": "2026-12-13",
+        "quote": "Backed by 99.99% fine gold from refiners on the LBMA Good Delivery List, each token represents 1 troy oz.",
+        "solanaAddressShown": "In the page's Solscan links."
+      },
+      "dgld-home": {
+        "title": "Gold Token SA (MKS PAMP group), DGLD home page",
+        "url": "https://www.dgld.ch/",
+        "retrievedOn": "2026-12-13",
+        "quote": "corresponding to one fine troy ounce of allocated LBMA-certified gold",
+        "solanaAddressShown": "Visible under 'Smart contracts'."
+      },
+      "dgld-faq": {
+        "title": "Gold Token SA, DGLD FAQ",
+        "url": "https://www.dgld.ch/about-faq",
+        "retrievedOn": "2026-12-13",
+        "quote": "DGLD is not a security"
+      },
+      "vnx-vnxau": {
+        "title": "VNX Commodities AG, VNXAU transparency page",
+        "url": "https://vnx.li/vnxau-transparency.html",
+        "retrievedOn": "2026-12-13",
+        "quote": "Each VNXAU token represents one gram of allocated physical gold held in vaults in Liechtenstein and Switzerland",
+        "solanaAddressShown": "Visible under 'Contract addresses'."
+      }
+    },
+    "assets": {
+      "amd": {
+        "classification": "listed-company-stock",
+        "listing": {
+          "source": "nasdaq-symbol-directory",
+          "file": "nasdaqlisted.txt",
+          "line": "AMD|Advanced Micro Devices, Inc. - Common Stock|Q|N|N|40|N|N",
+          "ticker": "AMD",
+          "securityName": "Advanced Micro Devices, Inc. - Common Stock",
+          "exchange": "Nasdaq",
+          "etfFlag": "N",
+          "testIssue": "N"
+        },
+        "nameKeywords": [
+          "AMD",
+          "Advanced Micro Devices"
+        ]
+      },
+      "alphabet-class-a": {
+        "classification": "listed-company-stock",
+        "listing": {
+          "source": "nasdaq-symbol-directory",
+          "file": "nasdaqlisted.txt",
+          "line": "GOOGL|Alphabet Inc. - Class A Common Stock|Q|N|N|40|N|N",
+          "ticker": "GOOGL",
+          "securityName": "Alphabet Inc. - Class A Common Stock",
+          "exchange": "Nasdaq",
+          "etfFlag": "N",
+          "testIssue": "N"
+        },
+        "nameKeywords": [
+          "Alphabet",
+          "GOOGL"
+        ]
+      },
+      "amazon": {
+        "classification": "listed-company-stock",
+        "listing": {
+          "source": "nasdaq-symbol-directory",
+          "file": "nasdaqlisted.txt",
+          "line": "AMZN|Amazon.com, Inc. - Common Stock|Q|N|N|40|N|N",
+          "ticker": "AMZN",
+          "securityName": "Amazon.com, Inc. - Common Stock",
+          "exchange": "Nasdaq",
+          "etfFlag": "N",
+          "testIssue": "N"
+        },
+        "nameKeywords": [
+          "Amazon"
+        ]
+      },
+      "apple": {
+        "classification": "listed-company-stock",
+        "listing": {
+          "source": "nasdaq-symbol-directory",
+          "file": "nasdaqlisted.txt",
+          "line": "AAPL|Apple Inc. - Common Stock|Q|N|N|40|N|N",
+          "ticker": "AAPL",
+          "securityName": "Apple Inc. - Common Stock",
+          "exchange": "Nasdaq",
+          "etfFlag": "N",
+          "testIssue": "N"
+        },
+        "nameKeywords": [
+          "Apple"
+        ]
+      },
+      "broadcom": {
+        "classification": "listed-company-stock",
+        "listing": {
+          "source": "nasdaq-symbol-directory",
+          "file": "nasdaqlisted.txt",
+          "line": "AVGO|Broadcom Inc. - Common Stock|Q|N|N|40|N|N",
+          "ticker": "AVGO",
+          "securityName": "Broadcom Inc. - Common Stock",
+          "exchange": "Nasdaq",
+          "etfFlag": "N",
+          "testIssue": "N"
+        },
+        "nameKeywords": [
+          "Broadcom"
+        ]
+      },
+      "circle-internet-group": {
+        "classification": "listed-company-stock",
+        "listing": {
+          "source": "nasdaq-symbol-directory",
+          "file": "otherlisted.txt",
+          "line": "CRCL|Circle Internet Group, Inc. Class A Common Stock|N|CRCL|N|100|N|CRCL",
+          "ticker": "CRCL",
+          "securityName": "Circle Internet Group, Inc. Class A Common Stock",
+          "exchange": "NYSE",
+          "etfFlag": "N",
+          "testIssue": "N"
+        },
+        "nameKeywords": [
+          "Circle"
+        ]
+      },
+      "coinbase": {
+        "classification": "listed-company-stock",
+        "listing": {
+          "source": "nasdaq-symbol-directory",
+          "file": "nasdaqlisted.txt",
+          "line": "COIN|Coinbase Global, Inc. - Class A Common Stock|Q|N|N|100|N|N",
+          "ticker": "COIN",
+          "securityName": "Coinbase Global, Inc. - Class A Common Stock",
+          "exchange": "Nasdaq",
+          "etfFlag": "N",
+          "testIssue": "N"
+        },
+        "nameKeywords": [
+          "Coinbase"
+        ]
+      },
+      "meta-platforms": {
+        "classification": "listed-company-stock",
+        "listing": {
+          "source": "nasdaq-symbol-directory",
+          "file": "nasdaqlisted.txt",
+          "line": "META|Meta Platforms, Inc. - Class A Common Stock|Q|N|N|40|N|N",
+          "ticker": "META",
+          "securityName": "Meta Platforms, Inc. - Class A Common Stock",
+          "exchange": "Nasdaq",
+          "etfFlag": "N",
+          "testIssue": "N"
+        },
+        "nameKeywords": [
+          "Meta"
+        ]
+      },
+      "microsoft": {
+        "classification": "listed-company-stock",
+        "listing": {
+          "source": "nasdaq-symbol-directory",
+          "file": "nasdaqlisted.txt",
+          "line": "MSFT|Microsoft Corporation - Common Stock|Q|N|N|40|N|N",
+          "ticker": "MSFT",
+          "securityName": "Microsoft Corporation - Common Stock",
+          "exchange": "Nasdaq",
+          "etfFlag": "N",
+          "testIssue": "N"
+        },
+        "nameKeywords": [
+          "Microsoft"
+        ]
+      },
+      "nvidia": {
+        "classification": "listed-company-stock",
+        "listing": {
+          "source": "nasdaq-symbol-directory",
+          "file": "nasdaqlisted.txt",
+          "line": "NVDA|NVIDIA Corporation - Common Stock|Q|N|N|100|N|N",
+          "ticker": "NVDA",
+          "securityName": "NVIDIA Corporation - Common Stock",
+          "exchange": "Nasdaq",
+          "etfFlag": "N",
+          "testIssue": "N"
+        },
+        "nameKeywords": [
+          "NVIDIA"
+        ]
+      },
+      "palantir-technologies": {
+        "classification": "listed-company-stock",
+        "listing": {
+          "source": "nasdaq-symbol-directory",
+          "file": "nasdaqlisted.txt",
+          "line": "PLTR|Palantir Technologies Inc. - Class A Common Stock|Q|N|N|100|N|N",
+          "ticker": "PLTR",
+          "securityName": "Palantir Technologies Inc. - Class A Common Stock",
+          "exchange": "Nasdaq",
+          "etfFlag": "N",
+          "testIssue": "N"
+        },
+        "nameKeywords": [
+          "Palantir"
+        ]
+      },
+      "microstrategy": {
+        "classification": "listed-company-stock",
+        "listing": {
+          "source": "nasdaq-symbol-directory",
+          "file": "nasdaqlisted.txt",
+          "line": "MSTR|Strategy Inc - Class A Common Stock|Q|N|N|100|N|N",
+          "ticker": "MSTR",
+          "securityName": "Strategy Inc - Class A Common Stock",
+          "exchange": "Nasdaq",
+          "etfFlag": "N",
+          "testIssue": "N"
+        },
+        "nameKeywords": [
+          "Strategy",
+          "MicroStrategy"
+        ]
+      },
+      "tesla": {
+        "classification": "listed-company-stock",
+        "listing": {
+          "source": "nasdaq-symbol-directory",
+          "file": "nasdaqlisted.txt",
+          "line": "TSLA|Tesla, Inc.  - Common Stock|Q|N|N|40|N|N",
+          "ticker": "TSLA",
+          "securityName": "Tesla, Inc.  - Common Stock",
+          "exchange": "Nasdaq",
+          "etfFlag": "N",
+          "testIssue": "N"
+        },
+        "nameKeywords": [
+          "Tesla"
+        ]
+      },
+      "invesco-qqq-etf": {
+        "classification": "unleveraged-etf",
+        "listing": {
+          "source": "nasdaq-symbol-directory",
+          "file": "nasdaqlisted.txt",
+          "line": "QQQ|Invesco QQQ Trust, Series 1|G|N|N|40|Y|N",
+          "ticker": "QQQ",
+          "securityName": "Invesco QQQ Trust, Series 1",
+          "exchange": "Nasdaq",
+          "etfFlag": "Y",
+          "testIssue": "N"
+        },
+        "fundObjective": {
+          "source": "invesco-qqq",
+          "leveragedOrInverse": false
+        },
+        "nameKeywords": [
+          "Invesco QQQ",
+          "QQQ"
+        ]
+      },
+      "spdr-gold-shares": {
+        "classification": "unleveraged-etf",
+        "listing": {
+          "source": "nasdaq-symbol-directory",
+          "file": "otherlisted.txt",
+          "line": "GLD|SPDR Gold Shares|P|GLD|Y|40|N|GLD",
+          "ticker": "GLD",
+          "securityName": "SPDR Gold Shares",
+          "exchange": "NYSE Arca",
+          "etfFlag": "Y",
+          "testIssue": "N"
+        },
+        "fundObjective": {
+          "source": "ssga-gld",
+          "leveragedOrInverse": false
+        },
+        "nameKeywords": [
+          "SPDR Gold",
+          "GLD"
+        ]
+      },
+      "spdr-s-p-500-etf-trust": {
+        "classification": "unleveraged-etf",
+        "listing": {
+          "source": "nasdaq-symbol-directory",
+          "file": "otherlisted.txt",
+          "line": "SPY|State Street SPDR S&P 500 ETF Trust|P|SPY|Y|40|N|SPY",
+          "ticker": "SPY",
+          "securityName": "State Street SPDR S&P 500 ETF Trust",
+          "exchange": "NYSE Arca",
+          "etfFlag": "Y",
+          "testIssue": "N"
+        },
+        "fundObjective": {
+          "source": "ssga-spy",
+          "leveragedOrInverse": false
+        },
+        "nameKeywords": [
+          "SPDR S&P 500",
+          "SPY"
+        ]
+      },
+      "gold": {
+        "classification": "commodity",
+        "basis": "The underlying is physical gold, not a company or a fund, so neither excluded category applies to the asset. Each gold token also needs its own issuer source showing it represents physical gold; without one it stays unresolved.",
+        "nameKeywords": [
+          "Gold"
+        ]
+      }
+    },
+    "products": {
+      "nasdaq-xstock": {
+        "source": "backed-qqqx",
+        "tracks": "Invesco QQQ Trust (QQQ)",
+        "link": "The issuer page's slug equals the CoinGecko token ID. The page shows no Solana address, so it does not establish the mint (purchase check G1 covers mint identity)."
+      },
+      "sp500-xstock": {
+        "source": "backed-spyx",
+        "tracks": "SPDR S&P 500 ETF Trust (SPY)",
+        "link": "The issuer page's slug equals the CoinGecko token ID. The page shows no Solana address, so it does not establish the mint (purchase check G1 covers mint identity)."
+      },
+      "gold-xstock": {
+        "source": "backed-gldx",
+        "tracks": "SPDR Gold Shares (GLD)",
+        "link": "The issuer page's slug equals the CoinGecko token ID. The page shows no Solana address, so it does not establish the mint (purchase check G1 covers mint identity)."
+      },
+      "pax-gold": {
+        "classification": "physical-gold",
+        "source": "paxos-paxg",
+        "alsoSources": [
+          "paxg-site"
+        ],
+        "unit": "one fine troy ounce",
+        "solanaAddress": "Matches the catalogue mint in a link on paxg.com (paxg-site); not shown as visible text."
+      },
+      "tether-gold-tokens": {
+        "classification": "physical-gold",
+        "source": "tenet-xaut-solana",
+        "alsoSources": [
+          "tenet-xaut"
+        ],
+        "unit": "one troy ounce",
+        "solanaAddress": "Matches the catalogue mint in the explorer link on the TENET Solana page; not shown as visible text."
+      },
+      "matrixdock-gold": {
+        "classification": "physical-gold",
+        "source": "matrixdock-xaum",
+        "unit": "one troy ounce",
+        "solanaAddress": "Matches the catalogue mint in Matrixdock's Solscan links."
+      },
+      "gold-token-sa-dgld-tokenized-gold": {
+        "classification": "physical-gold",
+        "source": "dgld-home",
+        "alsoSources": [
+          "dgld-faq"
+        ],
+        "unit": "one fine troy ounce",
+        "solanaAddress": "Matches the catalogue mint, shown as visible text on dgld.ch."
+      },
+      "vnx-gold": {
+        "classification": "physical-gold",
+        "source": "vnx-vnxau",
+        "unit": "one gram",
+        "solanaAddress": "Matches the catalogue mint, shown as visible text on vnx.li."
+      },
+      "jp-gold-coin": {
+        "classification": null,
+        "unresolved": "No issuer source could be read on 2026-12-13: https://jpgoldcoin.app/ returned 404 ('Application not found'); https://japaulgold.com/ and https://www.japaulgold.com/ did not resolve; the whitepaper at https://whitepaper.jpgoldcoin.app/ is an image-only PDF that could not be read here. Stays outside the catalogue until researched."
+      }
+    }
+  },
+  "assets": [
+    {
+      "rwaId": "amd",
+      "name": "Advanced Micro Devices",
+      "symbol": "amd",
+      "assetType": "stock",
+      "tokens": [
+        {
+          "tokenId": "amd-xstock",
+          "symbol": "amdx",
+          "name": "AMD xStock",
+          "issuerId": "xstocks-ecosystem",
+          "issuerName": "xStocks",
+          "mint": "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF",
+          "networkCount": 2,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 8,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+            "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "scaledUiAmountConfig",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "AMD xStock",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Advanced Micro Devices, Inc. - Common Stock (AMD), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "amd-ondo-tokenized-stock",
+          "symbol": "amdon",
+          "name": "AMD (Ondo Tokenized Stock)",
+          "issuerId": "ondo-tokenized-assets",
+          "issuerName": "Ondo Finance",
+          "mint": "14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo",
+          "networkCount": 4,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+            "extensions": [
+              "scaledUiAmountConfig",
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 1788344044
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "AMD (Ondo Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Advanced Micro Devices, Inc. - Common Stock (AMD), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "advanced-micro-devices-backpack-securities",
+          "symbol": "amd",
+          "name": "Advanced Micro Devices (Backpack Securities)",
+          "issuerId": "backpack-securities-ecosystem",
+          "issuerName": "Backpack Securities",
+          "mint": "AMD8XwJXgQ9WV45Wyj9yFLejxzf2J6VM1PJY8bJEjeES",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "ByQt1hrWaQBAgQr4jpxuYSnJsYnM8nr4rX6gZrVTzz94",
+            "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Advanced Micro Devices (Backpack Securities)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Advanced Micro Devices, Inc. - Common Stock (AMD), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        }
+      ]
+    },
+    {
+      "rwaId": "alphabet-class-a",
+      "name": "Alphabet Class A",
+      "symbol": "googl",
+      "assetType": "stock",
+      "tokens": [
+        {
+          "tokenId": "alphabet-xstock",
+          "symbol": "googlx",
+          "name": "Alphabet xStock",
+          "issuerId": "xstocks-ecosystem",
+          "issuerName": "xStocks",
+          "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+          "networkCount": 6,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 8,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+            "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "scaledUiAmountConfig",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.0023772500603487",
+              "newMultiplier": "1.0029181453141018",
+              "newMultiplierEffectiveTimestamp": 1796434200
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Alphabet xStock",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Alphabet Inc. - Class A Common Stock (GOOGL), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "alphabet-class-a-ondo-tokenized-stock",
+          "symbol": "googlon",
+          "name": "Alphabet Class A (Ondo Tokenized Stock)",
+          "issuerId": "ondo-tokenized-assets",
+          "issuerName": "Ondo Finance",
+          "mint": "bbahNA5vT9WJeYft8tALrH1LXWffjwqVoUbqYa1ondo",
+          "networkCount": 5,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+            "extensions": [
+              "scaledUiAmountConfig",
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.0030026190159078",
+              "newMultiplier": "1.0030026190159078",
+              "newMultiplierEffectiveTimestamp": 1796605445
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Alphabet Class A (Ondo Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Alphabet Inc. - Class A Common Stock (GOOGL), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "alphabet-backpack-securities",
+          "symbol": "googl",
+          "name": "Alphabet (Backpack Securities)",
+          "issuerId": "backpack-securities-ecosystem",
+          "issuerName": "Backpack Securities",
+          "mint": "GooGLMvZtJZXHdNZy95RUrAMCCKxV6ghK3qE5ddBgVm5",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "5F2gKYeRMwZQ1cvUo4NRedUY5CBs9znanVVgj98UQ5nQ",
+            "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.0005396352704494",
+              "newMultiplier": "1.0005396352704494",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Alphabet (Backpack Securities)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Alphabet Inc. - Class A Common Stock (GOOGL), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "alphabet-class-a-securitize-tokenized-stock",
+          "symbol": "googl",
+          "name": "Alphabet Class A (Securitize Tokenized Stock)",
+          "issuerId": "securitize-ecosystem",
+          "issuerName": "Securitize",
+          "mint": "2qXFRgxeYUkc19JBAzRvZZReAhVTWFd31m9qM2C3a2GK",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "FX8voMHJWv5i2ZHSaBEK8DCuxw46bfs9JsB9uK6YdZFm",
+            "freezeAuthority": "FX8voMHJWv5i2ZHSaBEK8DCuxw46bfs9JsB9uK6YdZFm",
+            "extensions": [
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "permanentDelegate",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "frozen",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Alphabet Class A (Securitize Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Alphabet Inc. - Class A Common Stock (GOOGL), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        }
+      ]
+    },
+    {
+      "rwaId": "amazon",
+      "name": "Amazon",
+      "symbol": "amzn",
+      "assetType": "stock",
+      "tokens": [
+        {
+          "tokenId": "amazon-xstock",
+          "symbol": "amznx",
+          "name": "Amazon xStock",
+          "issuerId": "xstocks-ecosystem",
+          "issuerName": "xStocks",
+          "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+          "networkCount": 6,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 8,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+            "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "scaledUiAmountConfig",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Amazon xStock",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Amazon.com, Inc. - Common Stock (AMZN), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "amazon-ondo-tokenized-stock",
+          "symbol": "amznon",
+          "name": "Amazon (Ondo Tokenized Stock)",
+          "issuerId": "ondo-tokenized-assets",
+          "issuerName": "Ondo Finance",
+          "mint": "14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo",
+          "networkCount": 4,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+            "extensions": [
+              "scaledUiAmountConfig",
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 1792155555
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Amazon (Ondo Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Amazon.com, Inc. - Common Stock (AMZN), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "amazon-backpack-securities",
+          "symbol": "amzn",
+          "name": "Amazon (Backpack Securities)",
+          "issuerId": "backpack-securities-ecosystem",
+          "issuerName": "Backpack Securities",
+          "mint": "AMZNw7cwU9L9c7ewZXxTws2PwQYxBGm2Rxg3FLDBJz9B",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "6Ro9yiocDedH5orev4v5W5rg9GjuWMrtH3MQEUoCnbCw",
+            "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Amazon (Backpack Securities)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Amazon.com, Inc. - Common Stock (AMZN), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "amazon-securitize-tokenized-stock",
+          "symbol": "amzn",
+          "name": "Amazon (Securitize Tokenized Stock)",
+          "issuerId": "securitize-ecosystem",
+          "issuerName": "Securitize",
+          "mint": "8kVtvtb8cj512xeweEchkNVUccvcXq2Yo7CvDPZpytBP",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "5qJBojgj8ivykfMEAYFrUpsxNnS2aBbrFyeN91G9tenN",
+            "freezeAuthority": "5qJBojgj8ivykfMEAYFrUpsxNnS2aBbrFyeN91G9tenN",
+            "extensions": [
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "permanentDelegate",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "frozen",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Amazon (Securitize Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Amazon.com, Inc. - Common Stock (AMZN), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        }
+      ]
+    },
+    {
+      "rwaId": "apple",
+      "name": "Apple",
+      "symbol": "aapl",
+      "assetType": "stock",
+      "tokens": [
+        {
+          "tokenId": "apple-xstock",
+          "symbol": "aaplx",
+          "name": "Apple xStock",
+          "issuerId": "xstocks-ecosystem",
+          "issuerName": "xStocks",
+          "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+          "networkCount": 6,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 8,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+            "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "scaledUiAmountConfig",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.0032690125398187",
+              "newMultiplier": "1.0038023030588032",
+              "newMultiplierEffectiveTimestamp": 1794447000
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Apple xStock",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Apple Inc. - Common Stock (AAPL), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "apple-ondo-tokenized-stock",
+          "symbol": "aaplon",
+          "name": "Apple (Ondo Tokenized Stock)",
+          "issuerId": "ondo-tokenized-assets",
+          "issuerName": "Ondo Finance",
+          "mint": "123mYEnRLM2LLYsJW3K6oyYh8uP1fngj732iG638ondo",
+          "networkCount": 5,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+            "extensions": [
+              "scaledUiAmountConfig",
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.0039083015136119",
+              "newMultiplier": "1.0039083015136119",
+              "newMultiplierEffectiveTimestamp": 1794445444
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Apple (Ondo Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Apple Inc. - Common Stock (AAPL), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "apple-backpack-securities",
+          "symbol": "aapl",
+          "name": "Apple (Backpack Securities)",
+          "issuerId": "backpack-securities-ecosystem",
+          "issuerName": "Backpack Securities",
+          "mint": "AAPLEDt8RpzPgXyhvFzkMBofvFSQw9gpeMCoUdPdLnB8",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "GAe134qhHiFRKJRR78KXZjqDeMSqHREiA52a2HWfcFSA",
+            "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.000532007839362",
+              "newMultiplier": "1.000532007839362",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Apple (Backpack Securities)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Apple Inc. - Common Stock (AAPL), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "apple-securitize-tokenized-stock",
+          "symbol": "aapl",
+          "name": "Apple (Securitize Tokenized Stock)",
+          "issuerId": "securitize-ecosystem",
+          "issuerName": "Securitize",
+          "mint": "3J7XcwApkHKUKnNL6bbrA5pmFhCKZ3RB9VG63aAukBzD",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "AQYBEemPzcKpSYne3ZuB6pSjYMFDjwuvDhnskZSS8Upp",
+            "freezeAuthority": "AQYBEemPzcKpSYne3ZuB6pSjYMFDjwuvDhnskZSS8Upp",
+            "extensions": [
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "permanentDelegate",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "frozen",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Apple (Securitize Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Apple Inc. - Common Stock (AAPL), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        }
+      ]
+    },
+    {
+      "rwaId": "broadcom",
+      "name": "Broadcom",
+      "symbol": "avgo",
+      "assetType": "stock",
+      "tokens": [
+        {
+          "tokenId": "broadcom-xstock",
+          "symbol": "avgox",
+          "name": "Broadcom xStock",
+          "issuerId": "xstocks-ecosystem",
+          "issuerName": "xStocks",
+          "mint": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo",
+          "networkCount": 6,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 8,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+            "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "scaledUiAmountConfig",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.0048837684862768",
+              "newMultiplier": "1.0061623180646875",
+              "newMultiplierEffectiveTimestamp": 1789777800
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Broadcom xStock",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Broadcom Inc. - Common Stock (AVGO), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "broadcom-ondo-tokenized-stock",
+          "symbol": "avgoon",
+          "name": "Broadcom (Ondo Tokenized Stock)",
+          "issuerId": "ondo-tokenized-assets",
+          "issuerName": "Ondo Finance",
+          "mint": "1FWZtdWN7y38BSXGzbs8D6Shk88oL9atDNgbVz9ondo",
+          "networkCount": 3,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+            "extensions": [
+              "scaledUiAmountConfig",
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.0064144944280127",
+              "newMultiplier": "1.0064144944280127",
+              "newMultiplierEffectiveTimestamp": 1789949045
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Broadcom (Ondo Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Broadcom Inc. - Common Stock (AVGO), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "broadcom-backpack-securities",
+          "symbol": "avgo",
+          "name": "Broadcom (Backpack Securities)",
+          "issuerId": "backpack-securities-ecosystem",
+          "issuerName": "Backpack Securities",
+          "mint": "AVGoo4BQGsEfAmu4HU2deZTaTmLoqB3q3EzKXqAANGYD",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "3hJiyR3zji24e4hC3Wb8v9dP8gGEE7RzcfWbHS1Q7AEx",
+            "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Broadcom (Backpack Securities)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Broadcom Inc. - Common Stock (AVGO), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        }
+      ]
+    },
+    {
+      "rwaId": "circle-internet-group",
+      "name": "Circle Internet Group",
+      "symbol": "crcl",
+      "assetType": "stock",
+      "tokens": [
+        {
+          "tokenId": "circle-xstock",
+          "symbol": "crclx",
+          "name": "Circle xStock",
+          "issuerId": "xstocks-ecosystem",
+          "issuerName": "xStocks",
+          "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+          "networkCount": 4,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 8,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+            "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "scaledUiAmountConfig",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Circle xStock",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Circle Internet Group, Inc. Class A Common Stock (CRCL), listed on NYSE per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "circle-internet-group-ondo-tokenized-stock",
+          "symbol": "crclon",
+          "name": "Circle Internet Group (Ondo Tokenized Stock)",
+          "issuerId": "ondo-tokenized-assets",
+          "issuerName": "Ondo Finance",
+          "mint": "6xHEyem9hmkGtVq6XGCiQUGpPsHBaoYuYdFNZa5ondo",
+          "networkCount": 5,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+            "extensions": [
+              "scaledUiAmountConfig",
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 1789754055
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Circle Internet Group (Ondo Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Circle Internet Group, Inc. Class A Common Stock (CRCL), listed on NYSE per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "circle-internet-group-securitize-tokenized-stock",
+          "symbol": "crcl",
+          "name": "Circle Internet Group (Securitize Tokenized Stock)",
+          "issuerId": "securitize-ecosystem",
+          "issuerName": "Securitize",
+          "mint": "8NxJNxfZKW2ST1ZmNbthRoHbXB9yB4Gi7V7vVV3KH38h",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "FFicUA2br6ymkv5ydF48JpEo2m7qQXDCZVjxnabPtSR5",
+            "freezeAuthority": "FFicUA2br6ymkv5ydF48JpEo2m7qQXDCZVjxnabPtSR5",
+            "extensions": [
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "permanentDelegate",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "frozen",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Circle Internet Group (Securitize Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Circle Internet Group, Inc. Class A Common Stock (CRCL), listed on NYSE per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "circle-internet-group-backpack-securities",
+          "symbol": "crcl",
+          "name": "Circle Internet Group (Backpack Securities)",
+          "issuerId": "backpack-securities-ecosystem",
+          "issuerName": "Backpack Securities",
+          "mint": "CRCL4kkDNmBCRjfrKJGqSnx7UsboEnjFpTTEvs5KmNmi",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": false,
+            "mintAuthority": "BMKgBuHLq9sFanNYXzozXpDQDK6FrsTisZLp8iFMrBHi",
+            "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Circle Internet Group (Backpack Securities)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Circle Internet Group, Inc. Class A Common Stock (CRCL), listed on NYSE per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [
+            "Supply is 0."
+          ],
+          "included": false
+        }
+      ]
+    },
+    {
+      "rwaId": "coinbase",
+      "name": "Coinbase",
+      "symbol": "coin",
+      "assetType": "stock",
+      "tokens": [
+        {
+          "tokenId": "coinbase-xstock",
+          "symbol": "coinx",
+          "name": "Coinbase xStock",
+          "issuerId": "xstocks-ecosystem",
+          "issuerName": "xStocks",
+          "mint": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
+          "networkCount": 4,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 8,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+            "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "scaledUiAmountConfig",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Coinbase xStock",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Coinbase Global, Inc. - Class A Common Stock (COIN), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "coinbase-ondo-tokenized-stock",
+          "symbol": "coinon",
+          "name": "Coinbase (Ondo Tokenized Stock)",
+          "issuerId": "ondo-tokenized-assets",
+          "issuerName": "Ondo Finance",
+          "mint": "5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo",
+          "networkCount": 4,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+            "extensions": [
+              "scaledUiAmountConfig",
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 1792155555
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Coinbase (Ondo Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Coinbase Global, Inc. - Class A Common Stock (COIN), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "coinbase-global-backpack-securities",
+          "symbol": "coin",
+          "name": "Coinbase (Backpack Securities)",
+          "issuerId": "backpack-securities-ecosystem",
+          "issuerName": "Backpack Securities",
+          "mint": "CoiNzDC8qN2NiBy4ExBPHyVRFNq8J3Pvubq4HurSiVNq",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9Kozg43xGpmcndDXBjq1yCjZakDMCymJH7BsHEccng3y",
+            "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Coinbase (Backpack Securities)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Coinbase Global, Inc. - Class A Common Stock (COIN), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        }
+      ]
+    },
+    {
+      "rwaId": "meta-platforms",
+      "name": "Meta Platforms",
+      "symbol": "meta",
+      "assetType": "stock",
+      "tokens": [
+        {
+          "tokenId": "meta-xstock",
+          "symbol": "metax",
+          "name": "Meta xStock",
+          "issuerId": "xstocks-ecosystem",
+          "issuerName": "xStocks",
+          "mint": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
+          "networkCount": 6,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 8,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+            "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "scaledUiAmountConfig",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.0028515433272898",
+              "newMultiplier": "1.0033877378486384",
+              "newMultiplierEffectiveTimestamp": 1797039000
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Meta xStock",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Meta Platforms, Inc. - Class A Common Stock (META), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "meta-platforms-ondo-tokenized-stock",
+          "symbol": "metaon",
+          "name": "Meta Platforms (Ondo Tokenized Stock)",
+          "issuerId": "ondo-tokenized-assets",
+          "issuerName": "Ondo Finance",
+          "mint": "fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo",
+          "networkCount": 5,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+            "extensions": [
+              "scaledUiAmountConfig",
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.0028269183053495",
+              "newMultiplier": "1.0028269183053495",
+              "newMultiplierEffectiveTimestamp": 1792155555
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Meta Platforms (Ondo Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Meta Platforms, Inc. - Class A Common Stock (META), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "meta-platforms-backpack-securities",
+          "symbol": "meta",
+          "name": "Meta Platforms (Backpack Securities)",
+          "issuerId": "backpack-securities-ecosystem",
+          "issuerName": "Backpack Securities",
+          "mint": "METAaH6MMZZgy2CTEJq3QdNi7AFVTV3NxHFBfFgLEDd",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "91S1EuZPHQmwnd9FGtoxsNZFJ35eJ2MNkLZbZfeAgxjS",
+            "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.0005343414611687",
+              "newMultiplier": "1.0005343414611687",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Meta Platforms (Backpack Securities)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Meta Platforms, Inc. - Class A Common Stock (META), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "meta-platforms-securitize-tokenized-stock",
+          "symbol": "meta",
+          "name": "Meta Platforms (Securitize Tokenized Stock)",
+          "issuerId": "securitize-ecosystem",
+          "issuerName": "Securitize",
+          "mint": "3jVWyof7Ks14Kpd4GmKk6c8ktErxPMEwD9XR2VfJKeu1",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "HytLpuUK1ij82zDTjaUo7X8jPzGMwkqAQkvyWxjjd9Y9",
+            "freezeAuthority": "HytLpuUK1ij82zDTjaUo7X8jPzGMwkqAQkvyWxjjd9Y9",
+            "extensions": [
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "permanentDelegate",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "frozen",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Meta Platforms (Securitize Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Meta Platforms, Inc. - Class A Common Stock (META), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        }
+      ]
+    },
+    {
+      "rwaId": "microsoft",
+      "name": "Microsoft",
+      "symbol": "msft",
+      "assetType": "stock",
+      "tokens": [
+        {
+          "tokenId": "microsoft-xstock",
+          "symbol": "msftx",
+          "name": "Microsoft xStock",
+          "issuerId": "xstocks-ecosystem",
+          "issuerName": "xStocks",
+          "mint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX",
+          "networkCount": 6,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 8,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+            "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "scaledUiAmountConfig",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.0059033904787456",
+              "newMultiplier": "1.0072609810787718",
+              "newMultiplierEffectiveTimestamp": 1795051800
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Microsoft xStock",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Microsoft Corporation - Common Stock (MSFT), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "microsoft-ondo-tokenized-stock",
+          "symbol": "msfton",
+          "name": "Microsoft (Ondo Tokenized Stock)",
+          "issuerId": "ondo-tokenized-assets",
+          "issuerName": "Ondo Finance",
+          "mint": "FRmH6iRkMr33DLG6zVLR7EM4LojBFAuq6NtFzG6ondo",
+          "networkCount": 4,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+            "extensions": [
+              "scaledUiAmountConfig",
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.007075889996227",
+              "newMultiplier": "1.007075889996227",
+              "newMultiplierEffectiveTimestamp": 1795050244
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Microsoft (Ondo Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Microsoft Corporation - Common Stock (MSFT), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "microsoft-securitize-tokenized-stock",
+          "symbol": "msft",
+          "name": "Microsoft (Securitize Tokenized Stock)",
+          "issuerId": "securitize-ecosystem",
+          "issuerName": "Securitize",
+          "mint": "6V4gLu7aC63e6CTEJXu71wtx5FMrZ3FQoST7UXXqgPuQ",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "2mEXCoqBgTijpkWFdTmi4dDAPAATnqop1w8iXP89LvoR",
+            "freezeAuthority": "2mEXCoqBgTijpkWFdTmi4dDAPAATnqop1w8iXP89LvoR",
+            "extensions": [
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "permanentDelegate",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "frozen",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Microsoft (Securitize Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Microsoft Corporation - Common Stock (MSFT), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        }
+      ]
+    },
+    {
+      "rwaId": "microstrategy",
+      "name": "Strategy",
+      "symbol": "mstr",
+      "assetType": "stock",
+      "tokens": [
+        {
+          "tokenId": "microstrategy-xstock",
+          "symbol": "mstrx",
+          "name": "MicroStrategy xStock",
+          "issuerId": "xstocks-ecosystem",
+          "issuerName": "xStocks",
+          "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+          "networkCount": 4,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 8,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+            "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "scaledUiAmountConfig",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "MicroStrategy xStock",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Strategy Inc - Class A Common Stock (MSTR), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "microstrategy-ondo-tokenized-stock",
+          "symbol": "mstron",
+          "name": "MicroStrategy (Ondo Tokenized Stock)",
+          "issuerId": "ondo-tokenized-assets",
+          "issuerName": "Ondo Finance",
+          "mint": "FSz4ouiqXpHuGPcpacZfTzbMjScoj5FfzHkiyu2ondo",
+          "networkCount": 5,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+            "extensions": [
+              "scaledUiAmountConfig",
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 1788344044
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "MicroStrategy (Ondo Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Strategy Inc - Class A Common Stock (MSTR), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "strategy-backpack-securities",
+          "symbol": "mstr",
+          "name": "Strategy (Backpack Securities)",
+          "issuerId": "backpack-securities-ecosystem",
+          "issuerName": "Backpack Securities",
+          "mint": "MSTRdWXMeZxdE8osAQy3fA4rvTY5rgummDSMEx6U7Nz",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "BQ27XhAatVvhHqMCKbfDXaq1Yj7UxDpJm1gDhn8kon2N",
+            "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Strategy (Backpack Securities)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Strategy Inc - Class A Common Stock (MSTR), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        }
+      ]
+    },
+    {
+      "rwaId": "nvidia",
+      "name": "Nvidia",
+      "symbol": "nvda",
+      "assetType": "stock",
+      "tokens": [
+        {
+          "tokenId": "nvidia-xstock",
+          "symbol": "nvdax",
+          "name": "NVIDIA xStock",
+          "issuerId": "xstocks-ecosystem",
+          "issuerName": "xStocks",
+          "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+          "networkCount": 10,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 8,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+            "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "scaledUiAmountConfig",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.001701196801074",
+              "newMultiplier": "1.0028200945446666",
+              "newMultiplierEffectiveTimestamp": 1796175000
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "NVIDIA xStock",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is NVIDIA Corporation - Common Stock (NVDA), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "nvidia-ondo-tokenized-stock",
+          "symbol": "nvdaon",
+          "name": "NVIDIA (Ondo Tokenized Stock)",
+          "issuerId": "ondo-tokenized-assets",
+          "issuerName": "Ondo Finance",
+          "mint": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo",
+          "networkCount": 5,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+            "extensions": [
+              "scaledUiAmountConfig",
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.0028331738274692",
+              "newMultiplier": "1.0028331738274692",
+              "newMultiplierEffectiveTimestamp": 1796173444
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "NVIDIA (Ondo Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is NVIDIA Corporation - Common Stock (NVDA), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "nvidia-backpack-securities",
+          "symbol": "nvda",
+          "name": "Nvidia (Backpack Securities)",
+          "issuerId": "backpack-securities-ecosystem",
+          "issuerName": "Backpack Securities",
+          "mint": "NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "FYpBQQogCrLhsJF9j22XkMngQekjX41weHbEZvktwzov",
+            "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.0011170105424716",
+              "newMultiplier": "1.0011170105424716",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Nvidia (Backpack Securities)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is NVIDIA Corporation - Common Stock (NVDA), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "nvdia-securitize-tokenized-stock",
+          "symbol": "nvda",
+          "name": "NVIDIA (Securitize Tokenized Stock)",
+          "issuerId": "securitize-ecosystem",
+          "issuerName": "Securitize",
+          "mint": "6yqHep7MGiy3tTkQv54BkjiATGdVszWZCp36j1VPCsF3",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "8WP8xVrxNmVsGi7WJNG2WHi16rRTFfZAapTyzkuLJTac",
+            "freezeAuthority": "8WP8xVrxNmVsGi7WJNG2WHi16rRTFfZAapTyzkuLJTac",
+            "extensions": [
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "permanentDelegate",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "frozen",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "NVIDIA (Securitize Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is NVIDIA Corporation - Common Stock (NVDA), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        }
+      ]
+    },
+    {
+      "rwaId": "palantir-technologies",
+      "name": "Palantir Technologies",
+      "symbol": "pltr",
+      "assetType": "stock",
+      "tokens": [
+        {
+          "tokenId": "palantir-technologies-ondo-tokenized-stock",
+          "symbol": "pltron",
+          "name": "Palantir Technologies (Ondo Tokenized Stock)",
+          "issuerId": "ondo-tokenized-assets",
+          "issuerName": "Ondo Finance",
+          "mint": "HfsnTS5qtdStwec9DfBrunRqnAMYMMz1kjv9Hu9ondo",
+          "networkCount": 4,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+            "extensions": [
+              "scaledUiAmountConfig",
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 1792155555
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Palantir Technologies (Ondo Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Palantir Technologies Inc. - Class A Common Stock (PLTR), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "palantir-xstock",
+          "symbol": "pltrx",
+          "name": "Palantir xStock",
+          "issuerId": "xstocks-ecosystem",
+          "issuerName": "xStocks",
+          "mint": "XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4",
+          "networkCount": 4,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 8,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+            "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "scaledUiAmountConfig",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Palantir xStock",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Palantir Technologies Inc. - Class A Common Stock (PLTR), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "palantir-securitize-tokenized-stock",
+          "symbol": "pltr",
+          "name": "Palantir (Securitize Tokenized Stock)",
+          "issuerId": "securitize-ecosystem",
+          "issuerName": "Securitize",
+          "mint": "hRhNSeHmMDuUntu44WSu5D25gy8R35ctw3UG3HeCHKi",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "4DVPr9BBJd4Qoe48p7dA9LdBLbLRmYuMV6PSnqU5QKyK",
+            "freezeAuthority": "4DVPr9BBJd4Qoe48p7dA9LdBLbLRmYuMV6PSnqU5QKyK",
+            "extensions": [
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "permanentDelegate",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "frozen",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Palantir (Securitize Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Palantir Technologies Inc. - Class A Common Stock (PLTR), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "palantir-technologies-backpack-securities",
+          "symbol": "pltr",
+          "name": "Palantir Technologies (Backpack Securities)",
+          "issuerId": "backpack-securities-ecosystem",
+          "issuerName": "Backpack Securities",
+          "mint": "PLTRu9F7TDWqMePPuRSopGFm2tQbrYtiJsFpHQJjafF",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "6JPK7sqdkDrLQFXiX56odHDk9q62wkpLAzkNhQxmTRSr",
+            "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Palantir Technologies (Backpack Securities)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Palantir Technologies Inc. - Class A Common Stock (PLTR), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        }
+      ]
+    },
+    {
+      "rwaId": "tesla",
+      "name": "Tesla",
+      "symbol": "tsla",
+      "assetType": "stock",
+      "tokens": [
+        {
+          "tokenId": "tesla-xstock",
+          "symbol": "tslax",
+          "name": "Tesla xStock",
+          "issuerId": "xstocks-ecosystem",
+          "issuerName": "xStocks",
+          "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "networkCount": 6,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 8,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+            "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "scaledUiAmountConfig",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Tesla xStock",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Tesla, Inc.  - Common Stock (TSLA), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "tesla-ondo-tokenized-stock",
+          "symbol": "tslaon",
+          "name": "Tesla (Ondo Tokenized Stock)",
+          "issuerId": "ondo-tokenized-assets",
+          "issuerName": "Ondo Finance",
+          "mint": "KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo",
+          "networkCount": 5,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+            "extensions": [
+              "scaledUiAmountConfig",
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 1792155555
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Tesla (Ondo Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Tesla, Inc.  - Common Stock (TSLA), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "tesla-backpack-securities",
+          "symbol": "tsla",
+          "name": "Tesla (Backpack Securities)",
+          "issuerId": "backpack-securities-ecosystem",
+          "issuerName": "Backpack Securities",
+          "mint": "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "4HAAPwMQuawnhU2dDRQD9UXLKBEebd4riv5ATUZUcRTa",
+            "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Tesla (Backpack Securities)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Tesla, Inc.  - Common Stock (TSLA), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "tesla-securitize-tokenized-stock",
+          "symbol": "tsla",
+          "name": "Tesla (Securitize Tokenized Stock)",
+          "issuerId": "securitize-ecosystem",
+          "issuerName": "Securitize",
+          "mint": "HMgreFGFGZswE8L2zF2hNeWaSunwFAV93gWiTB9tjFUv",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "8oeRLexjxYP8KBWTdT3gNrCDnDeguNXVSCTN5eDVRkBh",
+            "freezeAuthority": "8oeRLexjxYP8KBWTdT3gNrCDnDeguNXVSCTN5eDVRkBh",
+            "extensions": [
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "permanentDelegate",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "frozen",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "stock",
+            "tokenName": "Tesla (Securitize Tokenized Stock)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "listed-company-stock",
+            "sources": [
+              "nasdaq-symbol-directory"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Tesla, Inc.  - Common Stock (TSLA), listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag N), so this is not a pre-IPO company token. Leveraged/inverse ETF category does not apply. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        }
+      ]
+    },
+    {
+      "rwaId": "spdr-s-p-500-etf-trust",
+      "name": "SPDR S&P 500 ETF Trust",
+      "symbol": "spy",
+      "assetType": "etf",
+      "tokens": [
+        {
+          "tokenId": "sp500-xstock",
+          "symbol": "spyx",
+          "name": "SP500 xStock",
+          "issuerId": "xstocks-ecosystem",
+          "issuerName": "xStocks",
+          "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+          "networkCount": 6,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 8,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+            "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "scaledUiAmountConfig",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.0057321559499792",
+              "newMultiplier": "1.007474126658766",
+              "newMultiplierEffectiveTimestamp": 1793454300
+            }
+          },
+          "category": {
+            "assetType": "etf",
+            "tokenName": "SP500 xStock",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": false
+            },
+            "classification": "unleveraged-etf",
+            "sources": [
+              "nasdaq-symbol-directory",
+              "ssga-spy",
+              "backed-spyx"
+            ],
+            "result": "pass",
+            "reason": "Underlying is State Street SPDR S&P 500 ETF Trust (SPY), an ETF listed on NYSE Arca per the Nasdaq Trader symbol directory (ETF flag Y). Sponsor states: \"seeks to provide investment results that, before expenses, correspond generally to the price and yield performance of the S&P 500\". No leveraged or inverse objective. The token name does not identify the underlying; the issuer states: \"SPYx tracks the price of SPDR S&P 500 ETF Trust (the underlying).\" Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "spdr-s-p-500-etf-ondo-tokenized-etf",
+          "symbol": "spyon",
+          "name": "SPDR S&P 500 ETF (Ondo Tokenized ETF)",
+          "issuerId": "ondo-tokenized-assets",
+          "issuerName": "Ondo Finance",
+          "mint": "k18WJUULWheRkSpSquYGdNNmtuE2Vbw1hpuUi92ondo",
+          "networkCount": 5,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+            "extensions": [
+              "scaledUiAmountConfig",
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.0094730727840426",
+              "newMultiplier": "1.0094730727840426",
+              "newMultiplierEffectiveTimestamp": 1792155555
+            }
+          },
+          "category": {
+            "assetType": "etf",
+            "tokenName": "SPDR S&P 500 ETF (Ondo Tokenized ETF)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "unleveraged-etf",
+            "sources": [
+              "nasdaq-symbol-directory",
+              "ssga-spy"
+            ],
+            "result": "pass",
+            "reason": "Underlying is State Street SPDR S&P 500 ETF Trust (SPY), an ETF listed on NYSE Arca per the Nasdaq Trader symbol directory (ETF flag Y). Sponsor states: \"seeks to provide investment results that, before expenses, correspond generally to the price and yield performance of the S&P 500\". No leveraged or inverse objective. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "state-street-spdr-s-p-500-etf-trust-backpack-securities",
+          "symbol": "spy",
+          "name": "State Street SPDR S&P 500 ETF Trust (Backpack Securities)",
+          "issuerId": "backpack-securities-ecosystem",
+          "issuerName": "Backpack Securities",
+          "mint": "SPYBo66VJPFjh1pXMb9Le53kDYWTK1zzYVDeVRWtsbi",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "DRABw25HE4p2RQSG9QPEUGjRCfSR7NsnDgH7ZWhuruU5",
+            "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "etf",
+            "tokenName": "State Street SPDR S&P 500 ETF Trust (Backpack Securities)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "unleveraged-etf",
+            "sources": [
+              "nasdaq-symbol-directory",
+              "ssga-spy"
+            ],
+            "result": "pass",
+            "reason": "Underlying is State Street SPDR S&P 500 ETF Trust (SPY), an ETF listed on NYSE Arca per the Nasdaq Trader symbol directory (ETF flag Y). Sponsor states: \"seeks to provide investment results that, before expenses, correspond generally to the price and yield performance of the S&P 500\". No leveraged or inverse objective. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        }
+      ]
+    },
+    {
+      "rwaId": "invesco-qqq-etf",
+      "name": "Invesco QQQ ETF",
+      "symbol": "qqq",
+      "assetType": "etf",
+      "tokens": [
+        {
+          "tokenId": "nasdaq-xstock",
+          "symbol": "qqqx",
+          "name": "Nasdaq xStock",
+          "issuerId": "xstocks-ecosystem",
+          "issuerName": "xStocks",
+          "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+          "networkCount": 5,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 8,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+            "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "scaledUiAmountConfig",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.0027250296551051",
+              "newMultiplier": "1.0034560758968376",
+              "newMultiplierEffectiveTimestamp": 1789858800
+            }
+          },
+          "category": {
+            "assetType": "etf",
+            "tokenName": "Nasdaq xStock",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": false
+            },
+            "classification": "unleveraged-etf",
+            "sources": [
+              "nasdaq-symbol-directory",
+              "invesco-qqq",
+              "backed-qqqx"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Invesco QQQ Trust, Series 1 (QQQ), an ETF listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag Y). Sponsor states: \"Invesco QQQ ETF tracks the Nasdaq-100 Index\". No leveraged or inverse objective. The token name does not identify the underlying; the issuer states: \"QQQx tracks the price of Invesco QQQ Trust (the underlying).\" Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "invesco-qqq-etf-ondo-tokenized-etf",
+          "symbol": "qqqon",
+          "name": "Invesco QQQ ETF (Ondo Tokenized ETF)",
+          "issuerId": "ondo-tokenized-assets",
+          "issuerName": "Ondo Finance",
+          "mint": "HrYNm6jTQ71LoFphjVKBTdAE4uja7WsmLG8VxB8ondo",
+          "networkCount": 5,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+            "extensions": [
+              "scaledUiAmountConfig",
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1.0040824301802083",
+              "newMultiplier": "1.0040824301802083",
+              "newMultiplierEffectiveTimestamp": 1789949045
+            }
+          },
+          "category": {
+            "assetType": "etf",
+            "tokenName": "Invesco QQQ ETF (Ondo Tokenized ETF)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "unleveraged-etf",
+            "sources": [
+              "nasdaq-symbol-directory",
+              "invesco-qqq"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Invesco QQQ Trust, Series 1 (QQQ), an ETF listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag Y). Sponsor states: \"Invesco QQQ ETF tracks the Nasdaq-100 Index\". No leveraged or inverse objective. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "invesco-qqq-trust-backpack-securities",
+          "symbol": "qqq",
+          "name": "Invesco QQQ Trust (Backpack Securities)",
+          "issuerId": "backpack-securities-ecosystem",
+          "issuerName": "Backpack Securities",
+          "mint": "QQQvDYxG7g11Rr4rnaJqDddmP9ocH74YhE3mDaG37R9",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "6J33TC7swgokPKkYUYt43vrGVCGuMWh1TR97Z2XwCCM3",
+            "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "scaledUiAmountConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "etf",
+            "tokenName": "Invesco QQQ Trust (Backpack Securities)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "unleveraged-etf",
+            "sources": [
+              "nasdaq-symbol-directory",
+              "invesco-qqq"
+            ],
+            "result": "pass",
+            "reason": "Underlying is Invesco QQQ Trust, Series 1 (QQQ), an ETF listed on Nasdaq per the Nasdaq Trader symbol directory (ETF flag Y). Sponsor states: \"Invesco QQQ ETF tracks the Nasdaq-100 Index\". No leveraged or inverse objective. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        }
+      ]
+    },
+    {
+      "rwaId": "spdr-gold-shares",
+      "name": "SPDR Gold Shares",
+      "symbol": "gld",
+      "assetType": "etf",
+      "tokens": [
+        {
+          "tokenId": "spdr-gold-shares-ondo-tokenized",
+          "symbol": "gldon",
+          "name": "SPDR Gold Shares (Ondo Tokenized)",
+          "issuerId": "ondo-tokenized-assets",
+          "issuerName": "Ondo Finance",
+          "mint": "hWfiw4mcxT8rnNFkk6fsCQSxoxgZ9yVhB6tyeVcondo",
+          "networkCount": 4,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+            "extensions": [
+              "scaledUiAmountConfig",
+              "metadataPointer",
+              "pausableConfig",
+              "defaultAccountState",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 1788344044
+            }
+          },
+          "category": {
+            "assetType": "etf",
+            "tokenName": "SPDR Gold Shares (Ondo Tokenized)",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "unleveraged-etf",
+            "sources": [
+              "nasdaq-symbol-directory",
+              "ssga-gld"
+            ],
+            "result": "pass",
+            "reason": "Underlying is SPDR Gold Shares (GLD), an ETF listed on NYSE Arca per the Nasdaq Trader symbol directory (ETF flag Y). Sponsor states: \"is for the shares to reflect the performance of the price of gold bullion, less GLD's expenses\". No leveraged or inverse objective. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "gold-xstock",
+          "symbol": "gldx",
+          "name": "Gold xStock",
+          "issuerId": "xstocks-ecosystem",
+          "issuerName": "xStocks",
+          "mint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+          "networkCount": 4,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 8,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+            "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "defaultAccountState",
+              "scaledUiAmountConfig",
+              "pausableConfig",
+              "confidentialTransferMint",
+              "transferHook",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": "initialized",
+            "scaledUi": {
+              "multiplier": "1",
+              "newMultiplier": "1",
+              "newMultiplierEffectiveTimestamp": 0
+            }
+          },
+          "category": {
+            "assetType": "etf",
+            "tokenName": "Gold xStock",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": false
+            },
+            "classification": "unleveraged-etf",
+            "sources": [
+              "nasdaq-symbol-directory",
+              "ssga-gld",
+              "backed-gldx"
+            ],
+            "result": "pass",
+            "reason": "Underlying is SPDR Gold Shares (GLD), an ETF listed on NYSE Arca per the Nasdaq Trader symbol directory (ETF flag Y). Sponsor states: \"is for the shares to reflect the performance of the price of gold bullion, less GLD's expenses\". No leveraged or inverse objective. The token name does not identify the underlying; the issuer states: \"GLDx tracks the price of SPDR Gold Shares (the underlying).\" Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        }
+      ]
+    },
+    {
+      "rwaId": "gold",
+      "name": "Gold",
+      "symbol": "xau",
+      "assetType": "commodity",
+      "tokens": [
+        {
+          "tokenId": "pax-gold",
+          "symbol": "paxg",
+          "name": "PAX Gold",
+          "issuerId": "paxos-ecosystem",
+          "issuerName": "Paxos Global",
+          "mint": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
+          "networkCount": 3,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "vrmi2ELTKnUYZnNMiv6nkZv5SKptA2uu9nFSYrehgj1",
+            "freezeAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+            "extensions": [
+              "mintCloseAuthority",
+              "permanentDelegate",
+              "transferFeeConfig",
+              "confidentialTransferMint",
+              "confidentialTransferFeeConfig",
+              "transferHook",
+              "metadataPointer",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": null,
+            "scaledUi": null
+          },
+          "category": {
+            "assetType": "commodity",
+            "tokenName": "PAX Gold",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "commodity",
+            "sources": [
+              "paxos-paxg",
+              "paxg-site"
+            ],
+            "result": "pass",
+            "reason": "Paxos, PAX Gold (PAXG) product page states: \"backed by one fine troy ounce of London Good Delivery gold\" (one fine troy ounce per token). Physical gold is neither a company token nor an ETF, so neither excluded category applies. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "tether-gold-tokens",
+          "symbol": "xaut0",
+          "name": "Tether Gold Tokens",
+          "issuerId": "tether-ecosystem",
+          "issuerName": "Tether",
+          "mint": "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P",
+          "networkCount": 14,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "program": "SPL Token",
+            "accountType": "mint",
+            "decimals": 6,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9FJsE8HkoJgxbbydk2R1Gc3hUruNJWwXR6AKYZWWY7Sy",
+            "freezeAuthority": "9FJsE8HkoJgxbbydk2R1Gc3hUruNJWwXR6AKYZWWY7Sy",
+            "extensions": [],
+            "defaultAccountState": null,
+            "scaledUi": null
+          },
+          "category": {
+            "assetType": "commodity",
+            "tokenName": "Tether Gold Tokens",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "commodity",
+            "sources": [
+              "tenet-xaut-solana",
+              "tenet-xaut"
+            ],
+            "result": "pass",
+            "reason": "TENET (formerly USDT0), Solana ecosystem page states: \"1 token = 1 troy ounce of physical gold\" (one troy ounce per token). Physical gold is neither a company token nor an ETF, so neither excluded category applies. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "matrixdock-gold",
+          "symbol": "xaum",
+          "name": "Matrixdock Gold",
+          "issuerId": "matrixdock-ecosystem",
+          "issuerName": "Matrixdock",
+          "mint": "5aLhp9VnUEKcsdtkfsf2DUgpJfomx7GmYVny24dHUZoB",
+          "networkCount": 12,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "5aLhp9VnUEKcsdtkfsf2DUgpJfomx7GmYVny24dHUZoB",
+            "freezeAuthority": "5aLhp9VnUEKcsdtkfsf2DUgpJfomx7GmYVny24dHUZoB",
+            "extensions": [
+              "metadataPointer",
+              "permanentDelegate",
+              "transferFeeConfig",
+              "pausableConfig",
+              "tokenMetadata"
+            ],
+            "defaultAccountState": null,
+            "scaledUi": null
+          },
+          "category": {
+            "assetType": "commodity",
+            "tokenName": "Matrixdock Gold",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "commodity",
+            "sources": [
+              "matrixdock-xaum"
+            ],
+            "result": "pass",
+            "reason": "Matrixdock, XAUm product page states: \"Backed by 99.99% fine gold from refiners on the LBMA Good Delivery List, each token represents 1 troy oz.\" (one troy ounce per token). Physical gold is neither a company token nor an ETF, so neither excluded category applies. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "gold-token-sa-dgld-tokenized-gold",
+          "symbol": "dgld",
+          "name": "Digital Gold",
+          "issuerId": "mks-pamp-ecosystem",
+          "issuerName": "MKS PAMP",
+          "mint": "dg1dmo6NZNagkwB6EAfUeaco6CFXFLRhb1KCrsqXTVz",
+          "networkCount": 3,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "program": "Token-2022",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "6pxf2QMUHRSMyRnso6RyEMgSTkafjA6ptpxFVy3rWzVv",
+            "freezeAuthority": "43q5VC58Hr5GRGjWVDKKT51k1Sq1QxtyV9KNzJgxieSA",
+            "extensions": [
+              "permanentDelegate",
+              "transferFeeConfig",
+              "pausableConfig"
+            ],
+            "defaultAccountState": null,
+            "scaledUi": null
+          },
+          "category": {
+            "assetType": "commodity",
+            "tokenName": "Digital Gold",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "commodity",
+            "sources": [
+              "dgld-home",
+              "dgld-faq"
+            ],
+            "result": "pass",
+            "reason": "Gold Token SA (MKS PAMP group), DGLD home page states: \"corresponding to one fine troy ounce of allocated LBMA-certified gold\" (one fine troy ounce per token). Physical gold is neither a company token nor an ETF, so neither excluded category applies. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "vnx-gold",
+          "symbol": "vnxau",
+          "name": "VNX Gold",
+          "issuerId": "vnx-commodities-ag-ecosystem",
+          "issuerName": "VNX",
+          "mint": "9TPL8droGJ7jThsq4momaoz6uhTcvX2SeMqipoPmNa8R",
+          "networkCount": 6,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "program": "SPL Token",
+            "accountType": "mint",
+            "decimals": 9,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "9GpoNWNZ8ZLEh8rKKQ358bngFWHmc6nKVcQ9SzCfvRmw",
+            "freezeAuthority": "9GpoNWNZ8ZLEh8rKKQ358bngFWHmc6nKVcQ9SzCfvRmw",
+            "extensions": [],
+            "defaultAccountState": null,
+            "scaledUi": null
+          },
+          "category": {
+            "assetType": "commodity",
+            "tokenName": "VNX Gold",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "commodity",
+            "sources": [
+              "vnx-vnxau"
+            ],
+            "result": "pass",
+            "reason": "VNX Commodities AG, VNXAU transparency page states: \"Each VNXAU token represents one gram of allocated physical gold held in vaults in Liechtenstein and Switzerland\" (one gram per token). Physical gold is neither a company token nor an ETF, so neither excluded category applies. Name screen (preliminary only): no excluded-category terms."
+          },
+          "exclusionReasons": [],
+          "included": true
+        },
+        {
+          "tokenId": "jp-gold-coin",
+          "symbol": "jpgc",
+          "name": "JP Gold Coin",
+          "issuerId": "japaul-ltd-ecosystem",
+          "issuerName": "Japaul",
+          "mint": "JPGCPKWfGCEMRraSKhsCcn1qvs7qVaLjmq6ihveXn62",
+          "networkCount": 1,
+          "onchain": {
+            "exists": true,
+            "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "program": "SPL Token",
+            "accountType": "mint",
+            "decimals": 8,
+            "initialized": true,
+            "supplyNonZero": true,
+            "mintAuthority": "EXaAZb6fmaCL3V3SXKLJZE6ZnBJABF4tucgkqHe8YBr3",
+            "freezeAuthority": "5UgJaGp1SYipxixJXfSo3cuN2EAXu66zmrBUFCeyFR9D",
+            "extensions": [],
+            "defaultAccountState": null,
+            "scaledUi": null
+          },
+          "category": {
+            "assetType": "commodity",
+            "tokenName": "JP Gold Coin",
+            "nameScreen": {
+              "preliminary": true,
+              "flaggedTerms": [],
+              "refersToAsset": true
+            },
+            "classification": "commodity",
+            "sources": [],
+            "result": "unresolved",
+            "reason": "No issuer source could be read on 2026-12-13: https://jpgoldcoin.app/ returned 404 ('Application not found'); https://japaulgold.com/ and https://www.japaulgold.com/ did not resolve; the whitepaper at https://whitepaper.jpgoldcoin.app/ is an image-only PDF that could not be read here. Stays outside the catalogue until researched."
+          },
+          "exclusionReasons": [
+            "Category check unresolved: No issuer source could be read on 2026-12-13: https://jpgoldcoin.app/ returned 404 ('Application not found'); https://japaulgold.com/ and https://www.japaulgold.com/ did not resolve; the whitepaper at https://whitepaper.jpgoldcoin.app/ is an image-only PDF that could not be read here. Stays outside the catalogue until researched."
+          ],
+          "included": false
+        }
+      ]
+    }
+  ]
+}

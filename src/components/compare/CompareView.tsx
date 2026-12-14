@@ -107,6 +107,9 @@ export function CompareView({
               : `${active.productCount} tokenised ${active.productCount === 1 ? "product" : "products"} in the curated research mapping. Compare up to ${COMPARE_LIMIT_PER_ASSET}.`}{" "}
             <Link href={`/discover/${active.id}`} className={LINK}>View {active.name} in Discover</Link>
           </p>
+          {model.priceNote ? (
+            <p className="mt-3 max-w-prose rounded-2xl bg-butter px-4 py-3 text-sm font-semibold">{model.priceNote}</p>
+          ) : null}
 
           {active.productCount === 0 ? (
             <div className={`mt-5 ${PANEL}`}>

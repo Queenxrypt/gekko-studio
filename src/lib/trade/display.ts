@@ -18,6 +18,14 @@ export function mintLabel(mint: string, product: TokenisedProduct): string {
  * Scaled UI multiplier. Null when the token state (decimals, multiplier) is
  * unknown: raw units are never shown as if they were token amounts.
  */
+/**
+ * True when the mint has the Token-2022 transfer fee extension. Quote figures
+ * are shown as Jupiter returns them and do not deduct any transfer fee.
+ */
+export function hasTransferFee(token: TokenState | null): boolean {
+  return token?.extensions.some((e) => e.name === "transferFeeConfig") ?? false;
+}
+
 export function productAmount(raw: string, token: TokenState | null): string | null {
   if (!token) return null;
   if (token.scaledUi && token.multiplier === null) return null;

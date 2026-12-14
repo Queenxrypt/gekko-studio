@@ -1,3 +1,4 @@
+import { UNDERLYING_ASSETS } from "@/lib/catalogue/catalogue";
 import type { AssetCategory } from "@/lib/catalogue/types";
 
 /**
@@ -18,10 +19,9 @@ const THEMES: readonly AssetTheme[] = [
   { panel: "bg-butter", ink: "text-ink", accent: "fill-cherry", chip: "bg-ink text-ivory" },
 ];
 
-const ORDER = ["apple", "nvidia", "tesla", "gold"];
-
+/** Themes cycle through the catalogue order, so any number of assets is supported. */
 export function getAssetTheme(assetId: string): AssetTheme {
-  const index = ORDER.indexOf(assetId);
+  const index = UNDERLYING_ASSETS.findIndex((a) => a.id === assetId);
   return THEMES[(index === -1 ? 0 : index) % THEMES.length];
 }
 

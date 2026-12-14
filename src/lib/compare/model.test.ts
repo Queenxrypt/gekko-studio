@@ -220,3 +220,20 @@ describe("no ranking, scores or recommendations", () => {
     expect(text).not.toMatch(/\b(best|worst|rank(ed|ing)?|score|recommended|top pick|buy now|cheapest)\b/i);
   });
 });
+
+describe("the expanded catalogue", () => {
+  it("offers all 17 assets, each with its product count", () => {
+    const options = compareAssetOptions(UNDERLYING_ASSETS, TOKENISED_PRODUCTS);
+    expect(options).toHaveLength(17);
+    expect(options.find((o) => o.id === "gold")?.productCount).toBe(5);
+    expect(options.find((o) => o.id === "spdr-gold-shares")?.productCount).toBe(2);
+  });
+
+  it("builds Gold's five products (more than the four Compare shows at once) with its price note, and no note for assets without one", () => {
+    const gold = UNDERLYING_ASSETS.find((a) => a.id === "gold")!;
+    const model = buildComparison(gold, TOKENISED_PRODUCTS.filter((p) => p.assetId === "gold"), null, null);
+    expect(model.products).toHaveLength(5);
+    expect(model.priceNote).toMatch(/different amounts of gold/);
+    expect(buildComparison(apple, appleProducts, null, null).priceNote).toBeNull();
+  });
+});

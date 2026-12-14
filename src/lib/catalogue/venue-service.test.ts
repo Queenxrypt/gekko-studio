@@ -14,7 +14,8 @@ import type { VenueLastGood } from "./venues";
 const T0 = Date.parse("2026-12-09T17:10:00.000Z");
 const AT = new Date(T0).toISOString();
 const appleAsset = UNDERLYING_ASSETS.find((a) => a.id === "apple")!;
-const goldAsset = UNDERLYING_ASSETS.find((a) => a.id === "gold")!;
+/** An asset with no CoinGecko link, so live data is not integrated. */
+const unlinkedAsset = { ...UNDERLYING_ASSETS[0], id: "unlinked", coingecko: undefined };
 const apple = TOKENISED_PRODUCTS.filter((p) => p.assetId === "apple");
 const live = composeLiveView(
   "apple",
@@ -42,7 +43,7 @@ function setup() {
 describe("venue service", () => {
   it("makes no request for assets without live integration", async () => {
     const { deps, service } = setup();
-    expect(await service(goldAsset, { state: "not-integrated" })).toEqual({ state: "not-integrated" });
+    expect(await service(unlinkedAsset, { state: "not-integrated" })).toEqual({ state: "not-integrated" });
     expect(deps.getRwaTickers).not.toHaveBeenCalled();
   });
 

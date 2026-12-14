@@ -31,7 +31,7 @@ export default function TradePage(props: PageProps<"/trade">) {
         </div>
       </header>
 
-      <Suspense fallback={<ProductPicker assets={getUnderlyingAssets()} products={getAllProducts()} activeId={null} />}>
+      <Suspense fallback={<ProductPicker assets={getUnderlyingAssets()} products={getAllProducts()} activeId={null} activeAssetId={null} />}>
         <TradeForProduct searchParams={props.searchParams} />
       </Suspense>
     </PageFrame>
@@ -39,7 +39,7 @@ export default function TradePage(props: PageProps<"/trade">) {
 }
 
 async function TradeForProduct({ searchParams }: { searchParams: PageProps<"/trade">["searchParams"] }) {
-  const { product: requested } = await searchParams;
+  const { product: requested, asset: requestedAsset } = await searchParams;
   const productId = typeof requested === "string" ? requested : null;
   const products = getAllProducts();
   const product = productId ? (products.find((p) => p.id === productId) ?? null) : null;
@@ -47,7 +47,12 @@ async function TradeForProduct({ searchParams }: { searchParams: PageProps<"/tra
 
   return (
     <>
-      <ProductPicker assets={getUnderlyingAssets()} products={products} activeId={product?.id ?? null} />
+      <ProductPicker
+        assets={getUnderlyingAssets()}
+        products={products}
+        activeId={product?.id ?? null}
+        activeAssetId={product?.assetId ?? (typeof requestedAsset === "string" ? requestedAsset : null)}
+      />
       {productId && !product ? (
         <p role="status" className="mt-6 rounded-2xl bg-butter px-5 py-4 text-sm font-semibold">
           That product is not in the Gekko Studio catalogue. Choose one above.

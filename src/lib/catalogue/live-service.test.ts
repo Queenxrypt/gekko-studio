@@ -10,7 +10,8 @@ import { createLiveService } from "./live-service";
 import type { LastGood } from "./mapping-check";
 
 const appleAsset = UNDERLYING_ASSETS.find((a) => a.id === "apple")!;
-const goldAsset = UNDERLYING_ASSETS.find((a) => a.id === "gold")!;
+/** An asset with no CoinGecko link, so live data is not integrated. */
+const unlinkedAsset = { ...UNDERLYING_ASSETS[0], id: "unlinked", coingecko: undefined };
 const appleProducts = TOKENISED_PRODUCTS.filter((p) => p.assetId === "apple");
 const T0 = Date.parse("2026-12-09T14:35:00.000Z");
 
@@ -44,7 +45,7 @@ function setup() {
 describe("live service", () => {
   it("does not call CoinGecko for assets without live integration", async () => {
     const { deps, service } = setup();
-    expect(await service(goldAsset, [])).toEqual({ state: "not-integrated" });
+    expect(await service(unlinkedAsset, [])).toEqual({ state: "not-integrated" });
     expect(deps.getRwaDetail).not.toHaveBeenCalled();
   });
 

@@ -431,7 +431,7 @@ function computeTotals(holdings: Holding[], reads: Portfolio["reads"], balancesC
   const excluded: Exclusion[] = [];
   if (!reads.sol.ok) blockers.push("Your SOL balance could not be read.");
   if (!reads.token.ok) blockers.push("Tokens on the original Solana token program could not be read.");
-  if (!reads.token2022.ok) blockers.push("Token-2022 tokens could not be read, including all four Apple products.");
+  if (!reads.token2022.ok) blockers.push("Token-2022 tokens could not be read, including most catalogue products.");
 
   let unrecognised = 0;
   for (const h of holdings) {

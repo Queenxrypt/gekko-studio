@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { RPC_AAPLON_WITH_CLOCK, RPC_AAPLX_WITH_CLOCK, RPC_SECURITIZE_WITH_CLOCK } from "./test-fixtures";
+import { RPC_AAPLON_WITH_CLOCK, RPC_AAPLX_WITH_CLOCK, RPC_GOLD_WITH_CLOCK, RPC_SECURITIZE_WITH_CLOCK } from "./test-fixtures";
+import { describeTokenBehaviour } from "./gate";
 import { RPC_MINTS_WITH_CLOCK } from "@/lib/portfolio/test-fixtures";
 import { parseTokenState, parseTokenStates, TokenStateParseError } from "./token-state";
 
@@ -102,5 +103,40 @@ describe("parseTokenStates (real getMultipleAccounts response: six mints + Clock
     noClock.value[6] = null;
     expect(() => parseTokenStates(MINTS, noClock, "t")).toThrow(TokenStateParseError);
     expect(() => parseTokenStates(MINTS.slice(0, 5), RPC_MINTS_WITH_CLOCK, "t")).toThrow(/expected 6 accounts/);
+  });
+});
+
+describe("gold tokens (real response captured 2026-12-13)", () => {
+  const PAXG = "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW";
+  const XAUT0 = "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P";
+  const states = parseTokenStates([PAXG, XAUT0], RPC_GOLD_WITH_CLOCK, READ_AT);
+  const state = (mint: string) => {
+    const r = states.get(mint);
+    if (!r || !r.ok) throw new Error(`no state for ${mint}`);
+    return r.state;
+  };
+
+  it("reads an original SPL Token mint with no extensions and no multiplier (XAUt0)", () => {
+    const s = state(XAUT0);
+    expect(s.program).toBe("token");
+    expect(s.decimals).toBe(6);
+    expect(s.extensions).toEqual([]);
+    expect(s.scaledUi).toBeNull();
+    expect(s.multiplier).toBeNull();
+    expect(s.defaultAccountState).toBeNull();
+  });
+
+  it("reads a Token-2022 mint with a transfer fee and no Scaled UI Amount (PAXG)", () => {
+    const s = state(PAXG);
+    expect(s.program).toBe("token-2022");
+    expect(s.extensions.map((e) => e.name)).toContain("transferFeeConfig");
+    expect(s.multiplier).toBeNull();
+  });
+
+  it("flags extensions Gekko Studio has not reviewed for review, never as info (fails closed)", () => {
+    const findings = describeTokenBehaviour(state(PAXG));
+    for (const name of ["transferFeeConfig", "mintCloseAuthority", "confidentialTransferFeeConfig"]) {
+      expect(findings.find((f) => f.key === `unknown:${name}`)?.severity, name).toBe("review");
+    }
   });
 });

@@ -51,3 +51,17 @@ describe("buildProductFacts", () => {
     }
   });
 });
+
+describe("buildProductFacts with the catalogue", () => {
+  it("covers every catalogue product with its issuer, asset and category", () => {
+    const facts = buildProductFacts(TOKENISED_PRODUCTS, UNDERLYING_ASSETS);
+    expect(facts.size).toBe(59);
+    expect(facts.get("spdr-s-p-500-etf-trust-ondo-spyon")).toMatchObject({ issuer: "Ondo", categoryLabel: "ETFs" });
+    expect(facts.get("gold-paxos-paxg")).toMatchObject({ issuer: "Paxos Global", assetName: "Gold", categoryLabel: "Commodities" });
+  });
+
+  it("groups one issuer under one name across assets (Apple and NVIDIA from Ondo)", () => {
+    const facts = buildProductFacts(TOKENISED_PRODUCTS, UNDERLYING_ASSETS);
+    expect(facts.get("apple-ondo-aaplon")?.issuer).toBe(facts.get("nvidia-ondo-nvdaon")?.issuer);
+  });
+});

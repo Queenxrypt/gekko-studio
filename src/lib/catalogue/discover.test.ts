@@ -14,17 +14,38 @@ const ids = (list: { asset: { id: string } }[]) => list.map((s) => s.asset.id);
 
 describe("summariseAssets", () => {
   it("counts mapped Solana products and distinct issuers per asset", () => {
-    const apple = summaries.find((s) => s.asset.id === "apple");
-    expect(apple?.productCount).toBe(4);
-    expect(apple?.issuerCount).toBe(4);
+    const counts = Object.fromEntries(summaries.map((s) => [s.asset.id, [s.productCount, s.issuerCount]]));
+    expect(counts.apple).toEqual([4, 4]);
+    expect(counts.nvidia).toEqual([4, 4]);
+    expect(counts.tesla).toEqual([4, 4]);
+    expect(counts.gold).toEqual([5, 5]);
+    expect(counts.microsoft).toEqual([3, 3]);
+    expect(counts["circle-internet-group"]).toEqual([3, 3]);
+    expect(counts["spdr-gold-shares"]).toEqual([2, 2]);
   });
 
-  it("reports zero (not mapped) when no product is recorded", () => {
-    for (const id of ["nvidia", "tesla", "gold"]) {
-      const s = summaries.find((x) => x.asset.id === id);
-      expect(s?.productCount).toBe(0);
-      expect(s?.issuerCount).toBe(0);
-    }
+  const lone: UnderlyingAsset = {
+    id: "lone",
+    name: "Lone",
+    identity: "Lone Corp. common stock",
+    ticker: "LONE",
+    tickerContext: "test",
+    category: "stocks",
+  };
+
+  it("reports zero when an asset has no recorded product", () => {
+    const [s] = summariseAssets([lone], TOKENISED_PRODUCTS);
+    expect(s.productCount).toBe(0);
+    expect(s.issuerCount).toBe(0);
+  });
+
+  it("supports an asset with a single product from a single issuer", () => {
+    const product = { ...TOKENISED_PRODUCTS[0], id: "lone-1", assetId: "lone" } as TokenisedProduct;
+    const [s] = summariseAssets([lone], [product]);
+    expect(s.productCount).toBe(1);
+    expect(s.issuerCount).toBe(1);
+    expect(filterAssets([s], { query: "", category: "all" })).toHaveLength(1);
+    expect(countByCategory([s], "")).toEqual({ all: 1, stocks: 1, etfs: 0, commodities: 0 });
   });
 
   it("counts issuers case-insensitively and excludes non-Solana products", () => {
@@ -52,12 +73,7 @@ describe("filterAssets", () => {
   const all = { query: "", category: "all" as const };
 
   it("returns every asset with no query and the All filter", () => {
-    expect(ids(filterAssets(summaries, all))).toEqual([
-      "apple",
-      "nvidia",
-      "tesla",
-      "gold",
-    ]);
+    expect(ids(filterAssets(summaries, all))).toEqual(UNDERLYING_ASSETS.map((a) => a.id));
   });
 
   it.each([
@@ -65,12 +81,13 @@ describe("filterAssets", () => {
     ["NVDA", ["nvidia"]],
     ["  tesla  ", ["tesla"]],
     ["commodities", ["gold"]],
-    ["stocks", ["apple", "nvidia", "tesla"]],
     ["xau", ["gold"]],
     ["AAPLon", ["apple"]],
-    ["ondo", ["apple"]],
     ["securitize aapl", ["apple"]],
-    ["inc", ["apple", "tesla"]],
+    ["paxos", ["gold"]],
+    ["googl", ["alphabet-class-a"]],
+    ["microstrategy", ["microstrategy"]],
+    ["gold", ["spdr-gold-shares", "gold"]],
     ["zzz", []],
   ])("search %j matches %j", (query, expected) => {
     expect(ids(filterAssets(summaries, { query, category: "all" }))).toEqual(
@@ -79,13 +96,15 @@ describe("filterAssets", () => {
   });
 
   it("filters by category", () => {
-    expect(ids(filterAssets(summaries, { query: "", category: "stocks" }))).toEqual(
-      ["apple", "nvidia", "tesla"],
-    );
-    expect(
-      ids(filterAssets(summaries, { query: "", category: "commodities" })),
-    ).toEqual(["gold"]);
-    expect(filterAssets(summaries, { query: "", category: "etfs" })).toEqual([]);
+    const byCategory = (category: "stocks" | "etfs" | "commodities") =>
+      UNDERLYING_ASSETS.filter((a) => a.category === category).map((a) => a.id);
+    expect(ids(filterAssets(summaries, { query: "", category: "stocks" }))).toEqual(byCategory("stocks"));
+    expect(ids(filterAssets(summaries, { query: "", category: "etfs" }))).toEqual([
+      "invesco-qqq-etf",
+      "spdr-gold-shares",
+      "spdr-s-p-500-etf-trust",
+    ]);
+    expect(ids(filterAssets(summaries, { query: "", category: "commodities" }))).toEqual(["gold"]);
   });
 
   it("applies search and category together", () => {
@@ -104,18 +123,18 @@ describe("filterAssets", () => {
 describe("countByCategory", () => {
   it("counts the catalogue per category", () => {
     expect(countByCategory(summaries, "")).toEqual({
-      all: 4,
-      stocks: 3,
-      etfs: 0,
+      all: 17,
+      stocks: 13,
+      etfs: 3,
       commodities: 1,
     });
   });
 
   it("reflects the current search", () => {
     expect(countByCategory(summaries, "gold")).toEqual({
-      all: 1,
+      all: 2,
       stocks: 0,
-      etfs: 0,
+      etfs: 1,
       commodities: 1,
     });
   });

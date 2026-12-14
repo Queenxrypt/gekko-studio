@@ -1,5 +1,5 @@
 import type { TokenisedProduct } from "@/lib/catalogue/types";
-import { formatBps, formatImpact, inputAmount, mintLabel, productAmount, ROUTER_NAMES } from "@/lib/trade/display";
+import { formatBps, formatImpact, hasTransferFee, inputAmount, mintLabel, productAmount, ROUTER_NAMES } from "@/lib/trade/display";
 import type { JupiterOrder } from "@/lib/trade/jupiter";
 import type { Freshness } from "@/lib/trade/swap-input";
 import type { TokenState } from "@/lib/trade/token-state";
@@ -50,6 +50,12 @@ export function QuoteDetails({
                 ? `Raw ${order.outAmount} base units × multiplier ${tokenState.multiplier}, ${tokenState.decimals} decimals.`
                 : `Raw ${order.outAmount} base units, ${tokenState?.decimals} decimals.`}
           </dd>
+          {hasTransferFee(tokenState) ? (
+            <dd className="mt-1.5 rounded-lg bg-butter px-2.5 py-1.5 text-xs leading-relaxed font-semibold text-ink" data-testid="transfer-fee-note">
+              This token has a transfer fee setting onchain, so a fee could apply. Gekko Studio does not check the
+              current fee or include it in these figures. If a fee applies, you would receive less.
+            </dd>
+          ) : null}
         </div>
         <div className="bg-ivory px-4 py-3">
           <dt className={DT}>Minimum after slippage</dt>

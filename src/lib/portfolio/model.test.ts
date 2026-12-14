@@ -105,6 +105,28 @@ describe("identity by exact mint only", () => {
     expect(identifyMint(WSOL)).toEqual({ kind: "wrapped-sol" });
   });
 
+  it("recognises products of every catalogue asset, including original SPL Token products", () => {
+    expect(identifyMint("Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh")).toMatchObject({
+      kind: "product",
+      productId: "nvidia-xstocks-nvdax",
+      assetName: "NVIDIA",
+      issuer: "xStocks",
+      categoryLabel: "Stocks",
+    });
+    expect(identifyMint("AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P")).toMatchObject({
+      kind: "product",
+      productId: "gold-tether-xaut0",
+      assetName: "Gold",
+      issuer: "Tether",
+      categoryLabel: "Commodities",
+    });
+    expect(identifyMint("XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W")).toMatchObject({ kind: "product", categoryLabel: "ETFs" });
+  });
+
+  it("does not recognise the excluded Backpack CRCL mint", () => {
+    expect(identifyMint("CRCL4kkDNmBCRjfrKJGqSnx7UsboEnjFpTTEvs5KmNmi")).toEqual({ kind: "unrecognised" });
+  });
+
   it("treats any other mint as unrecognised, whatever it might be called", () => {
     expect(identifyMint(UNKNOWN)).toEqual({ kind: "unrecognised" });
     expect(identifyMint(AAPLX.toLowerCase())).toEqual({ kind: "unrecognised" }); // base58 is case-sensitive

@@ -33,6 +33,11 @@ export interface UnderlyingAsset {
     /** RWA ID from GET /rwas/list, e.g. "apple". */
     rwaId: string;
   };
+  /**
+   * Plain-language caution shown beside product prices when they are not
+   * directly comparable (for example gold tokens with different units).
+   */
+  priceNote?: string;
 }
 
 /**

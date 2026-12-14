@@ -19,11 +19,11 @@ export default function DiscoverPage() {
       <aside className="mt-12 grid gap-4 border-t border-line pt-6 text-sm text-ink-muted md:grid-cols-2">
         <p>
           <strong className="text-ink">About this catalogue.</strong> Product
-          and issuer counts come from the curated research mapping recorded on
-          8 December 2026. Where live CoinGecko checks are enabled (Apple for
-          now), each product is matched by its exact Solana mint, and live
-          market data appears on the asset page. Only Solana products are
-          shown.
+          and issuer counts come from Gekko Studio’s research mapping. Live
+          CoinGecko checks match each product by its exact Solana mint, and
+          live market data appears on the asset page. Only Solana products are
+          shown, and this is a starting selection, not every tokenised asset
+          on Solana.
         </p>
         <p>
           <strong className="text-ink">Not investment advice.</strong> Gekko
