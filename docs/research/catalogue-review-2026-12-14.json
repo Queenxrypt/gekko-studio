@@ -1,0 +1,2543 @@
+{
+ "checkedAt": "2026-12-14",
+ "notes": [
+  "Read-only evidence for all 59 catalogue products, collected 14 December 2026 (UTC).",
+  "A quote shows a possible price with no wallet attached. It is not a trade. A swap is an executed onchain trade at a price close to the quote; newer ones may exist.",
+  "CoinGecko-derived values are not repeated here beyond token IDs and whether identity matched.",
+  "issuerPublishesMint: the issuer's own site or API shows this exact Solana address (sources in src/lib/catalogue/issuer-facts.ts).",
+  "issuerMintEvidence: added for the nine Securitize products after a second read of the issuer's own stocks site. The exact address is in the page's data (tokenAddress), next to the name, symbol and ISIN recorded here. It is not shown as visible text. This confirms the address only. It does not approve a purchase: new accounts still start frozen, so only wallets the issuer approves can hold these tokens."
+ ],
+ "products": [
+  {
+   "productId": "amd-xstocks-amdx",
+   "issuer": "xStocks",
+   "mint": "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF",
+   "coingeckoTokenId": "amd-xstock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "71480.77574668",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+   "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+   "pauseAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:03:27.535Z",
+     "outPer100Usdc": "0.23725823",
+     "roundTripCostPct": 0.6216
+    },
+    {
+     "at": "2026-12-14T14:43:25.909Z",
+     "outPer100Usdc": "0.23219464",
+     "roundTripCostPct": 0.6469
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:46:35.000Z",
+    "tokens": "0.0015412899999999174",
+    "paid": "0.6667969999999883",
+    "currency": "USDC",
+    "signature": "uKkPVT9ameToq6dC8Dfk2zSQaopS6WiyqKwRQgV6sQ71SugXjSBxF3FsMu7a2jaxiyKLBu51uHrz2aTXKhBchbc"
+   }
+  },
+  {
+   "productId": "amd-ondo-amdon",
+   "issuer": "Ondo",
+   "mint": "14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo",
+   "coingeckoTokenId": "amd-ondo-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "182.584757185",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+   "permanentDelegate": null,
+   "pauseAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:03:37.546Z",
+     "outPer100Usdc": "0.237529662",
+     "roundTripCostPct": 0.3662
+    },
+    {
+     "at": "2026-12-14T14:43:35.945Z",
+     "outPer100Usdc": "0.232742474",
+     "roundTripCostPct": 0.3116
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-13T19:19:49.000Z",
+    "tokens": "0.0023459819999999965",
+    "paid": "1",
+    "currency": "USDC",
+    "signature": "6tkXD4Rc3TDn4Kr9qPqHdoCfMb7nxU8EeCGpARx4WFV37MKLtn4ih1uD5b6tbjExCgTJQW33z6TJAjBDpxvs1DG"
+   }
+  },
+  {
+   "productId": "amd-backpack-amd",
+   "issuer": "Backpack",
+   "mint": "AMD8XwJXgQ9WV45Wyj9yFLejxzf2J6VM1PJY8bJEjeES",
+   "coingeckoTokenId": "advanced-micro-devices-backpack-securities",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "1308.112941",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "ByQt1hrWaQBAgQr4jpxuYSnJsYnM8nr4rX6gZrVTzz94",
+   "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "permanentDelegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "pauseAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:03:47.366Z",
+     "outPer100Usdc": "0.237697",
+     "roundTripCostPct": 0.4381
+    },
+    {
+     "at": "2026-12-14T14:43:46.024Z",
+     "outPer100Usdc": "0.232752",
+     "roundTripCostPct": 0.4209
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:49:55.000Z",
+    "tokens": "0.12289200000000733",
+    "paid": "53.14564399999654",
+    "currency": "USDC",
+    "signature": "26v4Xnx3XqtdFLNJjtr4hjogPLp9Nh3jKaQCw7g5mtBKvcqmKKRR5pCUPKjd7cT8cv7xc6t65kdbhpEkJ4iSeLAM"
+   }
+  },
+  {
+   "productId": "alphabet-class-a-xstocks-googlx",
+   "issuer": "xStocks",
+   "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+   "coingeckoTokenId": "alphabet-xstock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "160401.94259248",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+   "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+   "pauseAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:03:57.545Z",
+     "outPer100Usdc": "0.36892012",
+     "roundTripCostPct": 0.2302
+    },
+    {
+     "at": "2026-12-14T14:43:56.496Z",
+     "outPer100Usdc": "0.362587",
+     "roundTripCostPct": 0.2555
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:49:55.000Z",
+    "tokens": "0.34898162",
+    "paid": "95.889364",
+    "currency": "USDC",
+    "signature": "3bj7sMVk5CDtDMTobF9HmLvaCRehDjTAeWAhyxDaSUAm2g6nqRG9K3Pz5hFSpJo1zeGEZGJf34fB3J9Jd9nX4J68"
+   }
+  },
+  {
+   "productId": "alphabet-class-a-ondo-googlon",
+   "issuer": "Ondo",
+   "mint": "bbahNA5vT9WJeYft8tALrH1LXWffjwqVoUbqYa1ondo",
+   "coingeckoTokenId": "alphabet-class-a-ondo-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "2449.765951209",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+   "permanentDelegate": null,
+   "pauseAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:04:07.481Z",
+     "outPer100Usdc": "0.368939089",
+     "roundTripCostPct": 0.3595
+    },
+    {
+     "at": "2026-12-14T14:44:06.686Z",
+     "outPer100Usdc": "0.362687023",
+     "roundTripCostPct": 0.2365
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T11:50:24.000Z",
+    "tokens": "3.658904227",
+    "paid": "995.330802",
+    "currency": "USDC",
+    "signature": "WcXKd3Be6itkUqLThwQmvfuEBu2XvB7GJN6mbNDRrHKoa9BBxWvZfWuzwDBVWWY2Emoir4fZhqrpaLa4DK8Xt9i"
+   }
+  },
+  {
+   "productId": "alphabet-class-a-backpack-googl",
+   "issuer": "Backpack",
+   "mint": "GooGLMvZtJZXHdNZy95RUrAMCCKxV6ghK3qE5ddBgVm5",
+   "coingeckoTokenId": "alphabet-backpack-securities",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "2005.125274",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "5F2gKYeRMwZQ1cvUo4NRedUY5CBs9znanVVgj98UQ5nQ",
+   "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "permanentDelegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "pauseAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:04:17.452Z",
+     "outPer100Usdc": "0.369443",
+     "roundTripCostPct": 0.3267
+    },
+    {
+     "at": "2026-12-14T14:44:16.474Z",
+     "outPer100Usdc": "0.363526",
+     "roundTripCostPct": 0.4106
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:47:19.000Z",
+    "tokens": "0.01805300000000898",
+    "paid": "4.942026000000624",
+    "currency": "USDC",
+    "signature": "2H8MyHYbj5CiVKVs3XX1D3qKaamWnsSE1UgALRESZ5iSkGMGvv6GoaXqaHvsgMgDhtL5qr3EWTB7LqBqWaP4fAmh"
+   }
+  },
+  {
+   "productId": "alphabet-class-a-securitize-googl",
+   "issuer": "Securitize",
+   "mint": "2qXFRgxeYUkc19JBAzRvZZReAhVTWFd31m9qM2C3a2GK",
+   "coingeckoTokenId": "alphabet-class-a-securitize-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "issuerMintEvidence": {
+    "url": "https://stocks.securitize.io/",
+    "checkedAt": "2026-12-14T18:26:32Z",
+    "network": "solana",
+    "name": "Alphabet Inc. Class A",
+    "symbol": "GOOGL",
+    "isin": "US02079K3059"
+   },
+   "initialised": true,
+   "supply": "150",
+   "extensions": [
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata"
+   ],
+   "mintAuthority": "FX8voMHJWv5i2ZHSaBEK8DCuxw46bfs9JsB9uK6YdZFm",
+   "freezeAuthority": "FX8voMHJWv5i2ZHSaBEK8DCuxw46bfs9JsB9uK6YdZFm",
+   "permanentDelegate": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "pauseAuthority": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:04:27.716Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    },
+    {
+     "at": "2026-12-14T14:44:26.280Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-11-11T20:26:59.000Z",
+    "tokens": "0.135812",
+    "paid": "40",
+    "currency": "USDC",
+    "signature": "21KRzUxj3NQ2H5Fi2CWyZQ9B9aAMGBQ8Kapz8xnCieCgFCznsJ49GMEE7PNmqSrXfwnagHjnpHUGNW4H189k2tFV"
+   }
+  },
+  {
+   "productId": "amazon-xstocks-amznx",
+   "issuer": "xStocks",
+   "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+   "coingeckoTokenId": "amazon-xstock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "172293.69960433",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+   "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+   "pauseAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:04:35.606Z",
+     "outPer100Usdc": "0.39412149",
+     "roundTripCostPct": 0.3478
+    },
+    {
+     "at": "2026-12-14T14:44:34.151Z",
+     "outPer100Usdc": "0.39324346",
+     "roundTripCostPct": 0.2297
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:50:01.000Z",
+    "tokens": "0.0003283500000001993",
+    "paid": "0.08373800000003939",
+    "currency": "USDC",
+    "signature": "2yrwxULCECTPa6Tqk33dc83KMD62t5pnHv9kaF5Ute8nqtLtW7v97Fkar1jwi3pnsmqPaaCtuQcy2kcMvZ8mS2iC"
+   }
+  },
+  {
+   "productId": "amazon-ondo-amznon",
+   "issuer": "Ondo",
+   "mint": "14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo",
+   "coingeckoTokenId": "amazon-ondo-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "2323.027677546",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+   "permanentDelegate": null,
+   "pauseAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:04:45.598Z",
+     "outPer100Usdc": "0.394208426",
+     "roundTripCostPct": 0.3595
+    },
+    {
+     "at": "2026-12-14T14:44:44.417Z",
+     "outPer100Usdc": "0.393318215",
+     "roundTripCostPct": 0.255
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T08:05:11.000Z",
+    "tokens": "0.03819724000000001",
+    "paid": "9.751242999999988",
+    "currency": "USDC",
+    "signature": "2o2eb9vhfniqS9uHcUV47Bxb61FgRBQCvMn2eTFJr6iprBnUn6UMi13c3Azx7hjNXYoF7dB5Gey7QyUufFAxriqe"
+   }
+  },
+  {
+   "productId": "amazon-backpack-amzn",
+   "issuer": "Backpack",
+   "mint": "AMZNw7cwU9L9c7ewZXxTws2PwQYxBGm2Rxg3FLDBJz9B",
+   "coingeckoTokenId": "amazon-backpack-securities",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "1196.716635",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "6Ro9yiocDedH5orev4v5W5rg9GjuWMrtH3MQEUoCnbCw",
+   "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "permanentDelegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "pauseAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:04:55.484Z",
+     "outPer100Usdc": "0.393936",
+     "roundTripCostPct": 0.4316
+    },
+    {
+     "at": "2026-12-14T14:44:54.730Z",
+     "outPer100Usdc": "0.392974",
+     "roundTripCostPct": 0.21
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:49:53.000Z",
+    "tokens": "0.3602500000000006",
+    "paid": "91.99319599941373",
+    "currency": "USDC",
+    "signature": "Fe8uve35UJiegcuzAdUF3j47StmGX2enzeyAfifm4xvnL8oGonEVoVBPiq29w4H7r96mKXdiJARMi3T7eMq1AzK"
+   }
+  },
+  {
+   "productId": "amazon-securitize-amzn",
+   "issuer": "Securitize",
+   "mint": "8kVtvtb8cj512xeweEchkNVUccvcXq2Yo7CvDPZpytBP",
+   "coingeckoTokenId": "amazon-securitize-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "issuerMintEvidence": {
+    "url": "https://stocks.securitize.io/",
+    "checkedAt": "2026-12-14T18:26:32Z",
+    "network": "solana",
+    "name": "Amazon.com, Inc.",
+    "symbol": "AMZN",
+    "isin": "US0231351067"
+   },
+   "initialised": true,
+   "supply": "200",
+   "extensions": [
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata"
+   ],
+   "mintAuthority": "5qJBojgj8ivykfMEAYFrUpsxNnS2aBbrFyeN91G9tenN",
+   "freezeAuthority": "5qJBojgj8ivykfMEAYFrUpsxNnS2aBbrFyeN91G9tenN",
+   "permanentDelegate": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "pauseAuthority": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:05:05.750Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    },
+    {
+     "at": "2026-12-14T14:45:05.102Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-01T17:34:47.000Z",
+    "tokens": "5.009915",
+    "paid": "1287.3616849999999",
+    "currency": "USDC",
+    "signature": "n3tKgnkxr294ZkqHQX5ru2v8Ar5cgLhTm1KfrHZMW3d3V4Gh9hmybjJsfJBidR7MQFwPaBRdp7QLboe5AJBZ59i"
+   }
+  },
+  {
+   "productId": "apple-xstocks-aaplx",
+   "issuer": "xStocks",
+   "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+   "coingeckoTokenId": "apple-xstock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "153760.13082139",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+   "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+   "pauseAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:05:13.355Z",
+     "outPer100Usdc": "0.29266015",
+     "roundTripCostPct": 0.28
+    },
+    {
+     "at": "2026-12-14T14:45:13.049Z",
+     "outPer100Usdc": "0.29356365",
+     "roundTripCostPct": 0.1882
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:50:06.000Z",
+    "tokens": "0.012773460000000014",
+    "paid": "4.3520330000001195",
+    "currency": "USDC",
+    "signature": "4BNAFkr5kbHZz5ewmBaUpnEw2gpRpAvwcb24hA2MLbChXjLfNbJFFwUZ1fXjkGmkDVvoLPDLqo9qLqwrNsQkF1pX"
+   }
+  },
+  {
+   "productId": "apple-ondo-aaplon",
+   "issuer": "Ondo",
+   "mint": "123mYEnRLM2LLYsJW3K6oyYh8uP1fngj732iG638ondo",
+   "coingeckoTokenId": "apple-ondo-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "1475.124009235",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+   "permanentDelegate": null,
+   "pauseAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:05:23.313Z",
+     "outPer100Usdc": "0.292844289",
+     "roundTripCostPct": 0.3159
+    },
+    {
+     "at": "2026-12-14T14:45:23.087Z",
+     "outPer100Usdc": "0.293341627",
+     "roundTripCostPct": 0.2172
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T13:35:47.000Z",
+    "tokens": "0.1417520510000001",
+    "paid": "48.31464000000051",
+    "currency": "USDC",
+    "signature": "3w2ZuTnXihDu7qupwmSWoYM4NQjVQyNBue9zbRZ7o6S59jd9ejT5n8YRiL4FyM6ZYwN8yhgC2B4nFfF7i8gFk5FD"
+   }
+  },
+  {
+   "productId": "apple-backpack-aapl",
+   "issuer": "Backpack",
+   "mint": "AAPLEDt8RpzPgXyhvFzkMBofvFSQw9gpeMCoUdPdLnB8",
+   "coingeckoTokenId": "apple-backpack-securities",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "379.32083",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "GAe134qhHiFRKJRR78KXZjqDeMSqHREiA52a2HWfcFSA",
+   "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "permanentDelegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "pauseAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:05:33.353Z",
+     "outPer100Usdc": "0.293552",
+     "roundTripCostPct": 0.379
+    },
+    {
+     "at": "2026-12-14T14:45:33.234Z",
+     "outPer100Usdc": "0.293957",
+     "roundTripCostPct": 0.3969
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:47:19.000Z",
+    "tokens": "0.014679999999998472",
+    "paid": "4.97179199999664",
+    "currency": "USDC",
+    "signature": "4JDxjXtL3oodxQZnTdgG2oQXm7NFGaPX8yEpyz2ZzgdSqpxixvN1qrGhCUwETQwUafdKRcAsB4m5DC57jd2wAtGF"
+   }
+  },
+  {
+   "productId": "apple-securitize-aapl",
+   "issuer": "Securitize",
+   "mint": "3J7XcwApkHKUKnNL6bbrA5pmFhCKZ3RB9VG63aAukBzD",
+   "coingeckoTokenId": "apple-securitize-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "issuerMintEvidence": {
+    "url": "https://stocks.securitize.io/",
+    "checkedAt": "2026-12-14T18:26:32Z",
+    "network": "solana",
+    "name": "Apple",
+    "symbol": "AAPL",
+    "isin": "US0378331005"
+   },
+   "initialised": true,
+   "supply": "160",
+   "extensions": [
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata"
+   ],
+   "mintAuthority": "AQYBEemPzcKpSYne3ZuB6pSjYMFDjwuvDhnskZSS8Upp",
+   "freezeAuthority": "AQYBEemPzcKpSYne3ZuB6pSjYMFDjwuvDhnskZSS8Upp",
+   "permanentDelegate": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "pauseAuthority": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:05:43.332Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    },
+    {
+     "at": "2026-12-14T14:45:43.467Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-09T19:44:25.000Z",
+    "tokens": "0.044561",
+    "paid": "15.544694",
+    "currency": "USDC",
+    "signature": "2v8DZK4pSxv1GMVn3ncBujXzH1rNu2Qw54aspt6zd7n4hDSdpEowY3GfMVj3aDMphA2XLSjRrrJ5SQDGjSFj4uRt"
+   }
+  },
+  {
+   "productId": "broadcom-xstocks-avgox",
+   "issuer": "xStocks",
+   "mint": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo",
+   "coingeckoTokenId": "broadcom-xstock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "45580.08033938",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+   "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+   "pauseAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:05:53.777Z",
+     "outPer100Usdc": "0.2818205",
+     "roundTripCostPct": 0.6188
+    },
+    {
+     "at": "2026-12-14T14:45:51.251Z",
+     "outPer100Usdc": "0.27234688",
+     "roundTripCostPct": 0.5726
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:49:11.000Z",
+    "tokens": "0.0032519600000000537",
+    "paid": "0.020736347999999794",
+    "currency": "SOL",
+    "signature": "4XZ5HAikN5rJCVBeZUmRDcxwodXVLPG91KEWayzZEK3bLGhWH8x14Pc9Cd6KQGX3s7dMTF151cgQiuj9v3VLt63r"
+   }
+  },
+  {
+   "productId": "broadcom-ondo-avgoon",
+   "issuer": "Ondo",
+   "mint": "1FWZtdWN7y38BSXGzbs8D6Shk88oL9atDNgbVz9ondo",
+   "coingeckoTokenId": "broadcom-ondo-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "159.858338096",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+   "permanentDelegate": null,
+   "pauseAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:06:03.595Z",
+     "outPer100Usdc": "0.281928975",
+     "roundTripCostPct": 0.3595
+    },
+    {
+     "at": "2026-12-14T14:46:01.306Z",
+     "outPer100Usdc": "0.271673526",
+     "roundTripCostPct": 0.3431
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:43:00.000Z",
+    "tokens": "1.005987317",
+    "paid": "367.78",
+    "currency": "USDC",
+    "signature": "4uP7GdKtkhTWfE93g62vpa7F19wghBjn3Yv8hkeSjHNAGJFY5KTMrjKybRtXN9jtofxFbYjyrRSWzwqdKcs4e6V4"
+   }
+  },
+  {
+   "productId": "broadcom-backpack-avgo",
+   "issuer": "Backpack",
+   "mint": "AVGoo4BQGsEfAmu4HU2deZTaTmLoqB3q3EzKXqAANGYD",
+   "coingeckoTokenId": "broadcom-backpack-securities",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "92.066731",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "3hJiyR3zji24e4hC3Wb8v9dP8gGEE7RzcfWbHS1Q7AEx",
+   "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "permanentDelegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "pauseAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:06:14.456Z",
+     "outPer100Usdc": "0.28216",
+     "roundTripCostPct": 1.8618
+    },
+    {
+     "at": "2026-12-14T14:46:11.371Z",
+     "outPer100Usdc": "0.273492",
+     "roundTripCostPct": 2.067
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:47:55.000Z",
+    "tokens": "0.0023949999999999996",
+    "paid": "0.8725110000013956",
+    "currency": "USDC",
+    "signature": "3PcPvNBck8ocjsxoHBD8Awg7XdomJrfzE2Rt8oGUB3AoJYDrm6ZtNpu7du5bFX1r4BWijqp2jm84ddLP2zAS56Sa"
+   }
+  },
+  {
+   "productId": "circle-internet-group-xstocks-crclx",
+   "issuer": "xStocks",
+   "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+   "coingeckoTokenId": "circle-xstock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "1201493.111337",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+   "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+   "pauseAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:06:24.347Z",
+     "outPer100Usdc": "2.24520983",
+     "roundTripCostPct": 0.2732
+    },
+    {
+     "at": "2026-12-14T14:46:21.389Z",
+     "outPer100Usdc": "2.20064505",
+     "roundTripCostPct": 0.3646
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:50:20.000Z",
+    "tokens": "10.750942750000007",
+    "paid": "490.57147399999985",
+    "currency": "USDC",
+    "signature": "GZiYmtjVqcWSmDB1Gqx237FKcQkCD2vH4ZZ2sGAqYQaxFPtAmqmoSsZePQyykQVun7fseSoS7TJTMDcFQgTVcm9"
+   }
+  },
+  {
+   "productId": "circle-internet-group-ondo-crclon",
+   "issuer": "Ondo",
+   "mint": "6xHEyem9hmkGtVq6XGCiQUGpPsHBaoYuYdFNZa5ondo",
+   "coingeckoTokenId": "circle-internet-group-ondo-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "39211.542098041",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+   "permanentDelegate": null,
+   "pauseAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:06:34.551Z",
+     "outPer100Usdc": "2.249277951",
+     "roundTripCostPct": 0.3267
+    },
+    {
+     "at": "2026-12-14T14:46:31.832Z",
+     "outPer100Usdc": "2.201299869",
+     "roundTripCostPct": 0.3726
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T02:16:19.000Z",
+    "tokens": "3.31549852",
+    "paid": "150.00000000000003",
+    "currency": "USDC",
+    "signature": "34jpooop4NbBB94nRrEtKM7ypZzHBc9JMjnkNZPYjPzf1fwVWvE3pPG5LvWYcxRZb8x8sF3LTKm1JdpyhnsBbTDr"
+   }
+  },
+  {
+   "productId": "circle-internet-group-securitize-crcl",
+   "issuer": "Securitize",
+   "mint": "8NxJNxfZKW2ST1ZmNbthRoHbXB9yB4Gi7V7vVV3KH38h",
+   "coingeckoTokenId": "circle-internet-group-securitize-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "issuerMintEvidence": {
+    "url": "https://stocks.securitize.io/",
+    "checkedAt": "2026-12-14T18:26:32Z",
+    "network": "solana",
+    "name": "Circle Internet Group, Inc.",
+    "symbol": "CRCL",
+    "isin": "US1725731079"
+   },
+   "initialised": true,
+   "supply": "620",
+   "extensions": [
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata"
+   ],
+   "mintAuthority": "FFicUA2br6ymkv5ydF48JpEo2m7qQXDCZVjxnabPtSR5",
+   "freezeAuthority": "FFicUA2br6ymkv5ydF48JpEo2m7qQXDCZVjxnabPtSR5",
+   "permanentDelegate": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "pauseAuthority": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:06:44.709Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    },
+    {
+     "at": "2026-12-14T14:46:42.028Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-04T15:59:04.000Z",
+    "tokens": "0.444468",
+    "paid": "19.576998000000003",
+    "currency": "USDC",
+    "signature": "5kuAa43jSJLHSMMUC6YKrGnqXqXyEZpZykrCi8iP3EKGUYVP48MJTmRzzaHJGNVbqAXmTa29A4VgWRqN53mMkUAz"
+   }
+  },
+  {
+   "productId": "coinbase-xstocks-coinx",
+   "issuer": "xStocks",
+   "mint": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
+   "coingeckoTokenId": "coinbase-xstock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "191003.76297694",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+   "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+   "pauseAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:06:52.404Z",
+     "outPer100Usdc": "1.01628949",
+     "roundTripCostPct": 0.1979
+    },
+    {
+     "at": "2026-12-14T14:46:50.059Z",
+     "outPer100Usdc": "1.01150822",
+     "roundTripCostPct": 0.2765
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:49:58.000Z",
+    "tokens": "0.1100418800000007",
+    "paid": "0.18900469899995187",
+    "currency": "SOL",
+    "signature": "2eecAvMriHwU8vBPLBiBTmaDDj1Ch7f443KwGcY2yVFKdPgBC6WL5qd63LSjBanfiwqiiX61LGyC2oZYEKQG2cRv"
+   }
+  },
+  {
+   "productId": "coinbase-ondo-coinon",
+   "issuer": "Ondo",
+   "mint": "5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo",
+   "coingeckoTokenId": "coinbase-ondo-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "104.25165211",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+   "permanentDelegate": null,
+   "pauseAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:07:02.344Z",
+     "outPer100Usdc": "1.016291426",
+     "roundTripCostPct": 0.3595
+    },
+    {
+     "at": "2026-12-14T14:47:00.222Z",
+     "outPer100Usdc": "1.011605208",
+     "roundTripCostPct": 0.3645
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T12:22:28.000Z",
+    "tokens": "0.135195491",
+    "paid": "13.334000000000003",
+    "currency": "USDC",
+    "signature": "5xAs1aqjRmcvNawwCoQKMdfCTKSoSioBxzS7Tf8mxb9aFtG1DBsuew9iDV1dWsex5frBjwPH38PQyKwVfmhpzqsM"
+   }
+  },
+  {
+   "productId": "coinbase-backpack-coin",
+   "issuer": "Backpack",
+   "mint": "CoiNzDC8qN2NiBy4ExBPHyVRFNq8J3Pvubq4HurSiVNq",
+   "coingeckoTokenId": "coinbase-global-backpack-securities",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "0.000018",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "9Kozg43xGpmcndDXBjq1yCjZakDMCymJH7BsHEccng3y",
+   "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "permanentDelegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "pauseAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:07:12.562Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    },
+    {
+     "at": "2026-12-14T14:47:10.312Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    }
+   ],
+   "lastPricedSwap": null
+  },
+  {
+   "productId": "meta-platforms-xstocks-metax",
+   "issuer": "xStocks",
+   "mint": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
+   "coingeckoTokenId": "meta-xstock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "72376.07297264",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+   "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+   "pauseAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:07:20.208Z",
+     "outPer100Usdc": "0.14540399",
+     "roundTripCostPct": 0.3191
+    },
+    {
+     "at": "2026-12-14T14:47:18.216Z",
+     "outPer100Usdc": "0.14408833",
+     "roundTripCostPct": 0.1598
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:50:18.000Z",
+    "tokens": "0.5723952900000029",
+    "paid": "395.3040890004486",
+    "currency": "USDC",
+    "signature": "3Bpwr7irDwo86xuFnmRKAJ6wPSLzzE4zExZbxujwkPurzHRa8jMi6SQGdu5MyrScfFq7ceAzVfWZVgScdKLh56d"
+   }
+  },
+  {
+   "productId": "meta-platforms-ondo-metaon",
+   "issuer": "Ondo",
+   "mint": "fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo",
+   "coingeckoTokenId": "meta-platforms-ondo-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "822.09664311",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+   "permanentDelegate": null,
+   "pauseAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:07:30.041Z",
+     "outPer100Usdc": "0.145376511",
+     "roundTripCostPct": 0.3595
+    },
+    {
+     "at": "2026-12-14T14:47:28.973Z",
+     "outPer100Usdc": "0.144353617",
+     "roundTripCostPct": 0.2975
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-13T20:38:39.000Z",
+    "tokens": "0.044268788",
+    "paid": "30.65630499998224",
+    "currency": "USDC",
+    "signature": "2ouATgXdpiGzNoA527qS3vuAsS6MaNdotSw2zPrfRCqpHhY2MS5B3Dpd3aEhqTRqo8mq8mFXPUh7jKHVDM4jLmFx"
+   }
+  },
+  {
+   "productId": "meta-platforms-backpack-meta",
+   "issuer": "Backpack",
+   "mint": "METAaH6MMZZgy2CTEJq3QdNi7AFVTV3NxHFBfFgLEDd",
+   "coingeckoTokenId": "meta-platforms-backpack-securities",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "1150.921034",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "91S1EuZPHQmwnd9FGtoxsNZFJ35eJ2MNkLZbZfeAgxjS",
+   "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "permanentDelegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "pauseAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:07:39.981Z",
+     "outPer100Usdc": "0.145842",
+     "roundTripCostPct": 0.4769
+    },
+    {
+     "at": "2026-12-14T14:47:39.025Z",
+     "outPer100Usdc": "0.144426",
+     "roundTripCostPct": 0.5476
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:50:14.000Z",
+    "tokens": "0.0782809999999996",
+    "paid": "53.92953200000193",
+    "currency": "USDC",
+    "signature": "4io5r3uRbL5HBUPNLotoEV9QERMJc9UT5K6XhE8kXjvVyD6SiVmf3deMCgDJUG1jfcpVWpdUBJDgazfzVrGzWNQn"
+   }
+  },
+  {
+   "productId": "meta-platforms-securitize-meta",
+   "issuer": "Securitize",
+   "mint": "3jVWyof7Ks14Kpd4GmKk6c8ktErxPMEwD9XR2VfJKeu1",
+   "coingeckoTokenId": "meta-platforms-securitize-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "issuerMintEvidence": {
+    "url": "https://stocks.securitize.io/",
+    "checkedAt": "2026-12-14T18:26:32Z",
+    "network": "solana",
+    "name": "Meta Platforms, Inc. Class A",
+    "symbol": "META",
+    "isin": "US30303M1027"
+   },
+   "initialised": true,
+   "supply": "70",
+   "extensions": [
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata"
+   ],
+   "mintAuthority": "HytLpuUK1ij82zDTjaUo7X8jPzGMwkqAQkvyWxjjd9Y9",
+   "freezeAuthority": "HytLpuUK1ij82zDTjaUo7X8jPzGMwkqAQkvyWxjjd9Y9",
+   "permanentDelegate": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "pauseAuthority": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:07:50.274Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    },
+    {
+     "at": "2026-12-14T14:47:48.915Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-01T17:36:06.000Z",
+    "tokens": "2.002199",
+    "paid": "1303.2882309999986",
+    "currency": "USDC",
+    "signature": "5LnJwSkUu98pvm1dxkEjYyhDCaw2q2nAj48RY7ah6uwmeSY2BGjhVSbA9uymNgBpLsNZTjLsJt8sRKwG83PYYzoC"
+   }
+  },
+  {
+   "productId": "microsoft-xstocks-msftx",
+   "issuer": "xStocks",
+   "mint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX",
+   "coingeckoTokenId": "microsoft-xstock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "104968.19991853",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+   "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+   "pauseAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:07:58.350Z",
+     "outPer100Usdc": "0.22582328",
+     "roundTripCostPct": 0.2834
+    },
+    {
+     "at": "2026-12-14T14:47:56.737Z",
+     "outPer100Usdc": "0.22393234",
+     "roundTripCostPct": 0.291
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:50:52.000Z",
+    "tokens": "0.015463920000000186",
+    "paid": "0.11931500200000755",
+    "currency": "SOL",
+    "signature": "4oCRK9X4kqpvZ3o8r854cppP4d8w2jq6SJKNngewCvCPvrGpjcYKVMTgZnHtWi6NaWKupeC8c7yazoLf2WgwvM7S"
+   }
+  },
+  {
+   "productId": "microsoft-ondo-msfton",
+   "issuer": "Ondo",
+   "mint": "FRmH6iRkMr33DLG6zVLR7EM4LojBFAuq6NtFzG6ondo",
+   "coingeckoTokenId": "microsoft-ondo-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "1040.045910598",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+   "permanentDelegate": null,
+   "pauseAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:08:08.392Z",
+     "outPer100Usdc": "0.225871511",
+     "roundTripCostPct": 0.3409
+    },
+    {
+     "at": "2026-12-14T14:48:06.724Z",
+     "outPer100Usdc": "0.224129219",
+     "roundTripCostPct": 0.2769
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T12:43:58.000Z",
+    "tokens": "0.011787655",
+    "paid": "5.26",
+    "currency": "USDC",
+    "signature": "4vJPmJGE8JubvWK4ZLApELmnFewQQ2eNrtjbZ5joMaMhZttLE6uS3uBFXUm6dwrrBxiimE8eLNBhcRr3Y96KrEWv"
+   }
+  },
+  {
+   "productId": "microsoft-securitize-msft",
+   "issuer": "Securitize",
+   "mint": "6V4gLu7aC63e6CTEJXu71wtx5FMrZ3FQoST7UXXqgPuQ",
+   "coingeckoTokenId": "microsoft-securitize-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "issuerMintEvidence": {
+    "url": "https://stocks.securitize.io/",
+    "checkedAt": "2026-12-14T18:26:32Z",
+    "network": "solana",
+    "name": "Microsoft Corporation",
+    "symbol": "MSFT",
+    "isin": "US5949181045"
+   },
+   "initialised": true,
+   "supply": "95",
+   "extensions": [
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata"
+   ],
+   "mintAuthority": "2mEXCoqBgTijpkWFdTmi4dDAPAATnqop1w8iXP89LvoR",
+   "freezeAuthority": "2mEXCoqBgTijpkWFdTmi4dDAPAATnqop1w8iXP89LvoR",
+   "permanentDelegate": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "pauseAuthority": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:08:18.288Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    },
+    {
+     "at": "2026-12-14T14:48:16.813Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    }
+   ],
+   "lastPricedSwap": null
+  },
+  {
+   "productId": "nvidia-xstocks-nvdax",
+   "issuer": "xStocks",
+   "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+   "coingeckoTokenId": "nvidia-xstock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "653629.59411313",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+   "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+   "pauseAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:08:26.052Z",
+     "outPer100Usdc": "0.7818624",
+     "roundTripCostPct": 0.1799
+    },
+    {
+     "at": "2026-12-14T14:48:24.740Z",
+     "outPer100Usdc": "0.77264159",
+     "roundTripCostPct": 0.1251
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:50:52.000Z",
+    "tokens": "2.0093352000000095",
+    "paid": "259.3327499999996",
+    "currency": "USDC",
+    "signature": "pQ9h14m42q6v5vhM2MhA2oj2hiFTUEuQextNur38XmLXBvsfDyEuMbSnJec1WYsyaooKs31ZVRhiB1su2iFDvXi"
+   }
+  },
+  {
+   "productId": "nvidia-ondo-nvdaon",
+   "issuer": "Ondo",
+   "mint": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo",
+   "coingeckoTokenId": "nvidia-ondo-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "7235.43634306",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+   "permanentDelegate": null,
+   "pauseAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:08:36.023Z",
+     "outPer100Usdc": "0.781807145",
+     "roundTripCostPct": 0.2964
+    },
+    {
+     "at": "2026-12-14T14:48:34.715Z",
+     "outPer100Usdc": "0.771294571",
+     "roundTripCostPct": 0.3558
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:33:49.000Z",
+    "tokens": "0.425537258",
+    "paid": "55",
+    "currency": "USDC",
+    "signature": "3y7kBKMs5GUKmTbrFiWPW3PtCxLEbjvh2zF45wTaf1wBTZrUpAgy2J6YBjWEnzaXPb1mAVCHr1UQF9QbPxj9m1as"
+   }
+  },
+  {
+   "productId": "nvidia-backpack-nvda",
+   "issuer": "Backpack",
+   "mint": "NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv",
+   "coingeckoTokenId": "nvidia-backpack-securities",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "22240.280827",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "FYpBQQogCrLhsJF9j22XkMngQekjX41weHbEZvktwzov",
+   "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "permanentDelegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "pauseAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:08:45.975Z",
+     "outPer100Usdc": "0.783152",
+     "roundTripCostPct": 0.199
+    },
+    {
+     "at": "2026-12-14T14:48:45.273Z",
+     "outPer100Usdc": "0.772744",
+     "roundTripCostPct": 0.2793
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:50:13.000Z",
+    "tokens": "0.8168359999999666",
+    "paid": "1.8211792570000398",
+    "currency": "SOL",
+    "signature": "51VTcAPiEjpMvYWWE1zgE1ZaHkvMRww1MTKScq5ux5rQhkmvhZ822bjEsZ4fdjHTYCtukiPxsWdkeTmvSueMKQPV"
+   }
+  },
+  {
+   "productId": "nvidia-securitize-nvda",
+   "issuer": "Securitize",
+   "mint": "6yqHep7MGiy3tTkQv54BkjiATGdVszWZCp36j1VPCsF3",
+   "coingeckoTokenId": "nvdia-securitize-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "issuerMintEvidence": {
+    "url": "https://stocks.securitize.io/",
+    "checkedAt": "2026-12-14T18:26:32Z",
+    "network": "solana",
+    "name": "NVIDIA Corporation",
+    "symbol": "NVDA",
+    "isin": "US67066G1040"
+   },
+   "initialised": true,
+   "supply": "211",
+   "extensions": [
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata"
+   ],
+   "mintAuthority": "8WP8xVrxNmVsGi7WJNG2WHi16rRTFfZAapTyzkuLJTac",
+   "freezeAuthority": "8WP8xVrxNmVsGi7WJNG2WHi16rRTFfZAapTyzkuLJTac",
+   "permanentDelegate": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "pauseAuthority": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:08:55.881Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    },
+    {
+     "at": "2026-12-14T14:48:55.244Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:45:46.000Z",
+    "tokens": "0.8110639999999998",
+    "paid": "105",
+    "currency": "USDC",
+    "signature": "3TwgqnTq469sw8UpVLmz7FAL6yHzoudZrsk3towJAwHKFVg3pVxQbs9QRhSq8LQ39JJfsvtpJd4TkD4bcF4jHDUz"
+   }
+  },
+  {
+   "productId": "palantir-technologies-xstocks-pltrx",
+   "issuer": "xStocks",
+   "mint": "XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4",
+   "coingeckoTokenId": "palantir-xstock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "146868.03904961",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+   "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+   "pauseAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:09:03.600Z",
+     "outPer100Usdc": "0.55635189",
+     "roundTripCostPct": 0.272
+    },
+    {
+     "at": "2026-12-14T14:49:03.157Z",
+     "outPer100Usdc": "0.5487235",
+     "roundTripCostPct": 0.287
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:51:32.000Z",
+    "tokens": "0.5369557599999979",
+    "paid": "97.153546",
+    "currency": "USDC",
+    "signature": "2yvP8KGGAALXE3qytDAXCM4PPJUcE2rwczfnX2vuXkqhKuHZvEyn382UthzmUHWU1E2VGY2sW7C8G6YKZSgnpvkA"
+   }
+  },
+  {
+   "productId": "palantir-technologies-ondo-pltron",
+   "issuer": "Ondo",
+   "mint": "HfsnTS5qtdStwec9DfBrunRqnAMYMMz1kjv9Hu9ondo",
+   "coingeckoTokenId": "palantir-technologies-ondo-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "133.260603585",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+   "permanentDelegate": null,
+   "pauseAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:09:13.468Z",
+     "outPer100Usdc": "0.555508654",
+     "roundTripCostPct": 0.3595
+    },
+    {
+     "at": "2026-12-14T14:49:13.239Z",
+     "outPer100Usdc": "0.547859216",
+     "roundTripCostPct": 0.3524
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:44:12.000Z",
+    "tokens": "0.763492839",
+    "paid": "138.93138000000002",
+    "currency": "USDC",
+    "signature": "3bQJicMxZGjDHuTfYAHx5aDjXNyCLxmCqYW7VCEKaCMgZFB8XTMHVvnJ3dcUiUhusddwi3BKpfAnyvWYDAY2Pjv3"
+   }
+  },
+  {
+   "productId": "palantir-technologies-backpack-pltr",
+   "issuer": "Backpack",
+   "mint": "PLTRu9F7TDWqMePPuRSopGFm2tQbrYtiJsFpHQJjafF",
+   "coingeckoTokenId": "palantir-technologies-backpack-securities",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "0.016362",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "6JPK7sqdkDrLQFXiX56odHDk9q62wkpLAzkNhQxmTRSr",
+   "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "permanentDelegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "pauseAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:09:23.419Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    },
+    {
+     "at": "2026-12-14T14:49:23.340Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    }
+   ],
+   "lastPricedSwap": null
+  },
+  {
+   "productId": "palantir-technologies-securitize-pltr",
+   "issuer": "Securitize",
+   "mint": "hRhNSeHmMDuUntu44WSu5D25gy8R35ctw3UG3HeCHKi",
+   "coingeckoTokenId": "palantir-securitize-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "issuerMintEvidence": {
+    "url": "https://stocks.securitize.io/",
+    "checkedAt": "2026-12-14T18:26:32Z",
+    "network": "solana",
+    "name": "Palantir Technologies Inc.",
+    "symbol": "PLTR",
+    "isin": "US69608A1088"
+   },
+   "initialised": true,
+   "supply": "260",
+   "extensions": [
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata"
+   ],
+   "mintAuthority": "4DVPr9BBJd4Qoe48p7dA9LdBLbLRmYuMV6PSnqU5QKyK",
+   "freezeAuthority": "4DVPr9BBJd4Qoe48p7dA9LdBLbLRmYuMV6PSnqU5QKyK",
+   "permanentDelegate": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "pauseAuthority": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:09:31.020Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    },
+    {
+     "at": "2026-12-14T14:49:31.024Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-08T18:59:41.000Z",
+    "tokens": "0.5012159999999999",
+    "paid": "92",
+    "currency": "USDC",
+    "signature": "5rmcPN3afJnkQSjWm2TdxtnDnSLmMw7yhwd19hjoPcdSwrywibc14Xvg16Jb87WLy8tdVSTtks32FeEB95BetLHx"
+   }
+  },
+  {
+   "productId": "microstrategy-xstocks-mstrx",
+   "issuer": "xStocks",
+   "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+   "coingeckoTokenId": "microstrategy-xstock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "891074.93145469",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+   "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+   "pauseAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:09:38.695Z",
+     "outPer100Usdc": "1.6529762",
+     "roundTripCostPct": 0.4567
+    },
+    {
+     "at": "2026-12-14T14:49:38.743Z",
+     "outPer100Usdc": "1.61106446",
+     "roundTripCostPct": 0.4662
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:52:04.000Z",
+    "tokens": "0.7889840699999695",
+    "paid": "48.65173399995547",
+    "currency": "USDC",
+    "signature": "4tXxCfWVbUFTehUweMCpQP9y6KLEZdXtWZRgVLatfxoBQdxUVLa15Y6kjUzcvSzFKx5g1krowp4o7nV6gwazdgjs"
+   }
+  },
+  {
+   "productId": "microstrategy-ondo-mstron",
+   "issuer": "Ondo",
+   "mint": "FSz4ouiqXpHuGPcpacZfTzbMjScoj5FfzHkiyu2ondo",
+   "coingeckoTokenId": "microstrategy-ondo-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "1931.614020411",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+   "permanentDelegate": null,
+   "pauseAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:09:48.612Z",
+     "outPer100Usdc": "1.654431821",
+     "roundTripCostPct": 0.5229
+    },
+    {
+     "at": "2026-12-14T14:49:48.909Z",
+     "outPer100Usdc": "1.615299801",
+     "roundTripCostPct": 0.338
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-13T19:58:40.000Z",
+    "tokens": "0.29464079100000007",
+    "paid": "18.499999999999996",
+    "currency": "USDC",
+    "signature": "5sgyqKeTMDrToTQ6PxwQSDmckgph8icy9PRvbpy8c9EA1QUU15m93GFKbnaqALtSBaqAAgFHPLPcKbSQqCxJuXLu"
+   }
+  },
+  {
+   "productId": "microstrategy-backpack-mstr",
+   "issuer": "Backpack",
+   "mint": "MSTRdWXMeZxdE8osAQy3fA4rvTY5rgummDSMEx6U7Nz",
+   "coingeckoTokenId": "strategy-backpack-securities",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "7325.961627",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "BQ27XhAatVvhHqMCKbfDXaq1Yj7UxDpJm1gDhn8kon2N",
+   "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "permanentDelegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "pauseAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:09:58.477Z",
+     "outPer100Usdc": "1.654067",
+     "roundTripCostPct": 0.601
+    },
+    {
+     "at": "2026-12-14T14:49:58.936Z",
+     "outPer100Usdc": "1.610741",
+     "roundTripCostPct": 0.6629
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:51:51.000Z",
+    "tokens": "0.01281699999981356",
+    "paid": "0.785863000000063",
+    "currency": "USDC",
+    "signature": "5yeYady6hFSiUHWGf4QJoBJgzPy9p5abUuntBHTCZH7a7YR1yqa1i2CBi4N2qiH6nteNZs8QqtX8Qrpz63i3VA3w"
+   }
+  },
+  {
+   "productId": "tesla-xstocks-tslax",
+   "issuer": "xStocks",
+   "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+   "coingeckoTokenId": "tesla-xstock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "229632.57181578",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+   "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+   "pauseAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:10:08.505Z",
+     "outPer100Usdc": "0.28108903",
+     "roundTripCostPct": 0.1838
+    },
+    {
+     "at": "2026-12-14T14:50:09.127Z",
+     "outPer100Usdc": "0.27068399",
+     "roundTripCostPct": 0.2201
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:52:12.000Z",
+    "tokens": "0.021457089999998402",
+    "paid": "7.912941000000501",
+    "currency": "USDC",
+    "signature": "2VT3dZ31hD7J1obgi6NNqKxiZeuqmUfCZGBA579pA4whbpYCB6ywLRjEmJinkyXzEVzEDXX6rpRQqaaXpFh9jfan"
+   }
+  },
+  {
+   "productId": "tesla-ondo-tslaon",
+   "issuer": "Ondo",
+   "mint": "KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo",
+   "coingeckoTokenId": "tesla-ondo-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "1291.754113383",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+   "permanentDelegate": null,
+   "pauseAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:10:18.484Z",
+     "outPer100Usdc": "0.280950038",
+     "roundTripCostPct": 0.3347
+    },
+    {
+     "at": "2026-12-14T14:50:19.204Z",
+     "outPer100Usdc": "0.270448126",
+     "roundTripCostPct": 0.2217
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:44:25.000Z",
+    "tokens": "0.543988978",
+    "paid": "199.197485",
+    "currency": "USDC",
+    "signature": "4V92VQPBpbjbPLPBc9WJTwwWEqVLXtMXeRNyrupYQqi6MDB1y9EBUutbDSbFX6vUJ5DyVbCMLM4zekEWym1ceFmb"
+   }
+  },
+  {
+   "productId": "tesla-backpack-tsla",
+   "issuer": "Backpack",
+   "mint": "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S",
+   "coingeckoTokenId": "tesla-backpack-securities",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "3135.004596",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "4HAAPwMQuawnhU2dDRQD9UXLKBEebd4riv5ATUZUcRTa",
+   "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "permanentDelegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "pauseAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:10:28.354Z",
+     "outPer100Usdc": "0.281085",
+     "roundTripCostPct": 0.2409
+    },
+    {
+     "at": "2026-12-14T14:50:29.433Z",
+     "outPer100Usdc": "0.270572",
+     "roundTripCostPct": 0.1899
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:51:00.000Z",
+    "tokens": "0.8498460000000136",
+    "paid": "313.503034999987",
+    "currency": "USDC",
+    "signature": "xoqdYwNU2f7wd6njidKq3bixcPUGiHCMN9rssZJGstqdmsv8Z31ZMgVUZo5gsY42ZfC8nxKfZvCCg7KaeaR6H5s"
+   }
+  },
+  {
+   "productId": "tesla-securitize-tsla",
+   "issuer": "Securitize",
+   "mint": "HMgreFGFGZswE8L2zF2hNeWaSunwFAV93gWiTB9tjFUv",
+   "coingeckoTokenId": "tesla-securitize-tokenized-stock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "issuerMintEvidence": {
+    "url": "https://stocks.securitize.io/",
+    "checkedAt": "2026-12-14T18:26:32Z",
+    "network": "solana",
+    "name": "Tesla, Inc.",
+    "symbol": "TSLA",
+    "isin": "US88160R1014"
+   },
+   "initialised": true,
+   "supply": "133",
+   "extensions": [
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata"
+   ],
+   "mintAuthority": "8oeRLexjxYP8KBWTdT3gNrCDnDeguNXVSCTN5eDVRkBh",
+   "freezeAuthority": "8oeRLexjxYP8KBWTdT3gNrCDnDeguNXVSCTN5eDVRkBh",
+   "permanentDelegate": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "pauseAuthority": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:10:38.177Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    },
+    {
+     "at": "2026-12-14T14:50:39.288Z",
+     "outPer100Usdc": null,
+     "roundTripCostPct": null
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-07T16:18:07.000Z",
+    "tokens": "0.053677",
+    "paid": "19.726409999999998",
+    "currency": "USDC",
+    "signature": "61mGAVHygeWc35hCLW54Cgf6YVkscPKEmTGvGAqHEz9xJaCBDdeomD7wsL3etDhEQsPnPFFuVdyAtohkZwRNeAAa"
+   }
+  },
+  {
+   "productId": "invesco-qqq-etf-xstocks-qqqx",
+   "issuer": "xStocks",
+   "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+   "coingeckoTokenId": "nasdaq-xstock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "84359.25908466",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+   "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+   "pauseAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:10:45.783Z",
+     "outPer100Usdc": "0.15495609",
+     "roundTripCostPct": 0.3167
+    },
+    {
+     "at": "2026-12-14T14:50:46.964Z",
+     "outPer100Usdc": "0.15323059",
+     "roundTripCostPct": 0.2869
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:51:48.000Z",
+    "tokens": "0.00876873999999983",
+    "paid": "0.09925831399999652",
+    "currency": "SOL",
+    "signature": "2BcCJxmCzXNopPDXsLtDuBKGhFUZHocEBTXBQyRtw5hRXt9vPCsYTiStGhDyUei15fQSmGkJKdhNGZd623s2y5wf"
+   }
+  },
+  {
+   "productId": "invesco-qqq-etf-ondo-qqqon",
+   "issuer": "Ondo",
+   "mint": "HrYNm6jTQ71LoFphjVKBTdAE4uja7WsmLG8VxB8ondo",
+   "coingeckoTokenId": "invesco-qqq-etf-ondo-tokenized-etf",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "3309.789296287",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+   "permanentDelegate": null,
+   "pauseAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:10:55.641Z",
+     "outPer100Usdc": "0.154828765",
+     "roundTripCostPct": 0.3056
+    },
+    {
+     "at": "2026-12-14T14:50:56.851Z",
+     "outPer100Usdc": "0.153125228",
+     "roundTripCostPct": 0.2919
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T09:29:47.000Z",
+    "tokens": "0.009381954",
+    "paid": "6.068448",
+    "currency": "USDC",
+    "signature": "2tKBTJ6PFC8rm6AjvZFcTi67qJZTGs8iENXBNSM5dBj3baF86yNufAbPn28sWvrU9capw1bkPUUixcMUNHkwL26F"
+   }
+  },
+  {
+   "productId": "invesco-qqq-etf-backpack-qqq",
+   "issuer": "Backpack",
+   "mint": "QQQvDYxG7g11Rr4rnaJqDddmP9ocH74YhE3mDaG37R9",
+   "coingeckoTokenId": "invesco-qqq-trust-backpack-securities",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "1120.367768",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "6J33TC7swgokPKkYUYt43vrGVCGuMWh1TR97Z2XwCCM3",
+   "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "permanentDelegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "pauseAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:11:05.479Z",
+     "outPer100Usdc": "0.155308",
+     "roundTripCostPct": 0.3371
+    },
+    {
+     "at": "2026-12-14T14:51:06.873Z",
+     "outPer100Usdc": "0.153593",
+     "roundTripCostPct": 0.3742
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:48:43.000Z",
+    "tokens": "0.12049299999999619",
+    "paid": "78.3827900000033",
+    "currency": "USDC",
+    "signature": "51TFMD2RrdpSeB4GcFoyMfusyaCXnA6FvGopKeRKfxqQC2HAEBrRP7hRLnkHjSd7nTLYrz6Eyzu2tWAAVnpDwx32"
+   }
+  },
+  {
+   "productId": "spdr-gold-shares-xstocks-gldx",
+   "issuer": "xStocks",
+   "mint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+   "coingeckoTokenId": "gold-xstock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "116264.93324499",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+   "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+   "pauseAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:11:15.545Z",
+     "outPer100Usdc": "0.29411661",
+     "roundTripCostPct": 0.2874
+    },
+    {
+     "at": "2026-12-14T14:51:16.832Z",
+     "outPer100Usdc": "0.29529743",
+     "roundTripCostPct": 0.2434
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:51:49.000Z",
+    "tokens": "1.18331362",
+    "paid": "400",
+    "currency": "USDC",
+    "signature": "3NKJAP3qo6eBDrBFL7goCErV32gMSYt7H7jLBouy94ckUYCLpmBiBMA7oRQ5etwu7G8KhSDQiM5GEkZnzXzf1pLX"
+   }
+  },
+  {
+   "productId": "spdr-gold-shares-ondo-gldon",
+   "issuer": "Ondo",
+   "mint": "hWfiw4mcxT8rnNFkk6fsCQSxoxgZ9yVhB6tyeVcondo",
+   "coingeckoTokenId": "spdr-gold-shares-ondo-tokenized",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "54.610713205",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+   "permanentDelegate": null,
+   "pauseAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:11:25.607Z",
+     "outPer100Usdc": "0.294283788",
+     "roundTripCostPct": 0.3114
+    },
+    {
+     "at": "2026-12-14T14:51:26.955Z",
+     "outPer100Usdc": "0.295397035",
+     "roundTripCostPct": 0.3423
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:47:12.000Z",
+    "tokens": "0.0884771329999996",
+    "paid": "30",
+    "currency": "USDC",
+    "signature": "KyFaErzigya5y8LiDnwb5dUYhxYokeQEjZ8keemveLbeR1BmbeqS6fxicJxEPkcV5DrAtxqtBPdmr1Lz6bw7DzY"
+   }
+  },
+  {
+   "productId": "spdr-s-p-500-etf-trust-xstocks-spyx",
+   "issuer": "xStocks",
+   "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+   "coingeckoTokenId": "sp500-xstock",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "95230.24907786",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+   "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "permanentDelegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+   "pauseAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:11:35.842Z",
+     "outPer100Usdc": "0.14001129",
+     "roundTripCostPct": 0.2033
+    },
+    {
+     "at": "2026-12-14T14:51:37.166Z",
+     "outPer100Usdc": "0.13940653",
+     "roundTripCostPct": 0.2042
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:52:17.000Z",
+    "tokens": "0.005519579999997859",
+    "paid": "3.954929000003176",
+    "currency": "USDC",
+    "signature": "3uP2UKBYqUqLRCrU2g5g4hoXtmbKMt7MsnZETbRfHQgGzw3z3giTHeTcdYV6N1LapGGY5GrWKu8tb7Z56gsAQuTg"
+   }
+  },
+  {
+   "productId": "spdr-s-p-500-etf-trust-ondo-spyon",
+   "issuer": "Ondo",
+   "mint": "k18WJUULWheRkSpSquYGdNNmtuE2Vbw1hpuUi92ondo",
+   "coingeckoTokenId": "spdr-s-p-500-etf-ondo-tokenized-etf",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "2661.416056",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+   "permanentDelegate": null,
+   "pauseAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:11:45.836Z",
+     "outPer100Usdc": "0.139720821",
+     "roundTripCostPct": 0.3156
+    },
+    {
+     "at": "2026-12-14T14:51:47.625Z",
+     "outPer100Usdc": "0.139136195",
+     "roundTripCostPct": 0.3053
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T10:17:44.000Z",
+    "tokens": "0.015402183",
+    "paid": "11.03",
+    "currency": "USDC",
+    "signature": "3oPkCDxGhhT9ynCdnkVox384u1xiGoXvAHR5rG54SKrFuT1rcRfsikQuBQjgz41hXjWczYf57GHeRKwbGueWanEk"
+   }
+  },
+  {
+   "productId": "spdr-s-p-500-etf-trust-backpack-spy",
+   "issuer": "Backpack",
+   "mint": "SPYBo66VJPFjh1pXMb9Le53kDYWTK1zzYVDeVRWtsbi",
+   "coingeckoTokenId": "state-street-spdr-s-p-500-etf-trust-backpack-securities",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "492.974483",
+   "extensions": [
+    "confidentialTransferMint",
+    "defaultAccountState",
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "scaledUiAmountConfig",
+    "tokenMetadata",
+    "transferHook"
+   ],
+   "mintAuthority": "DRABw25HE4p2RQSG9QPEUGjRCfSR7NsnDgH7ZWhuruU5",
+   "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "permanentDelegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "pauseAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:11:55.911Z",
+     "outPer100Usdc": "0.140801",
+     "roundTripCostPct": 0.237
+    },
+    {
+     "at": "2026-12-14T14:51:57.757Z",
+     "outPer100Usdc": "0.140187",
+     "roundTripCostPct": 0.2372
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T12:22:27.000Z",
+    "tokens": "0.0028190000000000003",
+    "paid": "2.000099000000006",
+    "currency": "USDC",
+    "signature": "5ycfrTCV49xgzJmZYUhFMaxMHEhhstqneVoS7SVvzyQaXbERqbn3x9iA7TzU5Tbz6qhGw5AXHUxpCSJgewdwsw8g"
+   }
+  },
+  {
+   "productId": "gold-paxos-paxg",
+   "issuer": "Paxos Global",
+   "mint": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
+   "coingeckoTokenId": "pax-gold",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "4902.779267",
+   "extensions": [
+    "confidentialTransferFeeConfig",
+    "confidentialTransferMint",
+    "metadataPointer",
+    "mintCloseAuthority",
+    "permanentDelegate",
+    "tokenMetadata",
+    "transferFeeConfig",
+    "transferHook"
+   ],
+   "mintAuthority": "vrmi2ELTKnUYZnNMiv6nkZv5SKptA2uu9nFSYrehgj1",
+   "freezeAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+   "permanentDelegate": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+   "pauseAuthority": null,
+   "quotes": [
+    {
+     "at": "2026-12-14T14:12:05.927Z",
+     "outPer100Usdc": "0.027102",
+     "roundTripCostPct": 0.2417
+    },
+    {
+     "at": "2026-12-14T14:52:07.745Z",
+     "outPer100Usdc": "0.027222",
+     "roundTripCostPct": 0.2524
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:49:44.000Z",
+    "tokens": "0.204802",
+    "paid": "751.934386",
+    "currency": "USDC",
+    "signature": "3qmn72oX14GdddfFehtWwewqj2mpMEsopTtWPAdsH5ocwRwguWZ4QmfyPzcu9kc7zVdq4wGsdcmSdBBA3pbbPWsQ"
+   }
+  },
+  {
+   "productId": "gold-tether-xaut0",
+   "issuer": "Tether",
+   "mint": "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P",
+   "coingeckoTokenId": "tether-gold-tokens",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "2327.314189",
+   "extensions": [],
+   "mintAuthority": "9FJsE8HkoJgxbbydk2R1Gc3hUruNJWwXR6AKYZWWY7Sy",
+   "freezeAuthority": "9FJsE8HkoJgxbbydk2R1Gc3hUruNJWwXR6AKYZWWY7Sy",
+   "permanentDelegate": null,
+   "pauseAuthority": null,
+   "quotes": [
+    {
+     "at": "2026-12-14T14:12:16.187Z",
+     "outPer100Usdc": "0.027098",
+     "roundTripCostPct": 0.2357
+    },
+    {
+     "at": "2026-12-14T14:52:17.886Z",
+     "outPer100Usdc": "0.027188",
+     "roundTripCostPct": 0.2572
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:52:47.000Z",
+    "tokens": "0.007991000000000525",
+    "paid": "29.349908999996842",
+    "currency": "USDT",
+    "signature": "2xRTeVokUyCLC7PJKop1DGjMzesAJSzSDHdBdgQahQu66qEwFByReN1ke1qFnhgMShxa8brPAghmgcSJAJZM847n"
+   }
+  },
+  {
+   "productId": "gold-matrixdock-xaum",
+   "issuer": "Matrixdock",
+   "mint": "5aLhp9VnUEKcsdtkfsf2DUgpJfomx7GmYVny24dHUZoB",
+   "coingeckoTokenId": "matrixdock-gold",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": false,
+   "initialised": true,
+   "supply": "1575.245206297",
+   "extensions": [
+    "metadataPointer",
+    "pausableConfig",
+    "permanentDelegate",
+    "tokenMetadata",
+    "transferFeeConfig"
+   ],
+   "mintAuthority": "5aLhp9VnUEKcsdtkfsf2DUgpJfomx7GmYVny24dHUZoB",
+   "freezeAuthority": "5aLhp9VnUEKcsdtkfsf2DUgpJfomx7GmYVny24dHUZoB",
+   "permanentDelegate": "5aLhp9VnUEKcsdtkfsf2DUgpJfomx7GmYVny24dHUZoB",
+   "pauseAuthority": "5aLhp9VnUEKcsdtkfsf2DUgpJfomx7GmYVny24dHUZoB",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:12:26.451Z",
+     "outPer100Usdc": "0.026973778",
+     "roundTripCostPct": 0.5529
+    },
+    {
+     "at": "2026-12-14T14:52:27.972Z",
+     "outPer100Usdc": "0.026973778",
+     "roundTripCostPct": 0.5529
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T12:49:35.000Z",
+    "tokens": "0.05412699800000009",
+    "paid": "200",
+    "currency": "USDC",
+    "signature": "88UYkruB1DXgr1jHBuiVNx2qjXArp4GGgx5r6iHJfT6vo3RBxqfderss9akPuaSDYEuhgwubuoF35qhCo33xiro"
+   }
+  },
+  {
+   "productId": "gold-mks-pamp-dgld",
+   "issuer": "MKS PAMP",
+   "mint": "dg1dmo6NZNagkwB6EAfUeaco6CFXFLRhb1KCrsqXTVz",
+   "coingeckoTokenId": "gold-token-sa-dgld-tokenized-gold",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "812.343",
+   "extensions": [
+    "pausableConfig",
+    "permanentDelegate",
+    "transferFeeConfig"
+   ],
+   "mintAuthority": "6pxf2QMUHRSMyRnso6RyEMgSTkafjA6ptpxFVy3rWzVv",
+   "freezeAuthority": "43q5VC58Hr5GRGjWVDKKT51k1Sq1QxtyV9KNzJgxieSA",
+   "permanentDelegate": "9DmokD97i3bGzoaJsyW1x65krpLHpHVukfeftfrwrCFx",
+   "pauseAuthority": "9CyHHoZikyCRWBpwuU8hvNoCToySyQGSWyKzXssnmRKc",
+   "quotes": [
+    {
+     "at": "2026-12-14T14:12:39.194Z",
+     "outPer100Usdc": "0.025318597",
+     "roundTripCostPct": 6.5214
+    },
+    {
+     "at": "2026-12-14T14:52:38.014Z",
+     "outPer100Usdc": "0.025318597",
+     "roundTripCostPct": 6.9266
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T14:28:59.000Z",
+    "tokens": "0.007615354999984447",
+    "paid": "28.087242999812588",
+    "currency": "USDC",
+    "signature": "3LuJu37fNMztjGBwQ9GW8DhdMSkKaERDzxJuFKQBEkMakV5Vwb8Qj9fEg45vnMC9R9kFbWJpJhry5FXEKgeAUUC"
+   }
+  },
+  {
+   "productId": "gold-vnx-vnxau",
+   "issuer": "VNX",
+   "mint": "9TPL8droGJ7jThsq4momaoz6uhTcvX2SeMqipoPmNa8R",
+   "coingeckoTokenId": "vnx-gold",
+   "coingeckoIdentityMatched": true,
+   "issuerPublishesMint": true,
+   "initialised": true,
+   "supply": "9112.204916377",
+   "extensions": [],
+   "mintAuthority": "9GpoNWNZ8ZLEh8rKKQ358bngFWHmc6nKVcQ9SzCfvRmw",
+   "freezeAuthority": "9GpoNWNZ8ZLEh8rKKQ358bngFWHmc6nKVcQ9SzCfvRmw",
+   "permanentDelegate": null,
+   "pauseAuthority": null,
+   "quotes": [
+    {
+     "at": "2026-12-14T14:12:49.471Z",
+     "outPer100Usdc": "0.836550841",
+     "roundTripCostPct": 0.4743
+    },
+    {
+     "at": "2026-12-14T14:52:48.032Z",
+     "outPer100Usdc": "0.836619823",
+     "roundTripCostPct": 0.4661
+    }
+   ],
+   "lastPricedSwap": {
+    "at": "2026-12-14T12:02:37.000Z",
+    "tokens": "0.09680097500000784",
+    "paid": "11.548857000016142",
+    "currency": "USDC",
+    "signature": "3YkGifXMNQXjCAb5kGYdJ5iAD71DsZYhkpB5uceoj3bJXPM5Abc69cSvbUqSYyqrU9F7zAqVpyyL4TgvM8R8YDdn"
+   }
+  }
+ ]
+}
