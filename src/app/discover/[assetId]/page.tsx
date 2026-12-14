@@ -19,7 +19,8 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { assetId } = await props.params;
   const summary = getAssetSummary(assetId);
-  return { title: `${summary?.asset.name ?? "Asset"} | Discover | Gekko Studio` };
+  if (!summary) return { title: "Page not found | Gekko Studio" };
+  return { title: `${summary.asset.name} | Discover | Gekko Studio` };
 }
 
 export default async function AssetDetailPage(

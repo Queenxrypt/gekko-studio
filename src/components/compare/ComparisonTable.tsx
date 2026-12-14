@@ -43,8 +43,9 @@ export function ComparisonTable({
           Swipe sideways to see all {products.length} products →
         </p>
       ) : null}
+      {/* relative: keeps the absolutely positioned sr-only labels inside this scroller, so they cannot widen the page. */}
       <div
-        className="snap-x scroll-pl-[7rem] overflow-x-auto rounded-[var(--radius-card)] border border-line bg-line sm:scroll-pl-[12rem]"
+        className="relative snap-x scroll-pl-[7rem] overflow-x-auto rounded-[var(--radius-card)] border border-line bg-line sm:scroll-pl-[12rem]"
         role="region"
         aria-label={`Comparison of ${products.length} ${model.assetName} products`}
         tabIndex={0}

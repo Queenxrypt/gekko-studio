@@ -126,7 +126,7 @@ function Disconnected() {
       </p>
       <div className="grid gap-3 text-sm leading-relaxed">
         <p>
-          You will see SOL, USDC and the tokenised Apple products Gekko Studio can identify by their exact Solana mint, with
+          You will see SOL, USDC and any tokenised products in the Gekko Studio catalogue, identified by exact mint matches, with
           live CoinGecko token prices where they are available. Other tokens are listed by mint address only.
         </p>
         <p className="text-ink-muted">

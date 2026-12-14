@@ -133,7 +133,7 @@ Acceptance:
 - No fabricated data or invented score/ranking.
 - Unknown fields are visible.
 
-Status (December 9, 2026): completed (reviewed and approved; committed in c061bc1). Compare is per underlying asset, up to four products, with live CoinGecko identity, market data and trading venues (`/rwas/{id}/tickers`) for Apple, and curated data for other assets. Venue liquidity and spread are shown per market. Verified issuer terms, onchain mint status and Jupiter route status are not available yet and are shown as "Not checked". See `PRODUCT_SPEC.md` §6.3.
+Status (December 9, 2026): completed (reviewed and approved; committed in c061bc1). Compare is per underlying asset, up to four products, with live CoinGecko identity, market data and trading venues (`/rwas/{id}/tickers`) for every catalogue asset. Venue liquidity and spread are shown per market. Verified issuer terms, onchain mint status and Jupiter route status are not available yet and are shown as "Not checked". See `PRODUCT_SPEC.md` §6.3.
 
 ## 7. Milestone 5: Studio
 
@@ -183,7 +183,7 @@ Status (December 10, 2026): completed (reviewed and approved December 10, 2026; 
 
 ## 9. Milestone 7: Portfolio
 
-Status (December 10, 2026): implemented, pending review. Portfolio reads the connected wallet (read-only) through `SOLANA_RPC_URL`: SOL and every token account under both token programs, with held mints and the Clock read together for exact Token-2022 Scaled UI amounts. Holdings are identified by exact mint only (SOL, wrapped SOL, USDC and the four Apple products); other tokens are shown by mint, unvalued. Prices are CoinGecko (product tokens, SOL, USDC) marked live, stale or unavailable. A headline total appears only after a complete read with live prices for every recognised holding; otherwise a labelled priced-holdings estimate is shown. Allocation by asset, issuer and category from exact mappings. No cost basis, PnL or history. Tested with real captured RPC responses, an empty random address, the public System Program address and constructed UI-state responses; no personal wallet was read. See `PRODUCT_SPEC.md` §6.6.
+Status (December 10, 2026): implemented, pending review. Portfolio reads the connected wallet (read-only) through `SOLANA_RPC_URL`: SOL and every token account under both token programs, with held mints and the Clock read together for exact Token-2022 Scaled UI amounts. Holdings are identified by exact mint only (SOL, wrapped SOL, USDC and the catalogue products); other tokens are shown by mint, unvalued. Prices are CoinGecko (product tokens, SOL, USDC) marked live, stale or unavailable. A headline total appears only after a complete read with live prices for every recognised holding; otherwise a labelled priced-holdings estimate is shown. Allocation by asset, issuer and category from exact mappings. No cost basis, PnL or history. Tested with real captured RPC responses, an empty random address, the public System Program address and constructed UI-state responses; no personal wallet was read. See `PRODUCT_SPEC.md` §6.6.
 
 Tasks:
 - Display actual wallet holdings and values.

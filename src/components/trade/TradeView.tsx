@@ -3,6 +3,7 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import { CoinGeckoAttribution } from "@/components/attribution/CoinGeckoAttribution";
 import { CopyButton } from "@/components/asset/CopyButton";
+import { KeyTerms } from "@/components/education/KeyTerms";
 import { BUTTON, BUTTON_SOLID, CARD, LINK, SECTION_TITLE, Segmented } from "@/components/studio/ui";
 import { apiErrorMessage } from "@/lib/api-error";
 import type { ProductLiveContext } from "@/lib/catalogue/live-types";
@@ -24,6 +25,7 @@ import { OrderReview } from "./OrderReview";
 import { QuoteDetails } from "./QuoteDetails";
 import { TradeQuestions, type Answer } from "./TradeQuestions";
 import { WalletPanel } from "./WalletPanel";
+import { WhyBlocked } from "./WhyBlocked";
 
 type QuoteState =
   | { status: "idle" }
@@ -272,12 +274,13 @@ export function TradeView({
       : current?.status === "loading"
         ? { tone: "pending", text: "Checking…", detail: "Asking Jupiter for a live quote." }
         : { tone: "pending", text: "Not checked", detail: "Enter an amount to ask Jupiter for a quote." };
-  const preChecks = gate.checks.slice(0, 5);
-  const unresolvedPre = preChecks.filter((c) => c.outcome !== "pass");
-  const eligible: Answer =
-    unresolvedPre.length === 0
-      ? { tone: "yes", text: "Passed", detail: "Checks G1 to G5 passed." }
-      : { tone: "no", text: `No · ${unresolvedPre.length} of 5 not passed`, detail: `Not passed: ${unresolvedPre.map((c) => c.id).join(", ")}. Includes issuer terms and your eligibility (G4).` };
+  const eligible: Answer = gate.purchaseAllowed
+    ? { tone: "yes", text: "Passed", detail: "All six checks passed." }
+    : {
+        tone: "no",
+        text: `No · ${gate.blockers.length} of 6 not passed`,
+        detail: `Not passed: ${gate.blockers.map((c) => c.id).join(", ")}.${gate.blockers.some((c) => c.id === "G4") ? " Includes issuer terms and your eligibility (G4)." : ""}`,
+      };
   const executable: Answer = gate.purchaseAllowed
     ? owner
       ? { tone: "yes", text: "Ready for review", detail: "Get a fresh order, review it, then approve in your wallet." }
@@ -302,7 +305,7 @@ export function TradeView({
         </h2>
         <p className="mt-1 text-sm text-ink-muted">
           Issued by <span className="font-semibold text-ink">{product.issuer}</span> · tracks {asset.name} ({asset.identity}). This token is
-          not {asset.name} stock itself; what it entitles you to depends on the issuer’s terms.
+          not the underlying asset itself; what it entitles you to depends on the issuer’s terms.
         </p>
         <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-line bg-line text-sm sm:grid-cols-2">
           <div className="bg-ivory px-4 py-3 sm:col-span-2">
@@ -335,6 +338,10 @@ export function TradeView({
         </dl>
         <CoinGeckoAttribution className="mt-3" context="Product listing and identity check:" />
       </section>
+
+      <WhyBlocked gate={gate} />
+
+      <KeyTerms terms={["mint", "wallet", "liquidity", "swap", "slippage"]} />
 
       <section aria-labelledby="trade-questions-heading">
         <h2 id="trade-questions-heading" className={SECTION_TITLE}>

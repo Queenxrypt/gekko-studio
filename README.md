@@ -48,10 +48,17 @@ No database or authentication service is planned for the initial MVP. Studio dra
 Requirements: Node.js 24 LTS (`.nvmrc`: 24.20.0; `engines`: `^24.15.0`) and npm 12 (`packageManager`: `npm@12.0.2`).
 
 1. Clone this repository.
-2. Install dependencies from the committed lockfile: `npm install`
+2. Install the exact versions in the committed lockfile: `npm ci`
 3. Copy `.env.example` to `.env` (the project's local environment file, excluded from Git by `.gitignore`).
-4. Add your own provider keys locally. Never paste keys into issues, chat, source files or commits.
+4. Add your own values to `.env`. Never paste keys into issues, chat, source files or commits.
+   - `COINGECKO_API_KEY`: needed for live market data in Discover, Compare, Trade and Portfolio.
+   - `SOLANA_RPC_URL`: needed for Trade's onchain checks and for Portfolio. Use any Solana mainnet RPC endpoint that supports the methods under "Solana RPC configuration".
+   - `JUPITER_API_KEY`: optional. Quotes work without it at a lower rate limit.
+
+   Without a value, the app still starts and marks what it cannot read as unavailable.
 5. Start the development server: `npm run dev`, then open http://localhost:3000
+
+On Windows, `.gitattributes` keeps source files on LF line endings, which some tests rely on. No Git setting needs changing.
 
 Scripts:
 
@@ -226,7 +233,7 @@ Portfolio is a read-only view of what a connected Solana wallet holds right now.
 
 Holdings are identified by exact mint only. A token's own name or symbol is never used.
 - SOL, wrapped SOL and USDC, by their known mints. They are shown as "Not an RWA product".
-- Catalogue products whose mint matches exactly. Today that is the four tokenised Apple products. A product is priced only when CoinGecko's record for that mint matched.
+- Every catalogue product, by exact mint match. A product is priced only when CoinGecko's record for that mint matched.
 - Every other token is an "Unrecognised token", shown by its mint address and amount only, and never valued. The first 20 are listed, with a button to show the rest. Empty token accounts for unrecognised tokens are counted, not listed.
 
 ### Amounts, values and the total

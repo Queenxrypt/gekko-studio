@@ -32,8 +32,7 @@ export function AllocationPanel({ portfolio }: { portfolio: Portfolio }) {
         <Segmented label="Group holdings by" options={DIMENSIONS} value={dimension} onChange={setDimension} />
       </div>
       <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-ink-muted">
-        {intro} Grouped only by Gekko Studio’s verified mint mappings. Today only the four tokenised Apple products are
-        mapped.
+        {intro} Grouped only by exact mint matches with products in the Gekko Studio catalogue.
       </p>
       {rows.length > 0 ? (
         <ul className="mt-5 grid gap-4" data-testid="allocation">

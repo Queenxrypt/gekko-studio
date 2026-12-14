@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { CompareView } from "@/components/compare/CompareView";
 import { LiveCompare } from "@/components/compare/LiveCompare";
+import { KeyTerms } from "@/components/education/KeyTerms";
 import { PageFrame } from "@/components/shell/PageFrame";
 import { getAllProducts, getProductsForAsset, getUnderlyingAssets } from "@/lib/catalogue";
 import { buildComparison, compareAssetOptions, type CompareAssetOption } from "@/lib/compare/model";
@@ -31,6 +32,7 @@ export default function ComparePage(props: PageProps<"/compare">) {
           </p>
         </div>
       </header>
+      <KeyTerms className="mt-5" terms={["issuer", "mint", "liquidity", "market-cap"]} />
 
       <Suspense fallback={<CompareView options={options} activeAssetId={null} model={null} />}>
         <CompareForAsset options={options} searchParams={props.searchParams} />

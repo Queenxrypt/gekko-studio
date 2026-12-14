@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
+import { CoinGeckoAttribution } from "@/components/attribution/CoinGeckoAttribution";
 import {
   CATEGORY_FILTERS,
   countByCategory,
@@ -111,13 +112,16 @@ export function DiscoverExplorer({
         })}
       </div>
 
-      <p role="status" aria-live="polite" className="mt-4 text-sm text-ink-muted">
-        {results.length === 1
-          ? "Showing 1 asset"
-          : `Showing ${results.length} assets`}
-        {category !== "all" ? ` in ${activeLabel}` : ""}
-        {query.trim() ? ` matching “${query.trim()}”` : ""}.
-      </p>
+      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <p role="status" aria-live="polite" className="text-sm text-ink-muted">
+          {results.length === 1
+            ? "Showing 1 asset"
+            : `Showing ${results.length} assets`}
+          {category !== "all" ? ` in ${activeLabel}` : ""}
+          {query.trim() ? ` matching “${query.trim()}”` : ""}.
+        </p>
+        <CoinGeckoAttribution context="Listing checks on these cards." />
+      </div>
 
       {results.length > 0 ? (
         <ul className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 2xl:grid-cols-4">

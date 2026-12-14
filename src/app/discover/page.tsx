@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { DiscoverExplorer } from "@/components/discover/DiscoverExplorer";
 import { LiveDiscoverExplorer } from "@/components/discover/LiveDiscoverExplorer";
 import { DiscoverHero } from "@/components/discover/DiscoverHero";
+import { KeyTerms } from "@/components/education/KeyTerms";
 import { PageFrame } from "@/components/shell/PageFrame";
 import { getAssetSummaries } from "@/lib/catalogue";
 
@@ -13,6 +14,10 @@ export default function DiscoverPage() {
   return (
     <PageFrame>
       <DiscoverHero />
+      <KeyTerms
+        className="mt-5"
+        terms={["tokenised-product", "issuer", "wallet", "network", "mint", "liquidity", "market-cap", "swap", "slippage"]}
+      />
       <Suspense fallback={<DiscoverExplorer summaries={summaries} />}>
         <LiveDiscoverExplorer summaries={summaries} />
       </Suspense>

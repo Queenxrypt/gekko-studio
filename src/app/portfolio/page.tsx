@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { KeyTerms } from "@/components/education/KeyTerms";
 import { PageFrame } from "@/components/shell/PageFrame";
 import { PortfolioView } from "@/components/portfolio/PortfolioView";
 import { getSection } from "@/lib/sections";
@@ -26,6 +27,7 @@ export default function PortfolioPage() {
           </p>
         </div>
       </header>
+      <KeyTerms className="mt-5" terms={["wallet", "network", "mint", "tokenised-product"]} />
       <PortfolioView />
     </PageFrame>
   );
