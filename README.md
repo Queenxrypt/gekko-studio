@@ -35,7 +35,7 @@ Installed and verified (M0a scaffold):
 Implemented:
 - CoinGecko Analyst API, accessed server-side only (see "How Coingecko API is used").
 - Solana onchain reads through a server-side RPC endpoint (`SOLANA_RPC_URL`) and Wallet Standard wallet connection (see "How Solana is used").
-- Jupiter Swap API V2 live quotes, and an order, signing and execution flow behind the purchase checks (see "Trade"). No product currently passes the checks, so no swap has been executed.
+- Jupiter Swap API V2 live quotes, and an order, signing and execution flow behind the purchase checks (see "Trade"). Buying is switched off, so no swap has been executed.
 - Source control with Git, hosted on GitHub.
 
 Planned, not yet implemented:
@@ -81,6 +81,7 @@ The project uses these variable names as applicable. `.env.example` must contain
 |---|---|---|
 | `COINGECKO_API_KEY` | Server only | CoinGecko hackathon Analyst API key |
 | `SOLANA_RPC_URL` | Server only | HTTPS Solana mainnet RPC endpoint for Trade's onchain reads (token state, wallet balances, confirmation) and Portfolio's wallet holdings. See "Solana RPC configuration" below. No provider has been selected yet, and `.env.example` leaves it empty. |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Server only | Optional. Redis database (Upstash-compatible REST) that records issued purchase orders. `KV_REST_API_URL` and `KV_REST_API_TOKEN` also work. None is set up yet. Without it, purchase orders are refused; everything else works. |
 | `JUPITER_API_KEY` | Server only, optional | Jupiter API key from the [Jupiter developer portal](https://developers.jup.ag/portal), sent as the `x-api-key` header from a server route. Jupiter documents keyless quotes at a lower rate limit. |
 
 Never use `COINGECKO_DEMO_API_KEY`. Never put CoinGecko, RPC or Jupiter keys in `NEXT_PUBLIC_*` variables or browser code. Do not commit `.env` or real credentials. `.gitignore` excludes `.env` and all `.env.*` files except `.env.example`.
@@ -96,16 +97,17 @@ The endpoint must support these JSON-RPC methods:
 | `getMultipleAccounts` (`jsonParsed`, `confirmed`) | The product mint and the Solana Clock sysvar in one call: token program, decimals, authorities, Token-2022 extensions and the active Scaled UI Amount multiplier (purchase checks G1-G3). Portfolio reads the wallet's held mints the same way, up to 99 mints plus the Clock per call |
 | `getBalance` | The connected wallet's SOL balance (Trade and Portfolio) |
 | `getTokenAccountsByOwner` (`jsonParsed`) | The wallet's USDC and product balances, and whether its product token account exists or is frozen (G3). Portfolio reads all of the wallet's token accounts, once per token program |
+| `simulateTransaction`, `getMultipleAccounts` (`base64`) | The transaction check: a read-only test run of an order before it is offered and before it is sent. Not reached while buying is switched off |
 | `getSignatureStatuses` | The independent confirmation check after a swap is submitted |
 
 When it is missing, empty or not `https://`, the app treats it as not configured:
 - Quotes, Discover, Compare and Studio still work.
 - Trade shows "Solana network access is not configured on this server" in place of token state and wallet balances.
-- G1, G2 and G3 stay unresolved, so purchase stays blocked.
+- G1, G2 and G3 cannot be confirmed, so nothing could be bought.
 - Amounts are not checked against a wallet balance, and an order cannot be requested.
 - Portfolio shows the same message and no balances, because an unread balance is not a zero balance.
 
-When the provider cannot be reached, times out, rate-limits (HTTP 429) or returns an error or malformed data, Trade shows a matching plain-language message, and the checks that depend on it stay unresolved. Purchase stays blocked.
+When the provider cannot be reached, times out, rate-limits (HTTP 429) or returns an error or malformed data, Trade shows a matching plain-language message, and the checks that depend on it stay unconfirmed.
 
 Setting `SOLANA_RPC_URL` enables live token state, Trade wallet balances and Portfolio holdings. It does not make any product purchasable, because the other checks still apply (see "Trade").
 
@@ -118,7 +120,7 @@ Studio is a planning workspace. It runs entirely in the browser from the curated
 - **Allocations:** a slider and a percentage field per product. "Keep 100%" (the default) moves the other shares in proportion when one changes; "Edit separately" changes only the edited share, caps it at what is left of 100% and shows the rest as unallocated. Switching back to "Keep 100%" when the total is not 100% asks before scaling. A new plan starts with an equal split; products added later start at 0%.
 - **Concentration:** an interactive breakdown of the active scenario by product, underlying asset, issuer or category, using only catalogue fields.
 - **Scenarios:** Scenario A and Scenario B, each with its own products and shares, compared side by side by product, asset, issuer or category. The change column is B minus A in percentage points.
-- **Purchase preview:** the planned dollar amount for each product, labelled as a planning preview. Every product shows "Purchase blocked · checks not run" and a "View in Trade" link to that single product; there is no buy button or wallet request, and token quantities are not estimated.
+- **Purchase preview:** the planned dollar amount for each product, labelled as a planning preview. Each product has a "View in Trade" link to that single product; there is no buy button or wallet request, and token quantities are not estimated.
 - **Exact maths:** shares are integer basis points and amounts integer cents (`BigInt`), split by largest remainder, so product amounts plus the unallocated part always equal the portfolio value to the cent (`src/lib/studio/`).
 - **Storage:** saved in this browser's `localStorage` only. Not synced across devices, and lost if site data is cleared.
 
@@ -128,75 +130,69 @@ Studio is a planning workspace. It runs entirely in the browser from the curated
 
 Trade shows one product at a time. Discover, Compare and the Studio purchase preview each link to a single product here.
 
-- **Product:** the issuer, the underlying asset the product tracks (the token is not the asset itself), the Solana mint, token program and decimals, and the active Scaled UI Amount multiplier. These come from one `getMultipleAccounts` call that reads the mint and the Solana Clock together.
-- **Four separate questions:** is it listed (CoinGecko), is there a route (Jupiter), have the purchase checks passed, and can a swap be executed. Each is answered on its own: a "yes" to one says nothing about the others.
+- **Product:** the issuer, the underlying asset it tracks, what the token gives you, who can buy it and what the issuer can do. The mint address and token settings are in a collapsed "Token details" section.
+- **One message about buying.** It says what kind of reason applies:
+  - the product itself, such as "Only issuer-approved wallets can hold this product.";
+  - your eligibility, such as "The issuer doesn't offer this product in your region.";
+  - something temporary, such as "No price is available right now. Try again shortly.";
+  - this one order, such as a price that has expired;
+  - Gekko Studio's own limit: "Buying isn't available in Gekko yet."
 - **Amount and live quote:**
   - You pay with USDC or SOL.
   - Amounts are validated as typed: empty, zero, negative, malformed, too many decimals, too large, or above a wallet balance read from the network.
   - Quotes come from Jupiter `GET /swap/v2/order` **without a wallet address**, so they never contain a transaction.
   - Raw amounts are converted exactly with `BigInt`, and product amounts apply the active multiplier. Price impact, fees, route and router come from Jupiter's response.
-  - Quotes refresh every 20 seconds while the page is visible and are labelled expired after 30 seconds. When Jupiter refuses a pair (for example "Only USDC is available for swapping with Ondo tokens"), its reason is shown.
-- **Wallet:** Wallet Standard, implemented directly with no wallet-adapter dependency. The app connects only when you press the button, and only your public address is shared. It handles no wallet found, a declined connection, the wrong network and disconnecting. Balances (SOL, USDC and the product) are read through the server.
+  - Quotes refresh every 20 seconds while the page is visible and expire after 30 seconds, or earlier if the market maker says so. When Jupiter refuses a pair, its reason is shown.
+- **Wallet:** Wallet Standard, implemented directly with no wallet-adapter dependency. The app connects only when you press the button, and only your public address is shared. Balances (SOL, USDC and the product) are read through the server.
 
-### A quote is not permission to buy
+### Buying is switched off
 
-A quote shows that Jupiter can route a swap of this size right now. It does not show:
-- that you are eligible to hold the product;
-- that the issuer allows the purchase;
-- that the token behaves safely;
-- that a swap will be executed or succeed.
+**Nobody can buy through Gekko Studio today, and no swap has been executed.** The release switch in `src/lib/trade/policy.ts` is off and its product list is empty. While it is off, the server refuses every order and execute request before it contacts Jupiter or Solana. What has to happen first is in [`docs/purchase-readiness.md`](./docs/purchase-readiness.md).
 
-Only the six purchase checks decide whether a product can be bought, and the server enforces them again before it returns any transaction.
+A quote shows that Jupiter can route a swap of this size right now. It does not show that you may hold the product, that the issuer allows the purchase, or that a swap will succeed.
 
 ### The six purchase checks (G1-G6)
 
-Each check shows **Passed**, **Failed** or **Unresolved**, with its reason and what was checked. Purchase is allowed only when all six pass: anything unresolved or failed blocks it.
+Trade lists them under "What we check before a purchase", each marked Passed, Not passed or Not confirmed, with the reason. A purchase needs all six to pass **and** the product to be on the release list.
 
-What counts as approved is set in one place, the purchase policy in `src/lib/trade/gate.ts`. The shipped policy approves nothing: no reviewed mappings, no accepted issuer controls, no verified eligibility, and no market-quality or price-impact limits. **As a result, every product in the current catalogue is blocked from purchase**, and no swap has been executed through Gekko Studio. That is the intended result of these checks, not a fault.
-
-| Check | What it checks | Outcome today |
+| Check | What it checks | What stops it |
 |---|---|---|
-| **G1 Mint identity** | The curated mint matches CoinGecko's data for this product and issuer, the mint exists onchain, and the mapping has been reviewed and approved. | Fails if CoinGecko's data does not match. Otherwise unresolved, because no mapping is approved yet. |
-| **G2 Token behaviour** | The token program, mint and freeze authorities, and Token-2022 extensions, read onchain. | Unresolved for every product, because each has issuer controls that need review (see below). Fails if a mint is not initialised, transfers are paused, new accounts start frozen, or the token cannot be transferred. |
-| **G3 Live token state** | The token state is less than 60 seconds old, the mint is initialised, transfers are not paused, and the Solana clock is not within 30 minutes before or after a scheduled multiplier change. It also checks your own token account: it must not be frozen, and a new one must not start frozen. | Needs a connected wallet and `SOLANA_RPC_URL`. Otherwise unresolved. |
-| **G4 Issuer terms and your eligibility** | Whether the issuer's current terms and your eligibility to buy have been verified from authoritative sources. | Always unresolved. Gekko Studio cannot verify an individual's eligibility, and a checkbox or a quote would not establish it. |
-| **G5 Market quality** | CoinGecko's 24h trading volume against an approved minimum. | Unresolved, because no threshold has been approved. |
-| **G6 Live order quality** | The quote is current. It is for exactly the requested tokens and amount. It returns a positive amount, with a minimum no larger than the expected output. It has a route, and a usable price impact within an approved limit. | Unresolved because no price-impact limit is approved. Fails on a malformed quote, such as a reported price impact of −100%. |
+| **G1 Right token** | The issuer publishes the address, CoinGecko lists the same one, and it exists on Solana. | Any disagreement, anything that cannot be read, or a product outside the confirmed catalogue. |
+| **G2 What the issuer can do** | Every power over the token is understood and shown to the buyer. Having a power is not a reason to refuse. | Tokens that cannot be moved, unknown extensions, an active transfer hook, a new power, or a recorded power that moved to another address. |
+| **G3 Token and wallet status** | The token was read in the last 60 seconds and is not paused, and your token account can be used. | A pause, a frozen account, wallets that need issuer approval, or a multiplier change within 30 minutes. |
+| **G4 Issuer terms and who can buy** | A person has verified the issuer's terms, and a provider has confirmed the checks that product needs. | Not confirmed for every product today: no terms are verified and no provider is connected. A tick box, a location or a quote never establishes eligibility. |
+| **G5 Market price** | This order's price per token is close to CoinGecko's price for the same token. | No current price, or more than 5% away. More than 2% worse is a warning. Solana pool figures are context, with no minimum. |
+| **G6 This order** | The order is fresh and exact, and price impact, slippage, fees and total cost are within limits. | Anything missing, expired, mismatched or over a limit. |
 
-Live examples: Securitize AAPL fails G2 and G3 because new token accounts start frozen. Its G6 has been seen both failing (Jupiter reported a −100% price impact) and unresolved (Jupiter returned no quote).
+The numeric limits are proposed and not yet approved.
 
-### Conservative token-behaviour rules (G2)
+### The transaction check
 
-Some issuer controls can affect a holder's tokens after purchase. Gekko Studio treats each of these as needing an explicit, recorded review before purchase. Until that review is approved in the purchase policy, G2 stays unresolved and purchase is blocked:
-- **Freeze authority:** the issuer can freeze individual token accounts.
-- **Permanent delegate:** a delegate can move or burn tokens from any holder's account.
-- **Pausable:** the issuer can pause all transfers.
-- **Active transfer hook:** every transfer also runs a separate program.
-- **Any unrecognised Token-2022 extension.**
+Before an order is offered, and again before it is sent, the server reads the exact transaction (`src/lib/trade/verifier.server.ts`). It refuses unknown instructions, then runs the transaction through Solana's read-only `simulateTransaction` and compares the wallet before and after. The buyer must receive at least the minimum in their own account, pay no more than agreed, lose nothing else and give nobody new control. If the check cannot run, no order is offered.
 
-No such control has been approved. Informational findings (the token program, a mint authority, the Scaled UI Amount multiplier, metadata, confidential-transfer configuration, an inactive transfer hook) are shown but do not block.
+On December 14, 2026 it accepted nine unsigned live orders for eight products and refused all nine when the expected wallet was changed. Nothing was signed or sent.
 
 ### From order to confirmation
 
-The full flow is built behind the checks. Because no product passes them, it has been tested only with unit tests and a test-only mock wallet, never with a real wallet or a live swap.
+The full flow is built but switched off. It has been tested with unit tests and a test-only mock wallet, never with a real wallet or a live swap.
 
-1. **Fresh order.** After all checks pass, you request an order for your wallet. The server re-reads the token state and your wallet, re-runs G1-G5 and returns 403 if any does not pass. It then asks Jupiter for an order with your address as the taker, and returns the transaction only if G6 passes on that exact order.
+1. **Fresh order.** After all checks pass, you request an order for your wallet. The server re-reads the token state and your wallet, re-runs G1-G4 and returns 403 if any does not pass. It then asks Jupiter for an order with your address as the taker, and returns the transaction only if G5, G6 and the transaction check pass on that exact order. The order is recorded in a store shared by every server instance (`UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`). Without that store, orders are refused. There is no in-memory fallback.
 2. **Review.** Every line is shown before anything is signed:
    - you pay, you receive about, and you receive at least;
    - price impact, the Jupiter fee and Solana network fees;
    - the route, the product mint and your wallet address;
-   - a warning that Solana transactions cannot be reversed, and a 30-second countdown.
+   - the issuer's powers and any cost warnings, taken from the server's checks of this exact order, with a box you must tick before approving (it records that you read them, not that you are eligible);
+   - a warning that Solana transactions cannot be reversed, and a countdown.
 
    Changing the amount, the input token or the product discards the order.
 3. **Approval-time validation.** Pressing "Approve and sign in wallet" re-checks, at that moment, before any signing request:
    - the order has not expired;
    - the product, input token and amount are still the ones the order was made for;
-   - G1-G5 still pass;
-   - the order is still for exactly the requested tokens and amount.
+   - all six checks still pass, on that exact order.
 
    Then, just before the wallet is asked, the order's input token, output token and amount are compared with your request again. If anything differs, nothing is signed.
 4. **Wallet approval.** Your wallet shows its own signing request. Gekko Studio waits ("Waiting for your wallet") and never signs for you. If you decline, nothing is sent.
-5. **Execution.** The signed transaction goes to the server's `/api/trade/execute`. The server accepts only an order it issued, for the same product, once, and within 30 seconds of issuing it. It re-runs G1-G5, then submits through Jupiter `POST /swap/v2/execute`. Repeated clicks and repeated submissions of the same order are refused.
+5. **Execution.** The signed transaction goes to the server's `/api/trade/execute`. The server accepts only an order it issued, for the same product, within 30 seconds of issuing it. The signed transaction must be byte for byte the one it issued, with a valid signature by your wallet. If a wallet changes the transaction, nothing is sent. The server re-runs all six checks and the transaction check, takes a one-time claim in the shared store, then submits through Jupiter `POST /swap/v2/execute`. An order can be submitted once, across all server instances.
 6. **Independent confirmation.** Jupiter's success report is not treated as final. Gekko Studio checks the signature itself with `getSignatureStatuses`, every 2 seconds for up to about 30 seconds. It shows "Confirmed on Solana" only when the network reports the transaction confirmed or finalised. The signature and a Solana Explorer link are shown when available.
 
 The interface distinguishes every outcome:
@@ -255,7 +251,7 @@ No cost basis, profit or loss, returns or transaction history. The 24-hour chang
 
 ## How Coingecko API is used
 
-CoinGecko is the live data source for tokenised products in Discover, Compare, Trade and Portfolio. All 17 underlying assets in the catalogue (13 stocks, 3 ETFs and gold) and their 59 Solana products are connected to it. The list of products itself is curated from recorded research (`docs/research/`), and each live load checks it against CoinGecko. When live data cannot be loaded, pages show the last good result marked stale, or the curated data with the reason.
+CoinGecko is the live data source for tokenised products in Discover, Compare, Trade and Portfolio. All 17 underlying assets in the catalogue (13 stocks, 3 ETFs and gold) and their Solana products are connected to it. 46 products are listed. 13 more stay on record but are not listed: 2 still being researched, 9 that only issuer-approved wallets can hold and 2 dormant (`src/lib/catalogue/status.ts`). The list is curated from recorded research (`docs/research/`), and each live load checks it against CoinGecko. When live data cannot be loaded, pages show the last good result marked stale, or the curated data with the reason.
 
 Hackathon Analyst configuration:
 - Base URL: `https://pro-api.coingecko.com/api/v3`
@@ -266,19 +262,21 @@ Endpoints the application calls:
 
 | Endpoint | Used for |
 |---|---|
+| `GET /rwas/markets?vs_currency=usd&ids=…` | Discover: the "Tokenised market price" and 24h change of every underlying asset, in one request. This is the combined price of the tokens, not the share or metal price. |
 | `GET /rwas/{id}?tokens=true` (e.g. `/rwas/apple`) | The underlying asset's tokenised products, each with its CoinGecko token ID, issuer and contract address on each network |
 | `GET /coins/markets?vs_currency=usd&ids=…&precision=full` | Market data for each matched product. CoinGecko documents that an RWA token ID is also a coin ID. Portfolio also requests `ids=solana,usd-coin` to value SOL, wrapped SOL and USDC holdings. |
 | `GET /rwas/{id}/tickers?depth=true&dex_pair_format=symbol&order=volume_desc&page=N` | Compare only: trading venues for each matched product, with per-market 24h volume, bid-ask spread and 2% order book depth |
+| `GET /onchain/networks/solana/tokens/{mint}/pools` | Trade only: up to 20 Solana pools for the product’s mint, used to show pool liquidity and 24h volume as context in the market price check (G5). They never pass or fail the check. This is GeckoTerminal data, credited as "On-chain data provided by GeckoTerminal". |
 
-`/rwas/list?asset_type=stock` was used once during development to find Apple's RWA ID (`apple`). It is not called at runtime. Other RWA endpoints (`/rwas/markets`, `/rwas/{id}/market_chart`, `/rwas/issuers/*`) are not used yet.
+`/rwas/list?asset_type=stock` was used once during development to find Apple's RWA ID (`apple`). It is not called at runtime. Other RWA endpoints (`/rwas/{id}/market_chart`, `/rwas/issuers/*`) are not used yet.
 
 How the data is used:
 - **Product identity check.** Each curated product records a Solana mint, a CoinGecko token ID and a CoinGecko issuer ID. On each live load, the app finds the CoinGecko token whose `solana` address equals the curated mint exactly (case-sensitive), then requires the recorded token ID and issuer ID. A mismatch, duplicate or missing token is shown as unresolved, and its market data is hidden. Names and tickers are never used to match.
 - **Market fields shown** for matched products: price in USD, 24h price change, market cap, 24h volume and CoinGecko's last-updated time. Market cap and volume cover every network CoinGecko tracks for the token, and are labelled that way. A field CoinGecko does not return is shown as not provided, never as zero. `market_cap_rank` is not shown, because Gekko Studio does not rank products.
 - **Trading venues (Compare).** A ticker is attributed to a product only when the product's identity matched (above) and the ticker's `coin_id` equals the product's CoinGecko token ID exactly. Each market is listed with its own 24h volume, bid-ask spread and the USD needed to move the price 2% up or down, in CoinGecko's volume order. Nothing is totalled, averaged or ranked. CoinGecko returns no network for a market, and returns DEX addresses uppercased (losing base58 case), so no market is labelled as a Solana market. Markets CoinGecko marks as stale or anomalous are listed with a "Stale" or "Flagged by CoinGecko" label, not removed. Tickers are read up to 5 pages of 100, with a 15-second timeout for this slower endpoint.
-- **Product information (Compare).** Each matched product links to its CoinGecko token page, built from the verified token ID. This is CoinGecko's page, not issuer documentation. Issuer documents, restrictions and eligibility are shown as "Not checked".
+- **Product information (Compare).** Each matched product links to its CoinGecko token page, built from the verified token ID. This is CoinGecko's page, not issuer documentation. Who can buy, issuer controls and redeeming come from Gekko Studio's own reading of issuer documents, marked "Research".
 - **Not the underlying price.** A tokenised product's price is labelled as that token's price, not Apple's share price. The underlying asset's reference price is not shown.
-- **Not purchase eligibility.** A CoinGecko listing or match is not treated as onchain verification, issuer approval or user eligibility. Purchase checks stay blocked.
+- **Not purchase eligibility.** A CoinGecko listing or match is not treated as onchain verification, issuer approval or user eligibility.
 
 Server-side handling (`src/lib/coingecko/`, `src/lib/catalogue/`):
 - Requests are made only on the server (`import "server-only"`). The key is never sent to the browser, logged or included in error messages. `npm run check:client-bundle` scans the client build for it.
@@ -297,14 +295,14 @@ Gekko Studio currently lists only Solana tokenised products. What is implemented
 - **Portfolio holdings:** every token account the connected wallet holds, under both token programs, with each held mint and the Clock read in one `getMultipleAccounts` call so Token-2022 Scaled UI Amount balances use the active multiplier. Read-only (see "Portfolio").
 - **Jupiter Swap API V2:** live quotes from `/order`; the gated order, signing and `/execute` flow described under Trade.
 - **Independent confirmation:** after a swap is submitted, `getSignatureStatuses` confirms the signature on Solana before the app reports it as confirmed.
-- **Configuration:** all onchain reads need `SOLANA_RPC_URL` (see "Solana RPC configuration"). Without it, these reads are unavailable and purchase stays blocked.
+- **Configuration:** all onchain reads need `SOLANA_RPC_URL` (see "Solana RPC configuration"). Without it, these reads are unavailable.
 - **Curated Solana mint mapping** (`src/lib/catalogue/catalogue.ts`): each product records its Solana mint address from research. The full mint is shown with a copy button and a Solana Explorer link.
 - **Mint cross-check against CoinGecko:** each curated mint is compared exactly with the `solana` contract address CoinGecko returns for that product (see above). CoinGecko's onchain network identifier is `solana`.
 - **Solana-only comparison:** Compare lists only products recorded with a Solana mint, and shows each full mint side by side. Trading venues and market figures are CoinGecko's cross-network data and are labelled that way.
 
 Discover and Compare label the CoinGecko mint match as a cross-check, not onchain verification; Trade adds the onchain reads.
 
-Not yet implemented: any executed swap (every product is blocked by the purchase checks). No RPC provider has been selected; testing used Solana's public mainnet endpoint for read-only methods. The application never handles private keys or seed phrases.
+Not yet implemented: any executed swap (buying is switched off). No RPC provider has been selected; testing used Solana's public mainnet endpoint for read-only methods. The application never handles private keys or seed phrases.
 
 A Jupiter route or quote will not be treated as proof that a user is eligible or that a token can be received. Unknown issuer terms or eligibility block purchase.
 
@@ -312,7 +310,7 @@ A Jupiter route or quote will not be treated as proof that a user is eligible or
 
 The CoinGecko Long Tail Builder Kit includes example recipes, including a tokenised-stocks analytics recipe and a consumer wallet interface. Gekko Studio is not a reskin of either. What sets it apart:
 - **Studio:** an interactive portfolio-planning workspace with target value, adjustable allocations, concentration views, scenario comparison and a per-product purchase preview.
-- **Purchase gate:** six distinct, evidence-based checks (mint identity, token behaviour, live token state, issuer terms and user eligibility, market quality, live order quality). Any check that is unknown or fails blocks purchase, and a live quote is never treated as approval.
+- **Purchase gate:** six distinct, evidence-based checks plus a check of the exact transaction. Anything unknown or failed stops a purchase, and a live quote is never treated as approval.
 - **Token-2022 Scaled UI Amount handling:** the active multiplier is read onchain, and raw amounts are converted to display amounts with exact, tested arithmetic.
 
 Gekko Studio has no issuer leaderboard, ranking or score. It compares sourced facts.

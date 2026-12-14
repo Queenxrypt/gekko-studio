@@ -96,6 +96,8 @@ Use distinct states. A product can be:
 
 These states are not interchangeable. Never label a product buyable merely because it appears in CoinGecko or Jupiter data.
 
+Discover itself stays simple (December 14, 2026): asset name and artwork, "Tokenised market price" with its 24h change, a short description and the available products. It shows no purchase-check results, mapping records or purchase-blocked labels. Restrictions, issuer controls, redeeming limits and risks are in product details, with the mint and evidence in a collapsed section.
+
 **Inclusion rule (permanent).** An underlying asset qualifies for the Discover catalogue when at least one of its tokenised products passes all four required checks:
 1. CoinGecko lists the product's exact Solana address under that underlying asset, with a named issuer.
 2. The address is an initialised Solana token mint (SPL Token or Token-2022) with supply above zero.
@@ -105,6 +107,8 @@ These states are not interchangeable. Never label a product buyable merely becau
 One qualifying product is enough. There is no minimum number of products or issuers. Passing these checks says nothing about issuer terms, user eligibility or purchase: every product stays subject to the purchase checks in §10.
 
 **Initial catalogue scope (December 13, 2026).** The first implementation covers 17 underlying assets and 59 products, chosen as familiar, actively traded examples. They are not the complete set of qualifying Solana tokenised assets. On December 13, 2026, CoinGecko listed 786 underlying assets with at least one Solana token. The other 769 (535 with one Solana token, 234 with several) have not completed the checks and are candidates for future research, not ineligible. Evidence: `docs/research/catalogue-evidence-2026-12-13.json` and `.md`, produced by `scripts/catalogue-evidence.mjs`.
+
+**Listing status (December 14, 2026).** All 59 stay on record. 46 are listed. 13 are not: 2 under research (XAUM, VNXAU), 9 that only issuer-approved wallets can hold (Securitize) and 2 dormant (Backpack COIN and PLTR). Reasons are in `src/lib/catalogue/status.ts`, evidence in `docs/research/catalogue-review-2026-12-14.json`. Under research means a question is open, not that the product is restricted. Securitize’s own site (https://stocks.securitize.io/, read December 14, 2026) carries all nine of its recorded addresses. That confirms the addresses only: the products stay restricted to wallets the issuer approves.
 
 ### 6.2 Asset and product details
 
@@ -145,7 +149,7 @@ Implemented Compare behaviour (December 9, 2026; completed and approved, commit 
 - Assets, products and rows come from the catalogue and live data. No asset is hard-coded in the comparison logic. An asset with no Solana products, or only one, is explained rather than compared artificially. For an asset without live CoinGecko data, the market and venue rows collapse into one "Not available" row.
 - Cell states are distinct: Not provided (the source returned nothing), Not available (cannot be shown for this product), Not checked (not reviewed by Gekko Studio), Stale, Unavailable from source (the request failed), and Mismatch (identity check did not match). Each value shows its source: CoinGecko or research.
 - Trading venues come from `/rwas/{id}/tickers`, attributed only by exact CoinGecko token ID. Each market keeps its own volume, spread and 2% depth, with no totals or ranking. No network is claimed for a market, because CoinGecko does not return one. Markets CoinGecko marks stale or anomalous are shown with labels.
-- Product information links to the CoinGecko token page for the verified token ID. Issuer documentation, restrictions and eligibility are "Not checked". Onchain, route and purchase checks are not run, and purchase stays blocked.
+- Product information links to the CoinGecko token page for the verified token ID. Updated December 14, 2026: rows for what you hold, who can buy, issuer controls and redeeming come from recorded issuer research. Purchase-check status is not shown in Compare.
 
 ### 6.4 Studio
 
@@ -177,7 +181,7 @@ Implemented Studio behaviour (December 10, 2026; completed and approved, commit 
 - A new plan starts with an equal split. Products added later start at 0%, so existing shares are never overwritten. Removing a product redistributes its share in "Keep 100%" and leaves it unallocated in "Edit separately".
 - Concentration by product, underlying asset, issuer and category uses only catalogue fields. Nothing is scored or ranked.
 - Scenario A and Scenario B are kept separately, can hold different products, and are compared side by side with changes in percentage points. The scenario being edited is always named.
-- The purchase preview lists the planned amount per product for the active scenario, labelled as a planning preview, with purchase blocked because checks have not run. No swap, wallet request or Trade link. Token quantities are not estimated.
+- The purchase preview lists the planned amount per product for the active scenario, labelled as a planning preview, with a link to that product in Trade. No swap or wallet request. Token quantities are not estimated.
 - Drafts are stored in this browser only, with that limitation shown on the page.
 
 ### 6.5 Trade
@@ -202,14 +206,14 @@ A live quote or order does not establish that the user is eligible or that the t
 
 A real swap is optional for the hackathon and must never be forced to satisfy a demo. Do not execute a transaction without the user's explicit approval and access to their own wallet. If issuer terms, jurisdiction, token behaviour or market quality cannot be verified, block purchase and explain why. A paper/demo preview must be clearly labelled and must not be confused with a real transaction.
 
-Implemented Trade behaviour (December 10, 2026; completed and approved on December 10, 2026, commit 319a737):
-- Product picker lists every catalogue product, grouped by underlying asset, each marked "Purchase blocked". Discover, Compare and the Studio preview link to a single product in Trade.
+Implemented Trade behaviour (December 10, 2026, commit 319a737; wording, checks and transaction check revised December 14, 2026, see §10):
+- Product picker shows the listed products of each underlying asset, with no status label. Discover, Compare and the Studio preview link to a single product in Trade.
 - Product identity: issuer, underlying asset (and that the token is not the asset), mint, token program, decimals and active Scaled UI multiplier, read onchain with the Clock in one `getMultipleAccounts` call. CoinGecko attribution sits beside the listing data.
-- "Four separate questions": listed, route, purchase checks, executable.
+- One plain message about buying that names the kind of reason, with the six checks in a collapsed section.
 - Input SOL or USDC; amount validation as in §6.5; balance shown and enforced only when read from the network. Quotes use Jupiter `/order` without a taker (no transaction), refresh every 20 s while visible, and are labelled expired after 30 s (app-side limit; Jupiter documents no quote lifetime). Output and minimum use the product's decimals and active multiplier. Live route support differs by product: on December 10, 2026 Ondo AAPLon quoted for USDC only.
-- G1-G6 are evaluated in `src/lib/trade/gate.ts` with a purchase policy that approves nothing (no reviewed mapping, no accepted issuer control, no market or price-impact threshold, no verified eligibility). G4 cannot pass. Every catalogue product is therefore blocked. Live findings: Securitize AAPL fails G2/G3 (default account state frozen) and G6 (Jupiter priceImpact -100).
+- G1-G6 are evaluated in `src/lib/trade/gate.ts` with the policy in `src/lib/trade/policy.ts`. Buying is switched off and G4 cannot pass, so no product can be bought. Securitize products fail G3, because only issuer-approved wallets can hold them.
 - Wallet Standard connection on explicit request only; rejected, failed, no-account and wrong-network states; disconnect.
-- The order/review/sign/execute/confirm flow is implemented behind the gate (server-enforced on `/api/trade/order` and `/api/trade/execute`) and unit-tested with test doubles. It has not been exercised against a real wallet or the live `/execute` endpoint, because no product passes the checks and no real swap was authorised.
+- The order/review/sign/execute/confirm flow is implemented behind the gate (server-enforced on `/api/trade/order` and `/api/trade/execute`) and unit-tested with test doubles. It has not been exercised against a real wallet or the live `/execute` endpoint, because no real swap was authorised.
 
 ### 6.6 Portfolio
 
@@ -351,10 +355,23 @@ Purchase availability is a gated, evidence-based state. Keep the following check
 - **G2, token behaviour:** token program and relevant extensions are inspected, including transfer hook, permanent delegate, pause/freeze/default-account state, confidential transfer and scaled UI amount behaviour where present.
 - **G3, live token state:** current mint/account state and active multiplier are checked at the time of the attempted purchase. User/account-specific restrictions are not assumed away.
 - **G4, issuer terms and user eligibility:** authoritative issuer terms and jurisdictional restrictions are available and the user meets them. Unknown terms fail closed. Self-attestation cannot establish eligibility.
-- **G5, market quality:** live liquidity, venue, quote quality and relevant market data meet documented thresholds. Any numeric thresholds remain provisional until tested and explicitly approved.
+- **G5, market price:** this order’s price per token is in line with CoinGecko’s current price for the same token. A missing or stale price leaves it unresolved. There is no liquidity requirement: Solana pool liquidity and volume are shown as context only. Any numeric thresholds remain provisional until tested and explicitly approved.
 - **G6, live order quality:** a fresh Jupiter order for the selected size has plausible output, acceptable impact/slippage and a valid route. A quote with zero output, nonsensical impact or stale/failed response fails.
 
 All applicable checks must pass before enabling a real transaction. G1-G6 are pre-transaction checks. After signing/execution, separately verify the execution response/signature and reread the wallet balance. Transaction confirmation is not a pre-purchase gate.
+
+Implementation rules (December 14, 2026, revised the same day):
+- Discovery, product information, eligibility and execution are separate. Being listed in Discover does not depend on being purchasable and does not imply it.
+- A release switch and product list in `src/lib/trade/policy.ts` come first. The switch is off and the list is empty. Six passes alone never allow a purchase.
+- G1 is automated when the issuer publishes the address and CoinGecko and the chain agree.
+- G2 discloses the issuer's powers. It stops on harmful or unknown behaviour, on a power not described in product details, and on a recorded power that moves to another address.
+- G4 is two separate answers. A person reviews issuer terms per product (valid for 90 days). The issuer or a verification provider decides eligibility per wallet, product, country and terms version, for the checks that product needs. No terms are verified and no provider is connected.
+- G5 compares the order's price with CoinGecko's price for the same token. There is no liquidity minimum, and volume on other networks is not used.
+- The numeric limits for G5 and G6 are proposed and need the owner's approval before any release.
+- The exact transaction is decoded and simulated before it is offered and before it is sent. If that cannot be done, no order is offered.
+- Orders are recorded in a shared store with an atomic one-time claim. Without the store, no order is issued.
+- Messages separate product restrictions, user eligibility, temporary problems, order problems and Gekko Studio's own limits. A Gekko Studio limit is never shown as a product fault.
+- Requirements, gaps and the staged plan are in `docs/purchase-readiness.md`.
 
 Jupiter verification flags and liquidity do not approve a purchase by themselves. Unknown issuer terms or unknown user eligibility must block purchase while still allowing discovery and comparison.
 
