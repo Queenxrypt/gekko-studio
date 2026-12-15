@@ -22,7 +22,7 @@ export function StudioProducts({
   const available = getListedProducts().filter((p) => !studioIds.includes(p.id));
 
   return (
-    <section aria-labelledby="studio-products-heading" className="mt-8">
+    <section aria-labelledby="studio-products-heading" className="mt-5">
       <h2 id="studio-products-heading" className={SECTION_TITLE}>
         Products in Studio <span className="text-ink-muted">({products.length})</span>
       </h2>

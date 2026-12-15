@@ -44,26 +44,26 @@ export function PurchasePreview({
         <h2 id="studio-preview-heading" className={`${SECTION_TITLE} mt-1`}>
           Purchase preview for {scenarioName}
         </h2>
-        <p className="mt-3 max-w-prose rounded-2xl bg-butter px-4 py-3 text-sm leading-relaxed">
-          <strong>Nothing is bought here.</strong> This is a plan: no wallet is connected and no money moves. Each
-          product would be a separate swap. Open one in Trade to see who can buy it. A plan doesn’t mean a product is
-          available to you.
+        <p className="mt-2 max-w-prose text-sm leading-snug text-ink-muted">
+          <strong className="font-semibold text-ink">A hypothetical preview.</strong> Nothing is bought in Studio and no
+          transaction takes place. Whether each product is available to you is checked separately, in Trade.
         </p>
       </div>
 
       {unavailable ? (
-        <p role="status" className="mx-5 my-6 rounded-2xl border-2 border-dashed border-ink/20 px-4 py-5 text-sm sm:mx-6">
+        <p role="status" className="mx-5 mt-4 mb-5 rounded-2xl border-2 border-dashed border-ink/20 px-4 py-5 text-sm sm:mx-6">
           <span className="font-semibold">Preview unavailable.</span> {unavailable}
         </p>
       ) : (
-        <>
-          <ol className="mt-5 divide-y divide-line border-y border-line bg-ivory">
+        // One band: each product's planned amount, then the totals that close it.
+        <div className="mt-4 border-y border-line bg-ivory">
+          <ol className="divide-y divide-line">
             {lines.map((line, i) => {
               const f = facts.get(line.productId);
               const mint = mints.get(line.productId);
               return (
-                <li key={line.productId} className="grid gap-x-4 gap-y-2 px-5 py-4 sm:grid-cols-[auto_1fr_auto] sm:px-6">
-                  <span aria-hidden="true" className="font-display text-2xl font-extrabold text-cherry">
+                <li key={line.productId} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 px-5 py-3.5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:px-6">
+                  <span aria-hidden="true" className="hidden font-display text-lg leading-tight font-extrabold text-cherry sm:block">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="min-w-0">
@@ -81,47 +81,47 @@ export function PurchasePreview({
                     ) : null}
                     <Link
                       href={`/trade?product=${line.productId}`}
-                      className="mt-2 inline-block text-xs font-semibold text-cherry underline underline-offset-2"
-                      aria-label={`View ${f?.symbol ?? line.productId} by ${f?.issuer ?? "its issuer"} in Trade`}
+                      className="-mb-1 inline-block py-1 text-xs font-semibold text-cherry underline underline-offset-2"
+                      aria-label={`View trade details for ${f?.symbol ?? line.productId} by ${f?.issuer ?? "its issuer"}`}
                     >
-                      View in Trade
+                      View trade details
                     </Link>
                   </div>
-                  <div className="text-left sm:text-right">
-                    <p className="font-display text-xl font-bold tabular-nums">
+                  <div className="text-right">
+                    <p className="font-display text-xl leading-tight font-bold tabular-nums sm:text-2xl">
                       {line.cents !== null ? formatCents(line.cents) : "—"}
                     </p>
-                    <p className="text-sm text-ink-muted tabular-nums">{formatBp(line.bp)} of the plan</p>
+                    <p className="text-xs text-ink-muted tabular-nums sm:text-sm">{formatBp(line.bp)} of the plan</p>
                   </div>
                 </li>
               );
             })}
           </ol>
-          <dl className="grid gap-x-6 gap-y-1 px-5 py-4 text-sm sm:grid-cols-[1fr_auto] sm:px-6">
+          <dl className="grid gap-x-6 gap-y-0.5 border-t-2 border-ink px-5 py-3 text-sm grid-cols-[minmax(0,1fr)_auto] sm:px-6">
             <dt className="font-semibold">Planned across {lines.length} {lines.length === 1 ? "product" : "products"}</dt>
-            <dd className="font-semibold tabular-nums sm:text-right">
+            <dd className="text-right font-semibold tabular-nums">
               {plan.allocatedCents !== null ? formatCents(plan.allocatedCents) : "—"} ({formatBp(plan.totalBp)})
             </dd>
             <dt className="text-ink-muted">Unallocated</dt>
-            <dd className="text-ink-muted tabular-nums sm:text-right">
+            <dd className="text-right text-ink-muted tabular-nums">
               {plan.unallocatedCents !== null ? formatCents(plan.unallocatedCents) : "—"} ({formatBp(plan.unallocatedBp)})
             </dd>
             <dt className="text-ink-muted">Portfolio value</dt>
-            <dd className="text-ink-muted tabular-nums sm:text-right">
+            <dd className="text-right text-ink-muted tabular-nums">
               {plan.valueCents !== null ? formatCents(plan.valueCents) : "—"}
             </dd>
           </dl>
-        </>
+        </div>
       )}
 
-      <div className="border-t border-line px-5 py-4 text-xs leading-relaxed text-ink-muted sm:px-6">
+      <div className="px-5 pt-3 pb-5 text-xs leading-snug text-ink-muted sm:px-6">
         {zeroLines.length > 0 ? (
           <p>
             Not in this preview (0%):{" "}
             {zeroLines.map((l) => facts.get(l.productId)?.symbol ?? l.productId).join(", ")}.
           </p>
         ) : null}
-        <p className={zeroLines.length > 0 ? "mt-1" : undefined}>
+        <p className={zeroLines.length > 0 ? "mt-0.5" : undefined}>
           Amounts are planned US dollar figures, split to the cent. Token quantities are not estimated: they would depend
           on a live price and route at the time. Fees, price movement and slippage are not included.
         </p>

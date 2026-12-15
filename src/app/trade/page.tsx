@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { KeyTerms } from "@/components/education/KeyTerms";
 import { PageFrame } from "@/components/shell/PageFrame";
+import { BuyingNotice } from "@/components/trade/BuyingNotice";
 import { LiveTrade } from "@/components/trade/LiveTrade";
 import { ProductPicker } from "@/components/trade/ProductPicker";
 import { getListedProducts, getProductsByIds, getUnderlyingAssets } from "@/lib/catalogue";
@@ -13,12 +15,12 @@ export default function TradePage(props: PageProps<"/trade">) {
   const section = getSection("trade");
   return (
     <PageFrame>
-      <Link href="/discover" className="inline-flex items-center gap-1 text-sm font-semibold text-ink hover:text-cherry">
+      <Link href="/discover" className="-my-0.5 inline-flex items-center gap-1 py-0.5 text-sm font-semibold text-ink hover:text-cherry">
         <span aria-hidden="true">←</span> Discover
       </Link>
-      <header className="relative mt-4 overflow-hidden rounded-[2.25rem] bg-stone px-6 py-10 sm:px-10">
-        <div aria-hidden="true" className="absolute -top-16 -right-16 size-56 rounded-full bg-blush" />
-        <div aria-hidden="true" className="absolute -right-4 -bottom-20 size-40 rounded-full bg-butter" />
+      <header className="relative mt-4 overflow-hidden rounded-[2.25rem] bg-stone px-6 py-6 sm:px-10 sm:py-7">
+        <div aria-hidden="true" className="absolute -top-16 -right-16 size-28 rounded-full bg-blush sm:-top-14 sm:-right-14 sm:size-44" />
+        <div aria-hidden="true" className="absolute -right-4 -bottom-14 size-20 rounded-full bg-butter sm:-right-6 sm:-bottom-[4.5rem] sm:size-32" />
         <div className="relative">
           <h1 className="font-display text-5xl font-extrabold tracking-[-0.045em] sm:text-7xl">{section.name}</h1>
           <p className="mt-3 max-w-[48ch] text-lg">{section.purpose}</p>
@@ -26,10 +28,20 @@ export default function TradePage(props: PageProps<"/trade">) {
             Each product is a separate swap between your own wallet and the market. Gekko Studio never holds your money
             or tokens. Nothing here is a recommendation.
           </p>
+          <div className="mt-3">
+            <KeyTerms />
+          </div>
         </div>
       </header>
 
-      <Suspense fallback={<ProductPicker assets={getUnderlyingAssets()} products={getListedProducts()} activeId={null} activeAssetId={null} />}>
+      <Suspense
+        fallback={
+          <>
+            <BuyingNotice tone="quiet" productIds={getListedProducts().map((p) => p.id)} className="mt-4" />
+            <ProductPicker assets={getUnderlyingAssets()} products={getListedProducts()} activeId={null} activeAssetId={null} />
+          </>
+        }
+      >
         <TradeForProduct searchParams={props.searchParams} />
       </Suspense>
     </PageFrame>
@@ -45,6 +57,8 @@ async function TradeForProduct({ searchParams }: { searchParams: PageProps<"/tra
 
   return (
     <>
+      {/* First thing under the header, so nobody has to reach the form to learn whether buying is open. */}
+      <BuyingNotice tone="quiet" productIds={product ? [product.id] : getListedProducts().map((p) => p.id)} className="mt-4" />
       <ProductPicker
         assets={getUnderlyingAssets()}
         products={getListedProducts()}

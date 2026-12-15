@@ -117,7 +117,7 @@ describe("live CoinGecko values (real recorded responses)", () => {
       source: "CoinGecko",
     });
     const row = model.groups.flatMap((g) => g.rows).find((r) => r.key === "product-info")!;
-    expect(row.help).toMatch(/Not issuer documentation/);
+    expect(row.help).toMatch(/isn’t written by the issuer/);
   });
 
   it("shows venues per product, and 'Not provided' when CoinGecko lists none", () => {
@@ -171,7 +171,7 @@ describe("missing, partial, stale and failed data", () => {
     const model = buildComparison(apple, appleProducts, stale, null);
     expect(cellOf(model, "price", XSTOCK).state).toBe("stale");
     expect(cellOf(model, "price", XSTOCK).text).toMatch(/^\$/);
-    expect(cellOf(model, "price", XSTOCK).note).toMatch(/Refresh failed/);
+    expect(cellOf(model, "price", XSTOCK).note).toMatch(/Couldn’t be refreshed\. From /);
     expect(model.liveState).toBe("stale");
   });
 
@@ -182,7 +182,7 @@ describe("missing, partial, stale and failed data", () => {
     expect(cellOf(model, "price", XSTOCK)).toMatchObject({ state: "stale", note: expect.stringMatching(/30 minutes/) });
   });
 
-  it("reports CoinGecko errors as 'Unavailable from source' with the reason", () => {
+  it("reports CoinGecko errors as 'Couldn’t load' with the reason", () => {
     const unavailable = composeLiveView("apple", appleProducts, fail("rate-limited"), null);
     const model = buildComparison(apple, appleProducts, unavailable, { state: "unavailable", failedAt: AT, reason: "rate-limited" });
     for (const key of ["price", "coingecko-check", "venues", "product-info"] as const) {
@@ -210,7 +210,7 @@ describe("no ranking, scores or recommendations", () => {
   it("uses distinct labels for each state", () => {
     const labels = Object.values(CELL_STATE_LABELS);
     expect(new Set(labels).size).toBe(labels.length);
-    expect(labels).toEqual(expect.arrayContaining(["Not provided", "Not available", "Not checked", "Stale", "Unavailable from source"]));
+    expect(labels).toEqual(expect.arrayContaining(["Not provided", "Not available", "Not checked", "Older data", "Couldn’t load", "Doesn’t match"]));
   });
 
   it("never produces ranking or advice wording", () => {
@@ -218,6 +218,8 @@ describe("no ranking, scores or recommendations", () => {
     const model = buildComparison(apple, appleProducts, live, venueView(live));
     const text = JSON.stringify(model.groups);
     expect(text).not.toMatch(/\b(best|worst|rank(ed|ing)?|score|recommended|top pick|buy now|cheapest)\b/i);
+    // Internal checking language stays out of what people read.
+    expect(text).not.toMatch(/CoinGecko identity check|curated|issuer ID|token ID|Solana mint|fetched/i);
   });
 });
 

@@ -56,6 +56,12 @@ The product has five primary sections. Keep these names and responsibilities con
 4. **Trade:** review and, where permitted and supported, acquire an individual tokenised product.
 5. **Portfolio:** view actual holdings from a connected Solana wallet.
 
+Navigation and footer (December 14, 2026):
+- Desktop (1024 px and up): a sticky bar across the top with the logo on the left, the five sections on the right and the current section highlighted. It replaces the left sidebar.
+- Mobile and tablet: a logo bar at the top and the five sections in a fixed bar at the bottom.
+- The header has no wallet control. Wallets are connected in Trade and Portfolio only.
+- Every page ends with one footer in three parts. Explore links to the five sections. About Gekko says what it is and that it never holds users' tokens. Information has key terms, risk, the difference between being listed and being approved for purchase, and data sources. It has no Terms or Privacy links, because those pages do not exist.
+
 ## 5. Core user journey
 
 1. Discover an underlying asset, for example Apple.
@@ -96,7 +102,9 @@ Use distinct states. A product can be:
 
 These states are not interchangeable. Never label a product buyable merely because it appears in CoinGecko or Jupiter data.
 
-Discover itself stays simple (December 14, 2026): asset name and artwork, "Tokenised market price" with its 24h change, a short description and the available products. It shows no purchase-check results, mapping records or purchase-blocked labels. Restrictions, issuer controls, redeeming limits and risks are in product details, with the mint and evidence in a collapsed section.
+Hero copy, approved verbatim (December 14, 2026): "Discover real-world assets on Solana." and "Explore tokenised stocks, ETFs and commodities. Understand the assets behind each token, compare products and make informed decisions."
+
+Discover itself stays simple (December 14, 2026): asset name and artwork, "Tokenised market price" with its 24h change, a short description, the available products and a "View asset" cue (the whole card is the link). It shows no purchase-check results, mapping records or purchase-blocked labels. Restrictions, issuer controls, redeeming limits and risks are in product details, with the mint and evidence in a collapsed section.
 
 **Inclusion rule (permanent).** An underlying asset qualifies for the Discover catalogue when at least one of its tokenised products passes all four required checks:
 1. CoinGecko lists the product's exact Solana address under that underlying asset, with a named issuer.
@@ -125,7 +133,13 @@ Always distinguish the underlying asset from a tokenised product. CoinGecko's to
 
 Do not infer ownership, backing, redemption rights, legal claims, eligibility or regional availability from product names, tickers, market data or token metadata. Mark unavailable or unverified fields clearly.
 
-Actions: add to Compare, add to Studio, view issuer/product information, and proceed to Trade only when the purchase gate allows it.
+Actions: add to Compare, add to Studio, view issuer/product information, and open the product in Trade. Opening Trade is always possible. Buying there happens only when the purchase gate allows it.
+
+Order of an asset page (December 14, 2026):
+1. Name, artwork and tokenised market price.
+2. "Underlying asset vs tokenised product": two short panels, side by side at every width, so the first product stays close on a phone.
+3. One line on buying, read from the release switch (`src/lib/trade/release-notice.ts`). While no listed product of the asset is released it says "Buying isn’t available in Gekko yet." It decides nothing and never says that the reader may buy. The same line is the first thing under the Trade header.
+4. The tokenised products. The main button is "View trade details", because opening Trade is not buying. What you hold, who can buy and the main issuer controls are visible. Restrictions, risks and redeeming are one tap away. The token address, sources and dates are in a collapsed "Token details" section.
 
 ### 6.3 Compare
 
@@ -145,11 +159,12 @@ Do not invent missing fields or fill gaps with assumptions. Use clear labels suc
 Do not introduce a proprietary asset score, risk score, ranking, classification engine, Buy/Watch/Avoid label or personalised recommendation as part of the agreed scope. Comparison should present sourced facts and make differences understandable. Any future scoring or recommendation feature requires a separate product decision and a documented methodology.
 
 Implemented Compare behaviour (December 9, 2026; completed and approved, commit c061bc1):
-- One underlying asset at a time, up to four of its Solana products. Each asset's picks are kept separately in this browser, so switching assets keeps them. Duplicates are prevented and the limit is explained when reached.
-- Assets, products and rows come from the catalogue and live data. No asset is hard-coded in the comparison logic. An asset with no Solana products, or only one, is explained rather than compared artificially. For an asset without live CoinGecko data, the market and venue rows collapse into one "Not available" row.
-- Cell states are distinct: Not provided (the source returned nothing), Not available (cannot be shown for this product), Not checked (not reviewed by Gekko Studio), Stale, Unavailable from source (the request failed), and Mismatch (identity check did not match). Each value shows its source: CoinGecko or research.
+- One underlying asset at a time, up to four of its listed tokenised products. Each asset's picks are kept separately in this browser, so switching assets keeps them. Duplicates are prevented and the limit is explained when reached.
+- Assets, products and rows come from the catalogue and live data. No asset is hard-coded in the comparison logic. An asset with no tokenised products, or only one, is explained rather than compared artificially. For an asset without live CoinGecko data, the market and venue rows collapse into one "Not available" row.
+- Cell states are distinct: Not provided (the source returned nothing), Not available (cannot be shown for this product), Not checked (not reviewed by Gekko Studio), Older data (stale), Couldn’t load (the request failed), and Doesn’t match (identity check did not match). Each value shows its source: CoinGecko or Gekko research.
 - Trading venues come from `/rwas/{id}/tickers`, attributed only by exact CoinGecko token ID. Each market keeps its own volume, spread and 2% depth, with no totals or ranking. No network is claimed for a market, because CoinGecko does not return one. Markets CoinGecko marks stale or anomalous are shown with labels.
 - Product information links to the CoinGecko token page for the verified token ID. Updated December 14, 2026: rows for what you hold, who can buy, issuer controls and redeeming come from recorded issuer research. Purchase-check status is not shown in Compare.
+- Wording and order (December 14, 2026): what you get, who can buy, issuer controls and redeeming come before market data. The token address and CoinGecko listing are last, under "Token details". Nothing is said about fetching data unless prices or venues are old, missing or incomplete.
 
 ### 6.4 Studio
 
@@ -248,6 +263,8 @@ Use progressive disclosure:
 1. Short definitions for wallet, network, liquidity, market cap, swap and slippage.
 2. Contextual explanations for issuer, legal structure, holder rights, ownership versus contractual exposure, redemption and restrictions.
 3. Optional walkthroughs for wallet connection and transaction review.
+
+Definitions open from a small "Key terms" link: beside "Explore assets" on Discover, in the page header on Compare, Trade and Portfolio, and in the footer everywhere. It opens a side panel on desktop and a bottom sheet on mobile (December 14, 2026).
 
 Use plain language. Do not hide material restrictions in tooltips or bury them below a purchase button.
 

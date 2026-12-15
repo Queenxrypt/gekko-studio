@@ -63,7 +63,7 @@ export function CompareView({
   }
 
   return (
-    <div className="mt-8">
+    <div className="mt-5">
       <AssetSwitcher options={options} activeId={active?.id ?? null} countFor={(id) => compareIdsForAsset(selection, id, getProductAssetId).length} />
 
       {unknownCount > 0 ? (
@@ -103,7 +103,7 @@ export function CompareView({
           </h2>
           <p className="mt-1 text-sm text-ink-muted">
             {active.productCount === 0
-              ? "No tokenised products recorded."
+              ? "No tokenised products yet."
               : `${active.productCount} tokenised ${active.productCount === 1 ? "product" : "products"} to compare. Pick up to ${COMPARE_LIMIT_PER_ASSET}.`}{" "}
             <Link href={`/discover/${active.id}`} className={LINK}>View {active.name} in Discover</Link>
           </p>
@@ -133,8 +133,8 @@ export function CompareView({
 
               {active.productCount === 1 ? (
                 <p className="mt-5 rounded-2xl bg-butter px-5 py-4 text-sm leading-relaxed">
-                  <strong>Only one Solana product is recorded for {active.name}.</strong> There is no other Solana
-                  product to compare it with yet.
+                  <strong>Only one token here tracks {active.name}.</strong> There is nothing to compare it with yet, but
+                  you can still see its details.
                 </p>
               ) : null}
 
@@ -164,8 +164,8 @@ export function CompareView({
                 </>
               )}
 
-              <p className="mt-6 rounded-2xl bg-butter px-5 py-4 text-sm leading-relaxed">
-                <strong>A comparison, not a recommendation.</strong> Gekko Studio does not rank or score products.
+              <p className="mt-6 rounded-xl border border-line bg-stone px-4 py-2.5 text-sm leading-snug text-ink-muted">
+                <strong className="font-semibold text-ink">A comparison, not a recommendation.</strong> Gekko Studio does not rank or score products.
                 Being compared here doesn’t mean a product is available to you.
               </p>
             </>
@@ -205,8 +205,8 @@ function AssetSwitcher({
                 {o.name}
                 <span className={`text-xs font-normal ${current ? "text-ivory/75" : "text-ink-muted"}`}>
                   {o.productCount === 0
-                    ? "no Solana products"
-                    : `${o.productCount} on Solana${picked > 0 ? ` · ${picked} picked` : ""}`}
+                    ? "no products yet"
+                    : `${o.productCount} ${o.productCount === 1 ? "product" : "products"}${picked > 0 ? ` · ${picked} picked` : ""}`}
                 </span>
               </Link>
             </li>
@@ -228,14 +228,15 @@ function ProductPicker({
   atLimit: boolean;
   onPick: (productId: string, picked: boolean, label: string) => void;
 }) {
+  const shown = model.products.filter((p) => p.listed || pickedIds.includes(p.id));
   return (
     <div className="mt-5">
       <p className="text-sm font-semibold">
-        Products in Compare: {pickedIds.length} of {Math.min(model.products.length, COMPARE_LIMIT_PER_ASSET)}
+        Products in Compare: {pickedIds.length} of {Math.min(shown.length, COMPARE_LIMIT_PER_ASSET)}
         {atLimit ? <span className="font-normal text-ink-muted"> · limit reached, remove one to add another</span> : null}
       </p>
       <ul className="mt-2 flex flex-wrap gap-2">
-        {model.products.filter((p) => p.listed || pickedIds.includes(p.id)).map((p) => {
+        {shown.map((p) => {
           const picked = pickedIds.includes(p.id);
           const label = `${p.issuer} ${p.symbol}`;
           return (

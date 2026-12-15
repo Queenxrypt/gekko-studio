@@ -15,7 +15,7 @@ const SUMMARY = "cursor-pointer py-3 font-semibold hover:text-cherry";
  * One tokenised product. The things that could matter most to a buyer (who
  * may buy, what the issuer can do) are always visible. Everything else is one
  * tap away, with the token address and sources in their own section. Whether
- * a purchase is possible is answered in Trade, not here.
+ * a purchase is possible is answered above the cards and in Trade, not here.
  */
 export function ProductCard({ product, assetName, live }: { product: TokenisedProduct; assetName: string; live: ProductLiveContext }) {
   const label = `${product.issuer} ${product.symbol}`;
@@ -37,7 +37,7 @@ export function ProductCard({ product, assetName, live }: { product: TokenisedPr
 
       <p className="mt-4 leading-relaxed">{facts.whatYouHold}</p>
 
-      <dl className="mt-5 space-y-4 border-t border-line pt-5 text-sm leading-relaxed">
+      <dl className="mt-6 space-y-4 border-t border-ink/20 pt-6 text-sm leading-relaxed">
         <div>
           <dt className="font-semibold">Who can buy</dt>
           <dd className="mt-0.5">
@@ -69,9 +69,9 @@ export function ProductCard({ product, assetName, live }: { product: TokenisedPr
         <Link
           href={`/trade?product=${product.id}`}
           className="rounded-full border-2 border-cherry bg-cherry px-5 py-2 text-sm font-semibold text-ivory hover:border-cherry-deep hover:bg-cherry-deep"
-          aria-label={`View ${label} in Trade`}
+          aria-label={`View trade details for ${label}`}
         >
-          View in Trade
+          View trade details
         </Link>
         <SelectionActions productId={product.id} productLabel={label} assetName={assetName} />
       </footer>

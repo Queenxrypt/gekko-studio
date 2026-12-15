@@ -26,6 +26,10 @@ function groupAmount(amount: string): string {
   return `${whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}${fraction ? `.${fraction}` : ""}`;
 }
 
+/** Shared by the column headings and each row. */
+const COLUMNS = "grid-cols-2 gap-x-4 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1.1fr)] sm:gap-x-6";
+const COLUMN_LABEL = "text-xs font-semibold tracking-wide text-ink-muted uppercase sm:sr-only";
+
 /** Unrecognised tokens shown before "Show all" (a wallet can hold thousands of unsolicited tokens). */
 const UNRECOGNISED_SHOWN = 20;
 
@@ -39,18 +43,27 @@ export function HoldingsList({ portfolio }: { portfolio: Portfolio }) {
       <h2 id="portfolio-holdings-heading" className={SECTION_TITLE}>
         Holdings
       </h2>
-      <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-ink-muted">
+      <p className="mt-1 max-w-[66ch] text-sm leading-snug text-ink-muted">
         Identified by exact Solana mint only, never by a token’s own name or symbol. A product’s price is CoinGecko’s price
-        for that token, which is not the underlying company’s share price.
+        for that token, which is not the underlying company’s share price. 24-hour changes are market movement, not your
+        profit or loss.
       </p>
       {listed.length === 0 ? (
         <p className="mt-4 text-sm font-semibold">No balances could be listed.</p>
       ) : (
-        <ul className="mt-5 grid gap-3" data-testid="holdings">
-          {listed.map((h) => (
-            <HoldingRow key={h.mint ?? "sol"} h={h} />
-          ))}
-        </ul>
+        <div className="mt-4 overflow-hidden rounded-[var(--radius-card)] border border-line">
+          {/* Column headings, shown once on wider screens; each row repeats them for screen readers and on phones. */}
+          <div aria-hidden="true" className={`hidden border-b border-line bg-stone px-5 py-2 text-xs font-semibold tracking-wide text-ink-muted uppercase sm:grid ${COLUMNS}`}>
+            <span>Holding</span>
+            <span>Amount</span>
+            <span>Price and value</span>
+          </div>
+          <ul className="divide-y divide-line" data-testid="holdings">
+            {listed.map((h) => (
+              <HoldingRow key={h.mint ?? "sol"} h={h} />
+            ))}
+          </ul>
+        </div>
       )}
       {hidden > 0 ? (
         <button type="button" className={`${BUTTON} mt-3`} onClick={() => setShowAll(true)}>
@@ -72,19 +85,17 @@ function HoldingRow({ h }: { h: Holding }) {
   const unrecognised = id.kind === "unrecognised";
   return (
     <li
-      className={`grid gap-3 rounded-3xl border px-5 py-4 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)] sm:items-start ${
-        unrecognised ? "border-dashed border-ink/25 bg-ivory" : "border-line bg-stone"
-      }`}
+      className={`grid gap-y-2 px-5 py-3 sm:items-start ${COLUMNS} ${unrecognised ? "bg-ivory" : "bg-stone"}`}
       data-holding={id.kind}
     >
-      <div className="min-w-0">
-        <p className="font-display text-lg font-bold tracking-tight">{identityLabel(id)}</p>
+      <div className="col-span-2 min-w-0 sm:col-span-1">
+        <p className={unrecognised ? "font-semibold text-ink-muted" : "font-display text-lg leading-tight font-bold tracking-tight"}>{identityLabel(id)}</p>
         {id.kind === "product" ? (
           <p className="text-sm text-ink-muted">
             Tokenised {id.assetName} · {id.categoryLabel} · <span className="whitespace-nowrap">{PROGRAM[h.program]}</span>
           </p>
         ) : id.kind === "unrecognised" ? (
-          <p className="text-sm text-ink-muted">Not in the Gekko Studio catalogue · <span className="whitespace-nowrap">{PROGRAM[h.program]}</span></p>
+          <p className="text-sm text-ink-muted">Not listed in Gekko</p>
         ) : (
           <p className="text-sm text-ink-muted">Not an RWA product · <span className="whitespace-nowrap">{PROGRAM[h.program]}</span></p>
         )}
@@ -106,8 +117,8 @@ function HoldingRow({ h }: { h: Holding }) {
         {h.frozen ? <p className="mt-1 text-xs font-semibold text-cherry-deep">A token account holding this is frozen.</p> : null}
       </div>
 
-      <div>
-        <p className="text-xs font-semibold tracking-wide text-ink-muted uppercase">Amount</p>
+      <div className="min-w-0">
+        <p className={COLUMN_LABEL}>Amount</p>
         {h.amount !== null ? (
           <p className="font-mono text-sm font-semibold break-all" data-testid="amount">
             {groupAmount(h.amount)}
@@ -125,15 +136,15 @@ function HoldingRow({ h }: { h: Holding }) {
         ) : null}
       </div>
 
-      <div>
-        <p className="text-xs font-semibold tracking-wide text-ink-muted uppercase">Price and value</p>
-        <PriceLine price={h.price} unrecognised={unrecognised} />
+      <div className="min-w-0">
+        <p className={COLUMN_LABEL}>Price and value</p>
         {h.valueCents !== null ? (
-          <p className="mt-1 text-sm">
-            Value <span className="font-semibold">{formatCents(BigInt(h.valueCents))}</span>
+          <p className="text-sm">
+            Value <span className="font-semibold tabular-nums">{formatCents(BigInt(h.valueCents))}</span>
             {h.valueBasis === "stale" ? <span className="ml-1 rounded-full bg-butter px-2 py-0.5 text-xs font-semibold">stale price</span> : null}
           </p>
         ) : null}
+        <PriceLine price={h.price} unrecognised={unrecognised} />
       </div>
     </li>
   );
@@ -141,21 +152,22 @@ function HoldingRow({ h }: { h: Holding }) {
 
 function PriceLine({ price, unrecognised }: { price: PriceInfo; unrecognised: boolean }) {
   if (price.state === "none") {
-    return <p className="text-sm">{unrecognised ? "Not priced" : `No price. ${price.reason}`}</p>;
+    return <p className={`text-sm ${unrecognised ? "text-ink-muted" : ""}`}>{unrecognised ? "Not priced" : `No price. ${price.reason}`}</p>;
   }
   const label = price.basis === "token" ? "Token price" : price.basis === "sol" ? "SOL price" : "USDC price";
   return (
-    <div className="text-sm" data-price={price.state}>
+    <div className="text-xs text-ink-muted" data-price={price.state}>
       <p>
-        {label} <span className="font-semibold">{formatPrice(price.usd)}</span>
-        {price.state === "stale" ? <span className="ml-1 rounded-full bg-butter px-2 py-0.5 text-xs font-semibold">stale</span> : null}
+        {label} <span className="font-semibold text-ink tabular-nums">{formatPrice(price.usd)}</span>
+        {price.change24h !== null ? (
+          <>
+            {" · "}24h change {formatSignedPercent(price.change24h)}
+            <span className="sr-only"> (market movement, not your profit or loss)</span>
+          </>
+        ) : null}
+        {price.state === "stale" ? <span className="ml-1 rounded-full bg-butter px-2 py-0.5 text-xs font-semibold text-ink">stale</span> : null}
       </p>
-      {price.change24h !== null ? (
-        <p className="text-xs text-ink-muted">
-          {label} change, 24h: {formatSignedPercent(price.change24h)} (market movement, not your profit or loss)
-        </p>
-      ) : null}
-      <p className="text-xs text-ink-muted">
+      <p>
         {price.state === "stale" ? `${price.reason} CoinGecko last updated this price ${formatUtc(price.at)}.` : `Updated ${formatUtc(price.at)}.`}
       </p>
     </div>

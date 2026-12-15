@@ -13,6 +13,13 @@ export const CATEGORY_LABELS: Record<AssetCategory, string> = {
   commodities: "Commodities",
 };
 
+/** For one asset rather than a group. */
+export const CATEGORY_SINGULAR: Record<AssetCategory, string> = {
+  stocks: "Stock",
+  etfs: "ETF",
+  commodities: "Commodity",
+};
+
 /** The traditional asset a tokenised product gives exposure to. */
 export interface UnderlyingAsset {
   id: string;

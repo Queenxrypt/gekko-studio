@@ -12,12 +12,12 @@ function isActive(pathname: string | null, section: Section): boolean {
 
 /**
  * Primary navigation for the five sections.
- * - "sidebar": vertical list for the persistent desktop sidebar.
+ * - "top": horizontal list for the sticky desktop header.
  * - "bottom": fixed bottom bar for mobile.
  * Active state is derived from the URL. Rendered inside Suspense by the shell
  * because usePathname can suspend on request-time dynamic params.
  */
-export function PrimaryNav({ variant }: { variant: "sidebar" | "bottom" }) {
+export function PrimaryNav({ variant }: { variant: "top" | "bottom" }) {
   return <NavList variant={variant} pathname={usePathname()} />;
 }
 
@@ -26,12 +26,12 @@ export function NavList({
   variant,
   pathname,
 }: {
-  variant: "sidebar" | "bottom";
+  variant: "top" | "bottom";
   pathname: string | null;
 }) {
-  if (variant === "sidebar") {
+  if (variant === "top") {
     return (
-      <ul className="flex flex-col gap-1">
+      <ul className="flex items-center gap-1">
         {SECTIONS.map((section) => {
           const active = isActive(pathname, section);
           return (
@@ -39,13 +39,13 @@ export function NavList({
               <Link
                 href={section.href}
                 aria-current={active ? "page" : undefined}
-                className={`group flex items-center gap-3 rounded-full px-4 py-2.5 text-[0.95rem] font-medium transition-colors ${
+                className={`flex items-center gap-2 rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors ${
                   active
                     ? "bg-cherry text-ivory"
                     : "text-ink hover:bg-blush/60"
                 }`}
               >
-                <SectionIcon id={section.id} className="size-5 shrink-0" />
+                <SectionIcon id={section.id} className="size-[1.1rem] shrink-0" />
                 {section.name}
               </Link>
             </li>

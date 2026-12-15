@@ -5,6 +5,8 @@ import { CopyButton } from "@/components/asset/CopyButton";
 import type { VenueMarket } from "@/lib/catalogue/live-types";
 import {
   CELL_STATE_LABELS,
+  pickedInCatalogueOrder,
+  type CellSource,
   type CompareCell,
   type CompareRow,
   type ComparisonModel,
@@ -13,6 +15,14 @@ import { formatUsd, formatUsdCompact, formatUtc } from "@/lib/format";
 
 /** Markets shown before "Show all". */
 const VENUES_SHOWN = 4;
+
+const SOURCE_LABEL: Record<CellSource, string> = { CoinGecko: "Source: CoinGecko", Research: "Source: Gekko research" };
+
+/** The one source shared by every sourced cell given, or null when there are none or they differ. */
+function sharedSource(cells: readonly (CompareCell | undefined)[]): CellSource | null {
+  const found = new Set(cells.flatMap((c) => (c?.source ? [c.source] : [])));
+  return found.size === 1 ? [...found][0] : null;
+}
 
 /**
  * Side-by-side table: one column per picked product, one row per field.
@@ -27,13 +37,13 @@ export function ComparisonTable({
   onToggleStudio,
 }: {
   model: ComparisonModel;
-  /** Picked products, in the order they were added. */
+  /** Picked products. Columns follow the catalogue order, like the product buttons, not the order these were added. */
   productIds: readonly string[];
   studioIds: readonly string[];
   onRemove: (productId: string) => void;
   onToggleStudio: (productId: string) => void;
 }) {
-  const products = productIds.flatMap((id) => model.products.find((p) => p.id === id) ?? []);
+  const products = pickedInCatalogueOrder(model.products, productIds);
   const scrollHint = products.length > 1;
 
   return (
@@ -45,7 +55,7 @@ export function ComparisonTable({
       ) : null}
       {/* relative: keeps the absolutely positioned sr-only labels inside this scroller, so they cannot widen the page. */}
       <div
-        className="relative snap-x scroll-pl-[7rem] overflow-x-auto rounded-[var(--radius-card)] border border-line bg-line sm:scroll-pl-[12rem]"
+        className="@container relative snap-x scroll-pl-[7rem] overflow-x-auto rounded-[var(--radius-card)] border border-line bg-line sm:scroll-pl-[12rem]"
         role="region"
         aria-label={`Comparison of ${products.length} ${model.assetName} products`}
         tabIndex={0}
@@ -56,8 +66,8 @@ export function ComparisonTable({
           style={{ "--cols": products.length } as React.CSSProperties}
         >
           <caption className="sr-only">
-            {model.assetName} tokenised products compared field by field. Values come from CoinGecko or
-            Gekko Studio’s research, as marked in each cell.
+            {model.assetName} tokenised products side by side. Each section, row or value names its source: CoinGecko or
+            Gekko’s research.
           </caption>
           <colgroup>
             <col className="w-[7rem] sm:w-[12rem]" />
@@ -68,7 +78,7 @@ export function ComparisonTable({
           <thead>
             <tr>
               <th scope="col" className="sticky left-0 z-20 bg-stone px-3 py-4 text-left align-bottom text-xs font-semibold tracking-wide text-ink-muted uppercase sm:px-4">
-                Field
+                Details
               </th>
               {products.map((p) => {
                 const inStudio = studioIds.includes(p.id);
@@ -107,8 +117,8 @@ export function ComparisonTable({
                           Open Studio
                         </Link>
                       ) : null}
-                      <Link href={`/trade?product=${p.id}`} className="text-cherry underline underline-offset-2" aria-label={`View ${label} in Trade`}>
-                        View in Trade
+                      <Link href={`/trade?product=${p.id}`} className="-my-1 inline-block py-1 text-cherry underline underline-offset-2" aria-label={`View trade details for ${label}`}>
+                        View trade details
                       </Link>
                     </p>
                   </th>
@@ -116,32 +126,48 @@ export function ComparisonTable({
               })}
             </tr>
           </thead>
-          {model.groups.map((group) => (
-            <tbody key={group.key}>
-              <tr>
-                <th
-                  scope="colgroup"
-                  colSpan={products.length + 1}
-                  className="bg-ink px-3 py-2 text-left text-xs font-bold tracking-[0.18em] text-ivory uppercase sm:px-4"
-                >
-                  <span className="sticky left-3">{group.label}</span>
-                </th>
-              </tr>
-              {group.rows.map((row) => (
-                <tr key={row.key}>
-                  <th scope="row" className="sticky left-0 z-10 border-t border-line bg-stone px-3 py-3 text-left align-top font-semibold sm:px-4">
-                    {row.label}
-                    {row.help ? <span className="mt-1 block text-xs leading-snug font-normal text-ink-muted">{row.help}</span> : null}
+          {model.groups.map((group) => {
+            // Sources are named once, at the widest level they hold for: the section, else the row, else each value.
+            const groupSource = sharedSource(group.rows.flatMap((row) => products.map((p) => row.cells[p.id])));
+            return (
+              <tbody key={group.key}>
+                <tr>
+                  <th
+                    scope="colgroup"
+                    colSpan={products.length + 1}
+                    className="bg-ink px-3 py-2 text-left text-xs font-bold tracking-[0.18em] text-ivory uppercase sm:px-4"
+                  >
+                    <span className="sticky left-3 inline-flex max-w-[calc(100cqw-1.5rem)] flex-wrap items-baseline gap-x-3 gap-y-0.5 sm:max-w-[calc(100cqw-2rem)]">
+                      {group.label}
+                      {groupSource ? (
+                        <span className="font-semibold tracking-normal text-blush normal-case">
+                          <span className="sr-only">. </span>
+                          {SOURCE_LABEL[groupSource]}
+                        </span>
+                      ) : null}
+                    </span>
                   </th>
-                  {products.map((p) => (
-                    <td key={p.id} className="border-t border-l border-line bg-ivory px-4 py-3 align-top">
-                      <Cell row={row} cell={row.cells[p.id]} productLabel={`${p.issuer} ${p.symbol}`} />
-                    </td>
-                  ))}
                 </tr>
-              ))}
-            </tbody>
-          ))}
+                {group.rows.map((row) => {
+                  const rowSource = groupSource ? null : sharedSource(products.map((p) => row.cells[p.id]));
+                  return (
+                    <tr key={row.key}>
+                      <th scope="row" className="sticky left-0 z-10 border-t border-line bg-stone px-3 py-2.5 text-left align-top font-semibold sm:px-4">
+                        {row.label}
+                        {row.help ? <span className="mt-0.5 block text-xs leading-snug font-normal text-ink-muted">{row.help}</span> : null}
+                        {rowSource ? <span className="mt-1 block text-xs font-normal text-ink-muted">{SOURCE_LABEL[rowSource]}</span> : null}
+                      </th>
+                      {products.map((p) => (
+                        <td key={p.id} className="border-t border-l border-line bg-ivory px-4 py-2.5 align-top">
+                          <Cell row={row} cell={row.cells[p.id]} productLabel={`${p.issuer} ${p.symbol}`} showSource={!groupSource && !rowSource} />
+                        </td>
+                      ))}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            );
+          })}
         </table>
       </div>
     </div>
@@ -158,7 +184,18 @@ const STATE_PILL: Record<Exclude<CompareCell["state"], "value">, string> = {
   loading: "border border-ink/20 text-ink-muted",
 };
 
-function Cell({ row, cell, productLabel }: { row: CompareRow; cell: CompareCell | undefined; productLabel: string }) {
+function Cell({
+  row,
+  cell,
+  productLabel,
+  showSource,
+}: {
+  row: CompareRow;
+  cell: CompareCell | undefined;
+  productLabel: string;
+  /** False when the section or row already names the source. */
+  showSource: boolean;
+}) {
   if (!cell) {
     return <span className="text-ink-muted">Not available</span>;
   }
@@ -178,7 +215,7 @@ function Cell({ row, cell, productLabel }: { row: CompareRow; cell: CompareCell 
           <div>
             <code className="block font-mono text-[0.78rem] leading-relaxed break-all">{cell.text}</code>
             <div className="mt-1 flex flex-wrap items-center gap-2">
-              {cell.copy ? <CopyButton value={cell.copy} label={`Copy ${productLabel} mint address`} /> : null}
+              {cell.copy ? <CopyButton value={cell.copy} label={`Copy ${productLabel} token address`} /> : null}
               {cell.href ? <ExternalLink href={cell.href}>Solana Explorer</ExternalLink> : null}
             </div>
           </div>
@@ -192,11 +229,7 @@ function Cell({ row, cell, productLabel }: { row: CompareRow; cell: CompareCell 
       ) : null}
 
       {cell.note ? <p className="mt-1 text-xs leading-snug text-ink-muted">{cell.note}</p> : null}
-      {cell.source ? (
-        <p className="mt-1 text-[0.68rem] font-semibold tracking-wide text-ink-muted uppercase">
-          {cell.source === "CoinGecko" ? "Source: CoinGecko" : "Source: research"}
-        </p>
-      ) : null}
+      {showSource && cell.source ? <p className="mt-1 text-xs text-ink-muted">{SOURCE_LABEL[cell.source]}</p> : null}
     </div>
   );
 }
@@ -214,7 +247,7 @@ function Flags({ v }: { v: VenueMarket }) {
   if (!v.isStale && !v.isAnomaly) return null;
   return (
     <span className="ml-1 inline-flex flex-wrap gap-1 align-middle">
-      {v.isStale ? <span className="rounded-full bg-butter px-1.5 text-[0.65rem] font-bold uppercase">Stale</span> : null}
+      {v.isStale ? <span className="rounded-full bg-butter px-1.5 text-[0.65rem] font-bold uppercase">Old price</span> : null}
       {v.isAnomaly ? (
         <span className="rounded-full border border-cherry px-1.5 text-[0.65rem] font-bold text-cherry-deep uppercase">Flagged by CoinGecko</span>
       ) : null}
@@ -222,34 +255,42 @@ function Flags({ v }: { v: VenueMarket }) {
   );
 }
 
+/** One figure in a venue: muted label, bold value (or "not provided"). */
+function Metric({ label, value }: { label: string; value: string | null }) {
+  return (
+    <>
+      <dt className="text-ink-muted">{label}</dt>
+      <dd className={value === null ? "text-ink-muted" : "font-semibold text-ink tabular-nums"}>{value ?? "not provided"}</dd>
+    </>
+  );
+}
+
 function VenueRow({ v, mode }: { v: VenueMarket; mode: "volume" | "depth" }) {
-  const missing = <span className="text-ink-muted">not provided</span>;
   return (
     <li className="border-t border-line py-1.5 first:border-t-0 first:pt-0">
-      <p className="font-semibold">
-        {v.venueName} <span className="font-normal text-ink-muted">{v.pair}</span>
+      <p className="leading-snug">
+        <span className="font-semibold">{v.venueName}</span> <span className="text-xs whitespace-nowrap text-ink-muted">{v.pair}</span>
         <Flags v={v} />
       </p>
-      {mode === "volume" ? (
-        <p className="text-xs text-ink-muted">
-          24h volume {v.volumeUsd === null ? missing : formatUsdCompact(v.volumeUsd)} · last trade{" "}
-          {v.lastTradedAt ? formatUtc(v.lastTradedAt) : missing}
-          {v.tradeUrl ? (
-            <>
-              {" · "}
-              <a href={v.tradeUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-cherry underline underline-offset-2">
-                venue page<span className="sr-only"> on {v.venueName} (opens in a new tab)</span>
-              </a>
-            </>
-          ) : null}
-        </p>
-      ) : (
-        <p className="text-xs text-ink-muted">
-          Spread {v.bidAskSpreadPercentage === null ? missing : `${v.bidAskSpreadPercentage.toFixed(2)}%`} · +2%{" "}
-          {v.costToMoveUpUsd === null ? missing : formatUsd(v.costToMoveUpUsd)} · −2%{" "}
-          {v.costToMoveDownUsd === null ? missing : formatUsd(v.costToMoveDownUsd)}
-        </p>
-      )}
+      <dl className="mt-0.5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-0.5 text-xs">
+        {mode === "volume" ? (
+          <>
+            <Metric label="24h volume" value={v.volumeUsd === null ? null : formatUsdCompact(v.volumeUsd)} />
+            <Metric label="Last trade" value={v.lastTradedAt ? formatUtc(v.lastTradedAt) : null} />
+          </>
+        ) : (
+          <>
+            <Metric label="Spread" value={v.bidAskSpreadPercentage === null ? null : `${v.bidAskSpreadPercentage.toFixed(2)}%`} />
+            <Metric label="+2% depth" value={v.costToMoveUpUsd === null ? null : formatUsd(v.costToMoveUpUsd)} />
+            <Metric label="−2% depth" value={v.costToMoveDownUsd === null ? null : formatUsd(v.costToMoveDownUsd)} />
+          </>
+        )}
+      </dl>
+      {mode === "volume" && v.tradeUrl ? (
+        <a href={v.tradeUrl} target="_blank" rel="noopener noreferrer" className="-mt-0.5 -mb-1 inline-block py-1 text-xs font-semibold text-cherry underline underline-offset-2">
+          Venue page<span className="sr-only"> on {v.venueName} (opens in a new tab)</span>
+        </a>
+      ) : null}
     </li>
   );
 }
@@ -279,10 +320,10 @@ function VenueList({
       ) : null}
       {mode === "volume" && (staleCount > 0 || flaggedCount > 0) ? (
         <p className="mt-0.5 text-xs text-ink-muted">
-          CoinGecko marks {[staleCount > 0 ? `${staleCount} as stale` : null, flaggedCount > 0 ? `${flaggedCount} as anomalous (flagged)` : null].filter(Boolean).join(" and ")}. They are listed with a label.
+          CoinGecko marks {[staleCount > 0 ? `${staleCount} as having an old price` : null, flaggedCount > 0 ? `${flaggedCount} as unusual` : null].filter(Boolean).join(" and ")}. Each one has a label.
         </p>
       ) : null}
-      <ul className="mt-1 text-sm">
+      <ul className="mt-1.5 text-sm">
         {first.map((v, i) => (
           <VenueRow key={`${v.venueId}-${v.pair}-${i}`} v={v} mode={mode} />
         ))}

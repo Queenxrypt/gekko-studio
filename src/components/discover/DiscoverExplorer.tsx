@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useState } from "react";
 import { CoinGeckoAttribution } from "@/components/attribution/CoinGeckoAttribution";
+import { KeyTerms } from "@/components/education/KeyTerms";
 import {
   CATEGORY_FILTERS,
   countByCategory,
@@ -38,15 +39,16 @@ export function DiscoverExplorer({
     CATEGORY_FILTERS.find((f) => f.id === category)?.label ?? "All";
 
   return (
-    <section aria-labelledby="catalogue-heading" className="mt-12">
+    <section aria-labelledby="catalogue-heading" className="mt-1 lg:mt-1">
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-        <div>
+        <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
           <h2
             id="catalogue-heading"
             className="font-display text-3xl font-bold tracking-tight"
           >
             Explore assets
           </h2>
+          <KeyTerms />
         </div>
 
         <div className="relative w-full md:max-w-sm">
@@ -80,7 +82,7 @@ export function DiscoverExplorer({
       <div
         role="group"
         aria-label="Filter by category"
-        className="mt-6 flex flex-wrap gap-2"
+        className="mt-5 flex flex-wrap gap-2"
       >
         {CATEGORY_FILTERS.map((filter) => {
           const pressed = filter.id === category;
@@ -99,7 +101,7 @@ export function DiscoverExplorer({
               {filter.label}
               <span
                 className={`rounded-full px-1.5 text-xs ${
-                  pressed ? "bg-ivory/20" : "bg-ink/5"
+                  pressed ? "bg-ink/20" : "bg-ink/5"
                 }`}
               >
                 {counts[filter.id]}
@@ -117,11 +119,11 @@ export function DiscoverExplorer({
           {category !== "all" ? ` in ${activeLabel}` : ""}
           {query.trim() ? ` matching “${query.trim()}”` : ""}.
         </p>
-        <CoinGeckoAttribution context="Prices combine the tokens that track each asset. They can differ from the asset’s own price." />
+        <CoinGeckoAttribution context="Indicative prices across tracked tokenised products and networks." />
       </div>
 
       {results.length > 0 ? (
-        <ul className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 2xl:grid-cols-4">
+        <ul className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {results.map((summary) => (
             <li key={summary.asset.id} className="flex">
               <AssetCard summary={summary} price={prices?.[summary.asset.id] ?? null} loading={prices === null} />

@@ -59,16 +59,12 @@ export function PortfolioView() {
   const loading = owner !== null && (current === null || current.nonce !== nonce);
 
   return (
-    <div className="mt-10 grid gap-10">
+    <div className="mt-5 grid gap-8">
       <section aria-labelledby="portfolio-wallet-heading" className={`${CARD} p-5 sm:p-7`}>
         <h2 id="portfolio-wallet-heading" className={SECTION_TITLE}>
           Wallet
         </h2>
-        <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-ink-muted">
-          Portfolio only reads. It shows what this Solana address holds right now. It never asks you to sign, send or
-          approve anything.
-        </p>
-        <div className="mt-4">
+        <div className="mt-3">
           <WalletPanel
             state={wallet}
             supported={supported}
@@ -83,6 +79,10 @@ export function PortfolioView() {
             noWalletText="Install or unlock a Solana wallet to see what your address holds. Discover, Compare and Studio work without one."
           />
         </div>
+        <p className="mt-3 max-w-[62ch] text-xs leading-snug text-ink-muted">
+          Portfolio only reads. It shows what this Solana address holds right now. It never asks you to sign, send or
+          approve anything.
+        </p>
         {owner ? (
           <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
             <button type="button" className={BUTTON} onClick={() => setNonce((n) => n + 1)} disabled={loading}>
@@ -120,16 +120,12 @@ export function PortfolioView() {
 
 function Disconnected() {
   return (
-    <section aria-label="Not connected" className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" data-testid="portfolio-disconnected">
-      <p className="font-display text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
-        Connect a wallet to see what it actually holds.
-      </p>
-      <div className="grid gap-3 text-sm leading-relaxed">
+    <section aria-label="Not connected" className="-mt-3 max-w-[75ch] space-y-1.5 text-sm leading-snug text-ink-muted" data-testid="portfolio-disconnected">
         <p>
-          You will see SOL, USDC and any tokenised products in the Gekko Studio catalogue, identified by exact mint matches, with
+          <strong className="font-semibold text-ink">Connect a wallet to see what it actually holds.</strong> You will see SOL, USDC and any tokenised products in the Gekko Studio catalogue, identified by exact mint matches, with
           live CoinGecko token prices where they are available. Other tokens are listed by mint address only.
         </p>
-        <p className="text-ink-muted">
+        <p>
           Portfolio shows current holdings only. It does not track what you paid, profit or loss, returns or past
           transactions, and nothing here is a recommendation. Your{" "}
           <Link href="/studio" className={LINK}>
@@ -137,7 +133,6 @@ function Disconnected() {
           </Link>{" "}
           is kept separately in this browser.
         </p>
-      </div>
     </section>
   );
 }

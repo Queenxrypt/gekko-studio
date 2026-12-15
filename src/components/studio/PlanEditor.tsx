@@ -280,7 +280,7 @@ export function PlanEditor({
                 <div className="mt-2 flex justify-end">
                   <button
                     type="button"
-                    className="text-xs font-semibold text-ink-muted underline underline-offset-2 hover:text-cherry"
+                    className="-my-1 py-1 text-xs font-semibold text-ink-muted underline underline-offset-2 hover:text-cherry"
                     onClick={() => {
                       setNotice(null);
                       update((d) => updateScenario(d, active, excludeFromScenario(d.scenarios[active], line.productId)));

@@ -40,12 +40,12 @@ export type CellState =
   | "loading";
 
 export const CELL_STATE_LABELS: Record<Exclude<CellState, "value">, string> = {
-  stale: "Stale",
+  stale: "Older data",
   "not-provided": "Not provided",
   "not-available": "Not available",
   "not-checked": "Not checked",
-  "unavailable-from-source": "Unavailable from source",
-  problem: "Mismatch",
+  "unavailable-from-source": "Couldn’t load",
+  problem: "Doesn’t match",
   loading: "Loading",
 };
 
@@ -95,7 +95,7 @@ export interface CompareRow {
 }
 
 export interface CompareGroup {
-  key: "identity" | "market" | "venues" | "information";
+  key: "identity" | "information" | "market" | "venues" | "token";
   label: string;
   rows: CompareRow[];
 }
@@ -124,6 +124,15 @@ export interface ComparisonModel {
   groups: CompareGroup[];
 }
 
+/**
+ * The picked products in the model's catalogue order: the same order as Compare's
+ * product buttons, whatever order they were picked in. IDs not in the model are dropped.
+ */
+export function pickedInCatalogueOrder(products: readonly CompareProduct[], pickedIds: readonly string[]): CompareProduct[] {
+  const picked = new Set(pickedIds);
+  return products.filter((p) => picked.has(p.id));
+}
+
 // ---------- cell helpers ----------
 
 const cell = (state: CellState, text: string | null, note: string | null, source: CellSource | null, extra: Partial<CompareCell> = {}): CompareCell => ({ state, text, note, source, ...extra });
@@ -143,24 +152,24 @@ function liveContext(live: AssetLiveView | null, productId: string): LiveContext
     kind: "data",
     stale,
     staleNote: stale
-      ? `Refresh failed at ${formatUtc(live.failedAt)} (${describeFailure(live.reason)}) Showing data fetched at ${formatUtc(live.fetchedAt)}.`
+      ? `Couldn’t be refreshed. From ${formatUtc(live.fetchedAt)}.`
       : null,
     view: live.products[productId],
     marketFailure: live.marketFailure ? describeFailure(live.marketFailure) : null,
   };
 }
 
-const NOT_INTEGRATED_NOTE = "Live CoinGecko data is not enabled for this asset yet.";
+const NOT_INTEGRATED_NOTE = "Prices aren’t available for this asset yet.";
 
 function unmatchedNote(view: ProductLiveView | undefined): string {
   switch (view?.check.status) {
     case "not-linked":
     case undefined:
-      return "No CoinGecko token ID is recorded for this product.";
+      return "This product isn’t linked to CoinGecko yet.";
     case "not-found":
-      return "CoinGecko did not return this product, so no live data is shown.";
+      return "CoinGecko has no details for this product right now.";
     default:
-      return "Hidden because the CoinGecko identity check did not match.";
+      return "Hidden because CoinGecko’s details for this token don’t match ours.";
   }
 }
 
@@ -174,10 +183,10 @@ function marketCell(ctx: LiveContext, pick: (m: MarketView) => string | null, no
   if (!market) {
     return ctx.marketFailure
       ? cell("unavailable-from-source", null, ctx.marketFailure, "CoinGecko")
-      : cell("not-provided", null, ctx.view.marketNote ?? "CoinGecko returned no market data for this token.", "CoinGecko");
+      : cell("not-provided", null, ctx.view.marketNote ?? "CoinGecko has no market data for this token.", "CoinGecko");
   }
   const text = pick(market);
-  if (text === null) return cell("not-provided", null, "CoinGecko returned no value for this field.", "CoinGecko");
+  if (text === null) return cell("not-provided", null, "CoinGecko doesn’t give a figure for this.", "CoinGecko");
   if (ctx.stale) return cell("stale", text, ctx.staleNote, "CoinGecko");
   if (market.providerStale) {
     return cell("stale", text, "CoinGecko has not updated this token's market data for over 30 minutes.", "CoinGecko");
@@ -200,7 +209,7 @@ function venueCell(ctx: LiveContext, venues: AssetVenueView | null, productId: s
   if (list.length === 0) return cell("not-provided", null, "CoinGecko lists no markets for this token.", "CoinGecko");
   const text = `${list.length} ${list.length === 1 ? "market" : "markets"}`;
   if (venues.state === "stale") {
-    return cell("stale", text, `Refresh failed at ${formatUtc(venues.failedAt)}. Showing markets fetched at ${formatUtc(venues.fetchedAt)}.`, "CoinGecko", { venues: list });
+    return cell("stale", text, `Couldn’t be refreshed. From ${formatUtc(venues.fetchedAt)}.`, "CoinGecko", { venues: list });
   }
   return cell("value", text, null, "CoinGecko", { venues: list });
 }
@@ -224,6 +233,7 @@ export function buildComparison(
     market: [] as CompareRow[],
     venues: [] as CompareRow[],
     information: [] as CompareRow[],
+    token: [] as CompareRow[],
   };
   const row = (group: keyof typeof rows, key: RowKey, label: string, help: string | null, build: (p: TokenisedProduct, ctx: LiveContext) => CompareCell) => {
     const cells: Record<string, CompareCell> = {};
@@ -234,31 +244,31 @@ export function buildComparison(
     ctx.kind === "data" && ctx.view?.check.status === "matched" ? ctx.view.check : null;
 
   // Identity
-  row("identity", "underlying", "Underlying asset", "What the token tracks. Not a holding of the asset itself.", () =>
+  row("identity", "underlying", "Underlying asset", "What the token tracks. Holding the token isn’t the same as holding the asset.", () =>
     cell("value", `${asset.name} (${asset.ticker})`, `${CATEGORY_LABELS[asset.category]} · ${asset.tickerContext}`, "Research"),
   );
   row("identity", "product-name", "Product name", null, (p, ctx) => {
     const m = matched(ctx);
     if (m) return cell(ctx.kind === "data" && ctx.stale ? "stale" : "value", m.tokenName, `Symbol ${p.symbol}`, "CoinGecko");
-    return cell("value", p.symbol, "Symbol from Gekko Studio’s research.", "Research");
+    return cell("value", p.symbol, null, "Research");
   });
   row("identity", "issuer", "Issuer", null, (p, ctx) => {
     const m = matched(ctx);
-    if (m) return cell(ctx.kind === "data" && ctx.stale ? "stale" : "value", m.issuerName, `CoinGecko issuer ID ${m.issuerId}`, "CoinGecko");
-    return cell("value", p.issuer, "From Gekko Studio’s research.", "Research");
+    if (m) return cell(ctx.kind === "data" && ctx.stale ? "stale" : "value", m.issuerName, null, "CoinGecko");
+    return cell("value", p.issuer, null, "Research");
   });
   row("identity", "network", "Network", null, (p) => cell("value", p.network === "solana" ? "Solana" : p.network, null, "Research"));
-  row("identity", "mint", "Solana mint", "Full address. Check it character by character before using it anywhere.", (p) =>
-    cell("value", p.mint, "From Gekko Studio’s research.", "Research", { copy: p.mint, href: `https://explorer.solana.com/address/${p.mint}` }),
+  row("token", "mint", "Token address", "The token’s unique ID on Solana. Names can be copied, so check the full address before using it anywhere.", (p) =>
+    cell("value", p.mint, null, "Research", { copy: p.mint, href: `https://explorer.solana.com/address/${p.mint}` }),
   );
-  row("identity", "coingecko-check", "CoinGecko identity check", "Exact Solana mint, token ID and issuer ID. Not an onchain check.", (_p, ctx) => {
+  row("token", "coingecko-check", "CoinGecko listing", "Whether CoinGecko lists the same token address and issuer.", (_p, ctx) => {
     if (ctx.kind === "loading") return cell("loading", null, "Checking CoinGecko…", null);
     if (ctx.kind === "not-integrated") return cell("not-available", null, NOT_INTEGRATED_NOTE, null);
     if (ctx.kind === "unavailable") return cell("unavailable-from-source", null, ctx.reason, "CoinGecko");
     const status = ctx.view?.check.status;
     if (status === "matched") return cell(ctx.stale ? "stale" : "value", "Matches CoinGecko", ctx.staleNote, "CoinGecko");
     if (status === "mint-mismatch" || status === "identity-mismatch") {
-      return cell("problem", null, "CoinGecko's record does not match the curated mint, token or issuer. Live data is hidden.", "CoinGecko");
+      return cell("problem", null, "CoinGecko’s details for this token don’t match ours, so its prices are hidden.", "CoinGecko");
     }
     return cell("not-available", null, unmatchedNote(ctx.view), null);
   });
@@ -273,31 +283,31 @@ export function buildComparison(
     row("market", "change-24h", "24h price change", null, (_p, ctx) =>
       marketCell(ctx, (m) => (m.priceChangePercentage24h === null ? null : formatSignedPercent(m.priceChangePercentage24h))),
     );
-    row("market", "market-cap", "Market cap", "CoinGecko's figure across every network it tracks for this token, not Solana only.", (_p, ctx) =>
+    row("market", "market-cap", "Market cap", "Across every network, not Solana only.", (_p, ctx) =>
       marketCell(ctx, (m) => (m.marketCap === null ? null : formatUsdCompact(m.marketCap))),
     );
-    row("market", "volume-24h", "24h volume", "CoinGecko's figure across every network and exchange it tracks, not Solana only.", (_p, ctx) =>
+    row("market", "volume-24h", "24h volume", "Across every network and exchange, not Solana only.", (_p, ctx) =>
       marketCell(ctx, (m) => (m.totalVolume === null ? null : formatUsdCompact(m.totalVolume))),
     );
-    row("market", "market-updated", "Last updated", "When CoinGecko last updated this token's market data.", (_p, ctx) =>
+    row("market", "market-updated", "Last updated", "When CoinGecko last updated this token’s price and market data.", (_p, ctx) =>
       marketCell(ctx, (m) => (m.lastUpdated === null ? null : formatUtc(m.lastUpdated))),
     );
   }
 
   // Trading venues (CoinGecko tickers). Same collapse rule.
   if (integrated) {
-    const venueHelp = "Markets CoinGecko attributes to this token. CoinGecko gives no network for a market, so none is shown.";
+    const venueHelp = "Where CoinGecko lists this token as trading. Some may be on networks other than Solana.";
     row("venues", "venues", "Trading venues", venueHelp, (p, ctx) => venueCell(ctx, venues, p.id));
-    row("venues", "spread-depth", "Spread and 2% depth", "Per market, as CoinGecko reports them. Depth is the USD needed to move the price 2% up or down.", (p, ctx) =>
+    row("venues", "spread-depth", "Spread and depth", "Spread is the gap between buying and selling prices. Depth is how many US dollars would move the price by 2%.", (p, ctx) =>
       venueCell(ctx, venues, p.id),
     );
   }
 
   // Information
-  row("information", "product-info", "Product information", "CoinGecko's page for the token. Not issuer documentation.", (_p, ctx) => {
+  row("token", "product-info", "More information", "CoinGecko’s page for the token. It isn’t written by the issuer.", (_p, ctx) => {
     const m = matched(ctx);
     if (m) {
-      return cell("value", "CoinGecko token page", `Token ID ${m.tokenId}`, "CoinGecko", { href: `https://www.coingecko.com/en/coins/${m.tokenId}` });
+      return cell("value", "CoinGecko token page", null, "CoinGecko", { href: `https://www.coingecko.com/en/coins/${m.tokenId}` });
     }
     if (ctx.kind === "loading") return cell("loading", null, "Checking CoinGecko…", null);
     if (ctx.kind === "unavailable") return cell("unavailable-from-source", null, ctx.reason, "CoinGecko");
@@ -317,10 +327,11 @@ export function buildComparison(
 
   const groups: CompareGroup[] = (
     [
-      ["identity", "Identity"],
-      ["market", "Market data"],
-      ["venues", "Trading venues"],
-      ["information", "Information"],
+      ["identity", "The product"],
+      ["information", "What you get and who can buy"],
+      ["market", "Price and market"],
+      ["venues", "Where it trades"],
+      ["token", "Token details"],
     ] as const
   )
     .filter(([key]) => rows[key].length > 0)

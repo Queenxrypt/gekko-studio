@@ -19,6 +19,8 @@
   --color-ink-muted: #5c5252;
   --color-stone: #fdf6ed;
   --color-line: #e9dcd0;
+  /* Price movement on Discover cards: gain is green, loss uses cherry-deep, unchanged uses ink-muted. Each is at least 4.5:1 on stone and ivory. */
+  --color-gain: #1e7a3c;
 
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
@@ -33,6 +35,9 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    /* Height of the sticky top bar (AppShell). Keeps jumped-to and focused elements clear of it. */
+    --header-height: 4rem;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
   }
 
   /* Below lg the bottom navigation is fixed: keep focused or scrolled-to
@@ -40,6 +45,11 @@
   @media (width < 64rem) {
     html {
       scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+    }
+
+    /* No page scrolling behind the bottom sheet. */
+    html:has(dialog:modal) {
+      overflow: hidden;
     }
   }
 

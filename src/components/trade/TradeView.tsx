@@ -5,7 +5,6 @@ import { useEffect, useReducer, useRef, useState } from "react";
 import { CoinGeckoAttribution, OnchainAttribution } from "@/components/attribution/CoinGeckoAttribution";
 import { CopyButton } from "@/components/asset/CopyButton";
 import { IssuerDetails } from "@/components/asset/IssuerDetails";
-import { KeyTerms } from "@/components/education/KeyTerms";
 import { BUTTON, BUTTON_SOLID, CARD, LINK, SECTION_TITLE, Segmented } from "@/components/studio/ui";
 import { apiErrorMessage } from "@/lib/api-error";
 import { issuerFacts, mainPowers, whoCanBuy } from "@/lib/catalogue/issuer-facts";
@@ -545,7 +544,6 @@ export function TradeView({
           ) : null}
         </section>
       </div>
-      <KeyTerms terms={["wallet", "swap", "slippage", "liquidity", "mint"]} />
     </div>
   );
 }

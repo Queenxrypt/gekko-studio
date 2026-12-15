@@ -13,7 +13,7 @@ export function PriceTag({ price, loading = false, large = false }: { price: Ass
       {price ? (
         <>
           <p className="mt-0.5 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-            <span className={`font-display font-bold tabular-nums ${large ? "text-4xl sm:text-5xl" : "text-[1.7rem] leading-tight"}`}>{formatUsd(price.priceUsd)}</span>
+            <span className={`font-display font-bold tabular-nums ${large ? "text-4xl sm:text-5xl" : "text-2xl leading-tight"}`}>{formatUsd(price.priceUsd)}</span>
             {price.change24hPct !== null ? <Change pct={price.change24hPct} /> : null}
           </p>
           {price.stale ? <p className="mt-1 text-xs text-ink-muted">Older price, from {formatUtc(price.at)}</p> : null}
@@ -25,13 +25,19 @@ export function PriceTag({ price, loading = false, large = false }: { price: Ass
   );
 }
 
+/** 24h change, coloured by direction wherever it appears: green up, red down, grey unchanged. */
 export function Change({ pct }: { pct: number }) {
   const rounded = Math.round(pct * 100) / 100;
   const direction = rounded > 0 ? "up" : rounded < 0 ? "down" : "flat";
   return (
     <span className="text-sm font-semibold whitespace-nowrap tabular-nums" data-direction={direction}>
-      <span aria-hidden="true">{direction === "up" ? "▲ " : direction === "down" ? "▼ " : ""}</span>
-      {formatSignedPercent(pct)} <span className="font-normal text-ink-muted">24h</span>
+      <span className={TONE[direction]}>
+        <span aria-hidden="true">{direction === "up" ? "▲ " : direction === "down" ? "▼ " : ""}</span>
+        {formatSignedPercent(pct)}
+      </span>{" "}
+      <span className="font-normal text-ink-muted">24h</span>
     </span>
   );
 }
+
+const TONE = { up: "text-gain", down: "text-cherry-deep", flat: "text-ink-muted" } as const;

@@ -6,12 +6,13 @@ import { CoinGeckoAttribution } from "@/components/attribution/CoinGeckoAttribut
 import { LiveProductsSection } from "@/components/asset/LiveProductsSection";
 import { ProductsSection } from "@/components/asset/ProductsSection";
 import { AssetGraphic } from "@/components/discover/AssetGraphic";
-import { getAssetTheme, getGraphicKind } from "@/components/discover/assetTheme";
+import { getGraphicKind } from "@/components/discover/assetTheme";
 import { PriceTag } from "@/components/discover/PriceTag";
 import { PageFrame } from "@/components/shell/PageFrame";
+import { BuyingNotice } from "@/components/trade/BuyingNotice";
 import { getAssetSummaries, getAssetSummary } from "@/lib/catalogue";
 import { getAssetPrices } from "@/lib/catalogue/live.server";
-import { CATEGORY_LABELS } from "@/lib/catalogue/types";
+import { CATEGORY_SINGULAR, type UnderlyingAsset } from "@/lib/catalogue/types";
 
 export function generateStaticParams() {
   return getAssetSummaries().map((s) => ({ assetId: s.asset.id }));
@@ -34,58 +35,49 @@ export default async function AssetDetailPage(
   if (!summary) notFound();
 
   const { asset } = summary;
-  const theme = getAssetTheme(asset.id);
 
   return (
     <PageFrame>
       <Link
         href="/discover"
-        className="inline-flex items-center gap-1 text-sm font-semibold text-ink hover:text-cherry"
+        className="-my-0.5 inline-flex items-center gap-1 py-0.5 text-sm font-semibold text-ink hover:text-cherry"
       >
         <span aria-hidden="true">←</span> Discover
       </Link>
 
-      {/* Header: the underlying asset */}
-      <header
-        className={`relative isolate mt-4 overflow-hidden rounded-[2.25rem] px-6 py-8 sm:px-10 sm:py-10 ${theme.panel} ${theme.ink}`}
-      >
-        <AssetGraphic
-          kind={getGraphicKind(asset.category)}
-          accentClass={theme.accent}
-          className="absolute -right-4 -bottom-4 -z-10 size-48 sm:size-64"
-        />
-        <p
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-6 right-6 -z-10 hidden font-display text-[7rem] leading-none font-extrabold tracking-[-0.06em] opacity-15 sm:block sm:text-[11rem]"
-        >
-          {asset.ticker}
-        </p>
-        <span
-          className={`inline-block rounded-full px-3 py-1 text-[0.7rem] font-bold tracking-wide uppercase ${theme.chip}`}
-        >
-          {CATEGORY_LABELS[asset.category]}
-        </span>
-        <h1 className="mt-4 font-display text-5xl font-extrabold tracking-[-0.045em] sm:text-7xl">
-          {asset.name}
-        </h1>
-        <p className="mt-2 text-lg">
-          {asset.identity} · {asset.ticker} ({asset.tickerContext})
-        </p>
-        <p className="mt-1 max-w-[48ch]">{asset.description}</p>
+      {/* Header: the underlying asset. Editorial, directly on the ivory page, like the Discover hero. */}
+      <header className="mt-4 grid items-end gap-x-10 sm:mt-6 sm:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="min-w-0">
+          <span className="inline-block rounded-full bg-blush px-3 py-1 text-[0.7rem] font-bold tracking-wide text-ink uppercase">
+            {CATEGORY_SINGULAR[asset.category]}
+          </span>
+          <h1 className="mt-3 font-display text-5xl leading-[0.95] font-extrabold tracking-[-0.045em] text-ink sm:text-6xl lg:text-7xl">
+            {asset.name}
+          </h1>
+          <p className="mt-4 leading-snug text-ink sm:text-lg">
+            {asset.identity} · {asset.ticker} ({asset.tickerContext})
+          </p>
+          <p className="mt-1 max-w-[60ch] text-sm leading-snug text-ink-muted sm:text-base">{asset.description}</p>
+        </div>
+        {/* Decorative: the asset's card artwork in the brand cherry, with its ticker. Hidden on phones to keep products close. */}
+        <div aria-hidden="true" className="relative hidden size-36 sm:block lg:size-48">
+          <AssetGraphic kind={getGraphicKind(asset.category)} accentClass="fill-cherry" className="absolute inset-0 size-full" />
+          <p className="absolute top-0 left-0 font-display text-3xl leading-none font-extrabold tracking-[-0.05em] text-ink lg:text-4xl">
+            {asset.ticker}
+          </p>
+        </div>
       </header>
 
-      <section aria-label="Price" className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+      <section aria-label="Price" className="mt-5 flex flex-wrap items-end justify-between gap-x-10 gap-y-1 border-t border-line pt-4 sm:mt-8 sm:pt-6">
         <Suspense fallback={<PriceTag price={null} loading large />}>
           <LivePrice assetId={asset.id} />
         </Suspense>
-        <div className="max-w-[46ch] space-y-1 text-sm leading-relaxed text-ink-muted">
-          <p>
-            This is the combined price of tokens that track {asset.name}, on every network. It can differ from{" "}
-            {asset.category === "commodities" ? "the metal’s own price" : "the price on the stock exchange"}.
-          </p>
-          <CoinGeckoAttribution />
-        </div>
+        <CoinGeckoAttribution context={`Indicative price across tracked tokenised ${asset.name} products and networks.`} />
       </section>
+
+      <AssetVersusToken asset={asset} />
+
+      <BuyingNotice tone="quiet" productIds={summary.products.map((p) => p.id)} className="mt-3 sm:mt-8" />
 
       {asset.coingecko ? (
         <Suspense fallback={<ProductsSection summary={summary} live={null} />}>
@@ -94,18 +86,38 @@ export default async function AssetDetailPage(
       ) : (
         <ProductsSection summary={summary} live={{ state: "not-integrated" }} />
       )}
-
-      <aside className="mt-10 rounded-[var(--radius-card)] bg-blush/60 p-6 text-sm leading-relaxed sm:p-7">
-        <h2 className="font-display text-xl font-bold">A token isn’t the asset itself</h2>
-        <p className="mt-2 max-w-[70ch]">
-          {asset.identity} trades in its usual markets. The products above are separate tokens that track it, made by separate issuers. What you
-          get, and whether you may buy, depends on the issuer’s terms. Being listed here isn’t a recommendation or a sign that you can buy.
-        </p>
-      </aside>
     </PageFrame>
   );
 }
 
 async function LivePrice({ assetId }: { assetId: string }) {
   return <PriceTag price={(await getAssetPrices())[assetId] ?? null} large />;
+}
+
+const THING = { stocks: "share", etfs: "fund share", commodities: "metal" } as const;
+
+/** What the asset is and what a token of it is. Two short panels, side by side at every width, so products stay close. */
+function AssetVersusToken({ asset }: { asset: UnderlyingAsset }) {
+  const thing = THING[asset.category];
+  return (
+    <section aria-labelledby="versus-heading" className="mt-7 sm:mt-12">
+      <h2 id="versus-heading" className="font-display text-[1.75rem] leading-tight font-extrabold tracking-[-0.03em] sm:text-4xl">
+        Underlying asset vs tokenised product
+      </h2>
+      <div className="mt-4 grid grid-cols-2 gap-2 text-sm leading-snug sm:mt-6 sm:gap-5 sm:leading-relaxed">
+        <div className="rounded-3xl border-2 border-ink p-3.5 sm:p-6">
+          <h3 className="text-xs font-semibold text-ink-muted sm:text-sm">Underlying asset</h3>
+          <p className="mt-1 font-display text-base leading-tight font-bold sm:text-xl">{asset.name}</p>
+          <p className="mt-1.5">
+            The {thing} itself{asset.category === "commodities" ? "" : `, traded on ${asset.tickerContext}`}. Gekko doesn’t offer it.
+          </p>
+        </div>
+        <div className="rounded-3xl bg-blush p-3.5 sm:p-6">
+          <h3 className="text-xs font-semibold sm:text-sm">Tokenised product</h3>
+          <p className="mt-1 font-display text-base leading-tight font-bold sm:text-xl">A token that tracks it</p>
+          <p className="mt-1.5">Not the {thing} itself. Its issuer sets the terms, and its price can differ.</p>
+        </div>
+      </div>
+    </section>
+  );
 }

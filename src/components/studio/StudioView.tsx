@@ -11,7 +11,6 @@ import { PlanEditor, PortfolioValueField } from "./PlanEditor";
 import { PurchasePreview } from "./PurchasePreview";
 import { ScenarioComparison } from "./ScenarioComparison";
 import { StudioProducts } from "./StudioProducts";
-import { Note } from "./ui";
 
 /**
  * Studio: a planning workspace. Everything is computed in the browser from
@@ -69,7 +68,7 @@ export function StudioView() {
               <PortfolioValueField valueInput={draft.valueInput} parsed={parsed} update={update} />
               <PlanEditor key={active} draft={draft} plan={plans[active]} facts={facts} update={update} />
             </div>
-            <div className="lg:sticky lg:top-6 lg:col-span-5">
+            <div className="lg:sticky lg:top-[calc(var(--header-height)+1.5rem)] lg:col-span-5">
               <AllocationChart plan={plans[active]} scenarioName={name} facts={facts} studioIds={studioIds} />
             </div>
           </div>
@@ -85,13 +84,16 @@ export function StudioView() {
         </>
       ) : null}
 
-      <div className="mt-8">
-        <Note>
-          <strong>A plan, not a portfolio.</strong> Studio does not hold, buy or track anything and does not give
-          advice. Your products and plans are saved in this browser only: they are not synced to other devices and are
-          lost if you clear this site’s data.
-        </Note>
-      </div>
+      <section aria-label="About Studio" className="mt-8 max-w-[75ch] space-y-1.5 text-sm leading-snug text-ink-muted">
+        <p>
+          <strong className="font-semibold text-ink">Planning tool.</strong> Studio helps you experiment with
+          hypothetical allocations. It doesn’t hold assets, carry out transactions or give investment advice.
+        </p>
+        <p>
+          <strong className="font-semibold text-ink">Browser storage.</strong> Your products and plans are saved in this
+          browser only. They aren’t synced across devices and may be lost if you clear this site’s data.
+        </p>
+      </section>
     </div>
   );
 }

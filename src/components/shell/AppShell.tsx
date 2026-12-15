@@ -2,15 +2,18 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { GekkoLogo } from "@/components/brand/GekkoLogo";
 import { NavList, PrimaryNav } from "./PrimaryNav";
+import { SiteFooter } from "./SiteFooter";
 
 /**
  * Shared application shell.
- * Desktop (lg and up): persistent left sidebar.
- * Mobile and tablet: compact top bar plus fixed bottom navigation.
+ * Desktop (lg and up): sticky top bar with the logo and the five sections.
+ * Mobile and tablet: the same bar with the logo only, plus fixed bottom navigation.
+ * The bar's height is --header-height in globals.css, which also keeps
+ * scrolled-to and focused elements clear of it.
  */
 export function AppShell({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[16.5rem_1fr]">
+    <div className="flex min-h-dvh flex-col pb-[calc(4.25rem+env(safe-area-inset-bottom))] lg:pb-0">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-ivory"
@@ -18,30 +21,26 @@ export function AppShell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
 
-      {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-stone px-5 py-7 lg:flex">
-        <Link href="/discover" aria-label="Gekko Studio, go to Discover">
-          <GekkoLogo />
-        </Link>
-        <nav aria-label="Primary" className="mt-10">
-          <Suspense fallback={<NavList variant="sidebar" pathname={null} />}>
-            <PrimaryNav variant="sidebar" />
-          </Suspense>
-        </nav>
-      </aside>
-
-      {/* Mobile top bar */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-ivory/95 px-4 py-3 backdrop-blur-sm lg:hidden">
-        <Link href="/discover" aria-label="Gekko Studio, go to Discover">
-          <GekkoLogo className="scale-90 origin-left" />
-        </Link>
+      <header className="sticky top-0 z-30 h-[var(--header-height)] border-b border-line bg-ivory/95 backdrop-blur-sm">
+        <div className="mx-auto flex h-full w-full max-w-[90rem] items-center justify-between gap-8 px-4 sm:px-6 lg:px-10">
+          <Link href="/discover" aria-label="Gekko Studio, go to Discover">
+            <GekkoLogo className="origin-left scale-90 lg:scale-100" />
+          </Link>
+          <nav aria-label="Primary" className="hidden lg:block">
+            <Suspense fallback={<NavList variant="top" pathname={null} />}>
+              <PrimaryNav variant="top" />
+            </Suspense>
+          </nav>
+        </div>
       </header>
 
       {/* Single main landmark: Next keeps previously visited routes mounted
           but hidden, so pages must not each render their own id="main". */}
-      <main id="main" tabIndex={-1} className="min-w-0 pb-[calc(6rem+env(safe-area-inset-bottom))] focus:outline-none lg:pb-0">
+      <main id="main" tabIndex={-1} className="w-full min-w-0 flex-1 focus:outline-none">
         {children}
       </main>
+
+      <SiteFooter />
 
       {/* Mobile bottom navigation */}
       <nav

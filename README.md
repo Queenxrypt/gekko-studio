@@ -120,7 +120,7 @@ Studio is a planning workspace. It runs entirely in the browser from the curated
 - **Allocations:** a slider and a percentage field per product. "Keep 100%" (the default) moves the other shares in proportion when one changes; "Edit separately" changes only the edited share, caps it at what is left of 100% and shows the rest as unallocated. Switching back to "Keep 100%" when the total is not 100% asks before scaling. A new plan starts with an equal split; products added later start at 0%.
 - **Concentration:** an interactive breakdown of the active scenario by product, underlying asset, issuer or category, using only catalogue fields.
 - **Scenarios:** Scenario A and Scenario B, each with its own products and shares, compared side by side by product, asset, issuer or category. The change column is B minus A in percentage points.
-- **Purchase preview:** the planned dollar amount for each product, labelled as a planning preview. Each product has a "View in Trade" link to that single product; there is no buy button or wallet request, and token quantities are not estimated.
+- **Purchase preview:** the planned dollar amount for each product, labelled as a planning preview. Each product has a "View trade details" link to that single product; there is no buy button or wallet request, and token quantities are not estimated.
 - **Exact maths:** shares are integer basis points and amounts integer cents (`BigInt`), split by largest remainder, so product amounts plus the unallocated part always equal the portfolio value to the cent (`src/lib/studio/`).
 - **Storage:** saved in this browser's `localStorage` only. Not synced across devices, and lost if site data is cleared.
 
@@ -262,7 +262,7 @@ Endpoints the application calls:
 
 | Endpoint | Used for |
 |---|---|
-| `GET /rwas/markets?vs_currency=usd&ids=…` | Discover: the "Tokenised market price" and 24h change of every underlying asset, in one request. This is the combined price of the tokens, not the share or metal price. |
+| `GET /rwas/markets?vs_currency=usd&ids=…` | Discover: the "Tokenised market price" and 24h change of every underlying asset, in one request. This is CoinGecko's indicative price across the tracked tokenised products and networks for the asset (Gekko does not average or add token prices), not the share or metal price. |
 | `GET /rwas/{id}?tokens=true` (e.g. `/rwas/apple`) | The underlying asset's tokenised products, each with its CoinGecko token ID, issuer and contract address on each network |
 | `GET /coins/markets?vs_currency=usd&ids=…&precision=full` | Market data for each matched product. CoinGecko documents that an RWA token ID is also a coin ID. Portfolio also requests `ids=solana,usd-coin` to value SOL, wrapped SOL and USDC holdings. |
 | `GET /rwas/{id}/tickers?depth=true&dex_pair_format=symbol&order=volume_desc&page=N` | Compare only: trading venues for each matched product, with per-market 24h volume, bid-ask spread and 2% order book depth |
@@ -273,8 +273,8 @@ Endpoints the application calls:
 How the data is used:
 - **Product identity check.** Each curated product records a Solana mint, a CoinGecko token ID and a CoinGecko issuer ID. On each live load, the app finds the CoinGecko token whose `solana` address equals the curated mint exactly (case-sensitive), then requires the recorded token ID and issuer ID. A mismatch, duplicate or missing token is shown as unresolved, and its market data is hidden. Names and tickers are never used to match.
 - **Market fields shown** for matched products: price in USD, 24h price change, market cap, 24h volume and CoinGecko's last-updated time. Market cap and volume cover every network CoinGecko tracks for the token, and are labelled that way. A field CoinGecko does not return is shown as not provided, never as zero. `market_cap_rank` is not shown, because Gekko Studio does not rank products.
-- **Trading venues (Compare).** A ticker is attributed to a product only when the product's identity matched (above) and the ticker's `coin_id` equals the product's CoinGecko token ID exactly. Each market is listed with its own 24h volume, bid-ask spread and the USD needed to move the price 2% up or down, in CoinGecko's volume order. Nothing is totalled, averaged or ranked. CoinGecko returns no network for a market, and returns DEX addresses uppercased (losing base58 case), so no market is labelled as a Solana market. Markets CoinGecko marks as stale or anomalous are listed with a "Stale" or "Flagged by CoinGecko" label, not removed. Tickers are read up to 5 pages of 100, with a 15-second timeout for this slower endpoint.
-- **Product information (Compare).** Each matched product links to its CoinGecko token page, built from the verified token ID. This is CoinGecko's page, not issuer documentation. Who can buy, issuer controls and redeeming come from Gekko Studio's own reading of issuer documents, marked "Research".
+- **Trading venues (Compare).** A ticker is attributed to a product only when the product's identity matched (above) and the ticker's `coin_id` equals the product's CoinGecko token ID exactly. Each market is listed with its own 24h volume, bid-ask spread and the USD needed to move the price 2% up or down, in CoinGecko's volume order. Nothing is totalled, averaged or ranked. CoinGecko returns no network for a market, and returns DEX addresses uppercased (losing base58 case), so no market is labelled as a Solana market. Markets CoinGecko marks as stale or anomalous are listed with an "Old price" or "Flagged by CoinGecko" label, not removed. Tickers are read up to 5 pages of 100, with a 15-second timeout for this slower endpoint.
+- **Product information (Compare).** Each matched product links to its CoinGecko token page, built from the verified token ID. This is CoinGecko's page, not issuer documentation. Who can buy, issuer controls and redeeming come from Gekko Studio's own reading of issuer documents, marked "Gekko research".
 - **Not the underlying price.** A tokenised product's price is labelled as that token's price, not Apple's share price. The underlying asset's reference price is not shown.
 - **Not purchase eligibility.** A CoinGecko listing or match is not treated as onchain verification, issuer approval or user eligibility.
 
@@ -300,7 +300,7 @@ Gekko Studio currently lists only Solana tokenised products. What is implemented
 - **Mint cross-check against CoinGecko:** each curated mint is compared exactly with the `solana` contract address CoinGecko returns for that product (see above). CoinGecko's onchain network identifier is `solana`.
 - **Solana-only comparison:** Compare lists only products recorded with a Solana mint, and shows each full mint side by side. Trading venues and market figures are CoinGecko's cross-network data and are labelled that way.
 
-Discover and Compare label the CoinGecko mint match as a cross-check, not onchain verification; Trade adds the onchain reads.
+The CoinGecko mint match is a cross-check, not onchain verification. Product details and Compare say only that CoinGecko lists the same address; Trade adds the onchain reads.
 
 Not yet implemented: any executed swap (buying is switched off). No RPC provider has been selected; testing used Solana's public mainnet endpoint for read-only methods. The application never handles private keys or seed phrases.
 

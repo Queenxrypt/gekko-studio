@@ -20,16 +20,18 @@ export function ProductPicker({
 }) {
   const withProducts = assets.filter((a) => products.some((p) => p.assetId === a.id));
   const active = withProducts.find((a) => a.id === activeAssetId) ?? null;
+  const unknownAsset = activeId === null && activeAssetId !== null && active === null;
   return (
-    <section aria-labelledby="trade-pick-heading" className="mt-10">
+    <section aria-labelledby="trade-pick-heading" className="mt-8">
       <h2 id="trade-pick-heading" className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
         Choose a product
       </h2>
-      <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-ink-muted">
+      <p className="mt-1 max-w-[62ch] text-sm leading-relaxed text-ink-muted">
         Pick an asset, then one of the tokens that track it. Each issuer sets its own terms.
       </p>
-      <nav aria-label="Underlying assets" className="mt-5">
-        <ul className="flex flex-wrap gap-2">
+      <nav aria-label="Underlying assets" className="mt-4">
+        <p aria-hidden="true" className="text-xs font-semibold tracking-wide text-ink-muted uppercase">Underlying asset</p>
+        <ul className="mt-2 flex flex-wrap gap-x-2 gap-y-2.5">
           {withProducts.map((asset) => {
             const current = asset.id === active?.id;
             const count = products.filter((p) => p.assetId === asset.id).length;
@@ -39,11 +41,12 @@ export function ProductPicker({
                   href={`/trade?asset=${asset.id}`}
                   aria-current={current ? "true" : undefined}
                   className={`inline-flex min-h-11 items-center gap-2 rounded-full border-2 px-4 py-2 text-sm font-semibold ${
-                    current ? "border-cherry bg-cherry text-ivory" : "border-ink/15 bg-stone text-ink hover:border-ink"
+                    current ? "border-cherry bg-cherry text-ivory" : "border-ink/30 bg-ivory text-ink hover:border-ink hover:bg-butter"
                   }`}
                 >
+                  {current ? <span aria-hidden="true">✓</span> : null}
                   {asset.name}
-                  <span className={`rounded-full px-1.5 text-xs ${current ? "bg-ivory/20" : "bg-ink/5"}`}>
+                  <span className={`rounded-full px-1.5 text-xs ${current ? "bg-ivory text-cherry-deep" : "bg-ink/5"}`}>
                     {count}
                     <span className="sr-only"> {count === 1 ? "product" : "products"}</span>
                   </span>
@@ -81,8 +84,20 @@ export function ProductPicker({
           </ul>
         </div>
       ) : null}
-      {activeId === null ? (
-        <p className="mt-5 rounded-2xl bg-butter px-5 py-4 text-sm font-semibold">
+      {unknownAsset ? (
+        <div role="status" className="mt-5 rounded-[var(--radius-card)] border-2 border-dashed border-ink/20 bg-stone px-6 py-8">
+          <p className="font-display text-xl font-bold">That asset is not in the catalogue.</p>
+          <p className="mt-2 text-sm text-ink-muted">
+            Choose an asset above, or{" "}
+            <Link href="/discover" className="font-semibold text-cherry underline underline-offset-2">
+              browse Discover
+            </Link>
+            .
+          </p>
+        </div>
+      ) : activeId === null ? (
+        <p className="mt-5 flex items-center gap-3 rounded-2xl border-2 border-dashed border-ink/20 px-5 py-4 text-sm font-semibold text-ink">
+          <span aria-hidden="true" className="text-lg leading-none text-cherry">↑</span>
           {active
             ? "Pick a product to see who can buy it and a live price."
             : "Pick an asset to see its products."}

@@ -23,7 +23,7 @@ export const SECTIONS: readonly Section[] = [
     id: "compare",
     name: "Compare",
     href: "/compare",
-    purpose: "Compare products and issuers associated with an underlying asset.",
+    purpose: "Compare the tokens that track the same asset, side by side.",
   },
   {
     id: "studio",

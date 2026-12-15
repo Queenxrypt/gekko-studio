@@ -4,6 +4,10 @@
  * the rights, backing or safety of a particular product.
  */
 export const GLOSSARY = {
+  "underlying-asset": {
+    term: "Underlying asset",
+    definition: "The real thing a token tracks, such as a company’s share, an ETF or gold. It has its own market and its own price.",
+  },
   "tokenised-product": {
     term: "Tokenised product",
     definition:
@@ -22,7 +26,7 @@ export const GLOSSARY = {
     definition: "The shared system that records who holds which tokens. Every product listed here is on a network called Solana.",
   },
   mint: {
-    term: "Mint address",
+    term: "Token address (mint)",
     definition: "A token’s unique ID on Solana. Names can be copied, so compare the full address to know which token it is.",
   },
   liquidity: {
@@ -42,5 +46,3 @@ export const GLOSSARY = {
     definition: "The difference between the price you expect and the price you get, because prices can move before a swap completes.",
   },
 } as const satisfies Record<string, { term: string; definition: string }>;
-
-export type GlossaryId = keyof typeof GLOSSARY;

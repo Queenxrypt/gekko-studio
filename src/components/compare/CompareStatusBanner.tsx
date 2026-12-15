@@ -2,59 +2,40 @@ import { CoinGeckoAttribution } from "@/components/attribution/CoinGeckoAttribut
 import type { ComparisonModel } from "@/lib/compare/model";
 import { formatUtc } from "@/lib/format";
 
-/** Where the comparison's data comes from right now, with CoinGecko attribution beside it. */
+/** CoinGecko attribution, plus a message only when prices or markets are old, missing or incomplete. */
 export function CompareStatusBanner({ model }: { model: ComparisonModel }) {
-  let tone = "border-line bg-stone";
-  let title: string;
-  let body: string;
-
-  switch (model.liveState) {
-    case "loading":
-      title = "Loading live CoinGecko data…";
-      body = "Showing Gekko Studio’s own research until it arrives.";
-      break;
-    case "live":
-      tone = "border-ink bg-ivory";
-      title = "Live CoinGecko data";
-      body = `Identity and market data fetched ${formatUtc(model.liveFetchedAt ?? "")}.`;
-      break;
-    case "stale":
-      tone = "border-cherry bg-butter";
-      title = "Stale CoinGecko data";
-      body = `Showing the last successful result from ${formatUtc(model.liveFetchedAt ?? "")}. The latest refresh failed. ${model.liveFailure ?? ""}`;
-      break;
-    case "unavailable":
-      tone = "border-cherry bg-butter";
-      title = "Live CoinGecko data unavailable";
-      body = `${model.liveFailure ?? ""} Showing Gekko Studio’s own research only.`;
-      break;
-    default:
-      title = "Gekko Studio’s research only";
-      body = "Live CoinGecko data is not enabled for this asset yet.";
-  }
-
-  const venueLine =
-    model.venueState === "live" || model.venueState === "stale"
-      ? ` Trading venues fetched ${formatUtc(model.venuesFetchedAt ?? "")}${model.venueState === "stale" ? " (stale)" : ""}.${model.venuesTruncated ? " Only the first 500 markets were read." : ""}`
-      : model.venueState === "unavailable"
-        ? " Trading venues could not be loaded."
-        : "";
-
+  const problems = [pricesProblem(model), marketsProblem(model)].filter((p) => p !== null);
   return (
-    <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-      <div role="status" className={`rounded-2xl border-2 px-5 py-4 lg:max-w-3xl ${tone}`}>
-        <p className="font-semibold">{title}</p>
-        <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-          {body}
-          {venueLine}
+    <div className="mt-3">
+      {model.liveState === "not-integrated" ? null : <CoinGeckoAttribution context="Prices, market data and trading venues." />}
+      {model.liveState === "loading" ? (
+        <p role="status" className="mt-3 text-sm text-ink-muted">
+          Loading prices…
         </p>
-      </div>
-      {model.liveState === "not-integrated" ? null : (
-        <CoinGeckoAttribution
-          context="Product identity, market data and trading venues marked CoinGecko below."
-          className="lg:max-w-xs lg:text-right"
-        />
-      )}
+      ) : problems.length > 0 ? (
+        <p role="status" className="mt-3 rounded-2xl bg-butter px-5 py-3 text-sm leading-relaxed lg:max-w-3xl">
+          {problems.join(" ")}
+        </p>
+      ) : null}
     </div>
   );
+}
+
+function pricesProblem(model: ComparisonModel): string | null {
+  switch (model.liveState) {
+    case "stale":
+      return `Prices couldn’t be refreshed just now. These are the last ones we received${model.liveFetchedAt ? `, from ${formatUtc(model.liveFetchedAt)}` : ""}.`;
+    case "unavailable":
+      return "Prices aren’t available right now. You can still compare what each product is and who can buy it.";
+    case "not-integrated":
+      return "Prices aren’t available for this asset yet.";
+    default:
+      return null;
+  }
+}
+
+function marketsProblem(model: ComparisonModel): string | null {
+  if (model.venueState === "unavailable") return model.liveState === "unavailable" ? null : "Trading venues couldn’t be loaded.";
+  if (model.venueState === "stale") return `Trading venues couldn’t be refreshed just now${model.venuesFetchedAt ? `. They are from ${formatUtc(model.venuesFetchedAt)}` : ""}.`;
+  return model.venuesTruncated ? "There are too many trading venues to show, so some are missing." : null;
 }
