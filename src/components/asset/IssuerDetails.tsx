@@ -51,7 +51,7 @@ export function IssuerDetails({ facts, className }: { facts: IssuerFacts; classN
             <ul className="space-y-1">
               {facts.sources.map((s) => (
                 <li key={s.url}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-cherry underline underline-offset-2">
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand underline underline-offset-2 hover:text-brand-hover hover:decoration-2">
                     {s.title}
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>

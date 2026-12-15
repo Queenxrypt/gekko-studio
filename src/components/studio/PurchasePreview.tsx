@@ -40,7 +40,7 @@ export function PurchasePreview({
   return (
     <section aria-labelledby="studio-preview-heading" className={`${CARD} mt-8 overflow-hidden`}>
       <div className="px-5 pt-6 sm:px-6">
-        <p className="text-xs font-bold tracking-[0.14em] text-cherry uppercase">Planning preview · not an order</p>
+        <p className="text-xs font-bold tracking-[0.14em] text-brand uppercase">Planning preview · not an order</p>
         <h2 id="studio-preview-heading" className={`${SECTION_TITLE} mt-1`}>
           Purchase preview for {scenarioName}
         </h2>
@@ -63,7 +63,7 @@ export function PurchasePreview({
               const mint = mints.get(line.productId);
               return (
                 <li key={line.productId} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 px-5 py-3.5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:px-6">
-                  <span aria-hidden="true" className="hidden font-display text-lg leading-tight font-extrabold text-cherry sm:block">
+                  <span aria-hidden="true" className="hidden font-display text-lg leading-tight font-extrabold text-brand sm:block">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="min-w-0">
@@ -81,7 +81,7 @@ export function PurchasePreview({
                     ) : null}
                     <Link
                       href={`/trade?product=${line.productId}`}
-                      className="-mb-1 inline-block py-1 text-xs font-semibold text-cherry underline underline-offset-2"
+                      className="-mb-1 inline-block py-1 text-xs font-semibold text-brand underline underline-offset-2 hover:text-brand-hover hover:decoration-2"
                       aria-label={`View trade details for ${f?.symbol ?? line.productId} by ${f?.issuer ?? "its issuer"}`}
                     >
                       View trade details

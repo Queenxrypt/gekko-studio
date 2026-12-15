@@ -70,7 +70,7 @@ export function OrderReview({
             ))}
           </ul>
           <label className="mt-3 flex items-start gap-2 font-semibold">
-            <input type="checkbox" className="mt-1 size-4 accent-cherry" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />I have read this and want this exact swap.
+            <input type="checkbox" className="mt-1 size-4 accent-brand" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />I have read this and want this exact swap.
           </label>
         </div>
         <p className="mt-3 text-sm text-ink-muted" aria-live="polite">
@@ -92,7 +92,7 @@ export function OrderReview({
   return (
     <section
       aria-labelledby="trade-status-heading"
-      className={`rounded-[var(--radius-card)] p-5 sm:p-7 ${status.tone === "bad" ? "border-2 border-cherry bg-ivory" : status.tone === "good" ? "bg-ink text-ivory" : "border-2 border-ink bg-stone"}`}
+      className={`rounded-[var(--radius-card)] p-5 sm:p-7 ${status.tone === "bad" ? "border-2 border-danger bg-ivory" : status.tone === "good" ? "bg-ink text-ivory" : "border-2 border-ink bg-stone"}`}
       data-flow={flow.step}
     >
       <h3 id="trade-status-heading" className="font-display text-2xl font-bold" role="status" aria-live="polite">

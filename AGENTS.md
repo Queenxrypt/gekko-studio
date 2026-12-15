@@ -139,14 +139,28 @@ Official references:
 
 ## 8. Visual identity rules
 
-Preserve the selected third colour direction from the user's reference-board review:
-- Cherry red/coral as dominant brand colour.
-- Pale pink/blush support.
-- Butter yellow secondary accent and gecko detail.
-- Warm ivory surfaces/background.
-- Near-black for contrast and typography.
+Use the approved palette. On December 15, 2026, the user changed the brand colour from cherry red (`#BE2243`) to forest green, and the support colour from blush pink (`#F6B7C8`) to lavender. Cherry red and blush pink are retired: do not restore either one or reintroduce it as an accent.
 
-Do not substitute generic charcoal + warm white + electric lime. Do not use purple or violet. Do not invent exact hex values without sampling the approved visual references or proposing values for user review.
+| Role | Colour | Token |
+|---|---|---|
+| Dominant brand colour | Forest green `#013F32` | `brand` |
+| Hover on brand and near-black controls | Hover green `#025C49` | `brand-hover` |
+| Support, accents and artwork (including on near-black) | Lavender `#E2C2E6` | `lavender` |
+| Secondary accent and gecko detail | Butter yellow `#FFEDA8` | `butter` |
+| Surfaces and background | Warm ivory `#FFF8EF` | `ivory` |
+| Contrast, typography and dark surfaces | Near-black `#211D1D` | `ink` |
+| Card surfaces | Warm stone `#FDF6ED` | `stone` |
+| Losses, errors and failed checks only | Danger red `#9A1A35` | `danger` |
+| Positive price movement | Gain green `#1E7A3C` | `gain` |
+
+- Red means only "loss", "error" or "failed". Never use it for branding or decoration.
+- Gain green is for positive price movement only. Keep the ▲/▼ arrows so price direction never depends on colour alone.
+- Forest green and near-black are both very dark (about 1.4:1). On near-black surfaces, use lavender (or butter) for artwork and accents instead of forest green, and never put forest green and near-black next to each other in charts.
+- Lavender is an accent and decorative colour. It reads well on near-black (10.4:1) and on forest green (7.5:1), but it is only about 1.5:1 on ivory, so never use it for text on light surfaces. On light surfaces, use it only as a fill behind ink text.
+- Interactive states: `src/app/globals.css` redefines Tailwind's `hover:` variant so hover also works on touchscreen laptops that report `(hover: none)`, and sets the pointer cursor, the disabled cursor and a quiet pressed state (a dim, no movement). Keep these rules. Brand text links darken to hover green and thicken their underline on hover; brand-coloured toggles underline on hover.
+- The tokens live in `src/app/globals.css`. Use the token classes, not hard-coded hex values, except in static files such as `src/app/icon.svg`.
+
+Do not substitute generic charcoal + warm white + electric lime. Do not use purple or violet, except the approved lavender `#E2C2E6`. Do not invent new hex values: propose any new value for user review first.
 
 Art direction:
 - Expressive, distinctive, cinematic 3D gecko mascot, not generic 3D clip art.

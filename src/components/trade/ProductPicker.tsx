@@ -41,12 +41,12 @@ export function ProductPicker({
                   href={`/trade?asset=${asset.id}`}
                   aria-current={current ? "true" : undefined}
                   className={`inline-flex min-h-11 items-center gap-2 rounded-full border-2 px-4 py-2 text-sm font-semibold ${
-                    current ? "border-cherry bg-cherry text-ivory" : "border-ink/30 bg-ivory text-ink hover:border-ink hover:bg-butter"
+                    current ? "border-brand bg-brand text-ivory" : "border-ink/30 bg-ivory text-ink hover:border-ink hover:bg-butter"
                   }`}
                 >
                   {current ? <span aria-hidden="true">✓</span> : null}
                   {asset.name}
-                  <span className={`rounded-full px-1.5 text-xs ${current ? "bg-ivory text-cherry-deep" : "bg-ink/5"}`}>
+                  <span className={`rounded-full px-1.5 text-xs ${current ? "bg-ivory text-brand" : "bg-ink/5"}`}>
                     {count}
                     <span className="sr-only"> {count === 1 ? "product" : "products"}</span>
                   </span>
@@ -58,7 +58,7 @@ export function ProductPicker({
       </nav>
       {active ? (
         <div className="mt-6">
-          <h3 className="text-xs font-bold tracking-[0.2em] text-cherry uppercase">
+          <h3 className="text-xs font-bold tracking-[0.2em] text-brand uppercase">
             Tracks {active.name} <span className="font-semibold text-ink-muted normal-case tracking-normal">· {active.identity}</span>
           </h3>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -89,7 +89,7 @@ export function ProductPicker({
           <p className="font-display text-xl font-bold">That asset is not in the catalogue.</p>
           <p className="mt-2 text-sm text-ink-muted">
             Choose an asset above, or{" "}
-            <Link href="/discover" className="font-semibold text-cherry underline underline-offset-2">
+            <Link href="/discover" className="font-semibold text-brand underline underline-offset-2 hover:text-brand-hover hover:decoration-2">
               browse Discover
             </Link>
             .
@@ -97,7 +97,7 @@ export function ProductPicker({
         </div>
       ) : activeId === null ? (
         <p className="mt-5 flex items-center gap-3 rounded-2xl border-2 border-dashed border-ink/20 px-5 py-4 text-sm font-semibold text-ink">
-          <span aria-hidden="true" className="text-lg leading-none text-cherry">↑</span>
+          <span aria-hidden="true" className="text-lg leading-none text-brand">↑</span>
           {active
             ? "Pick a product to see who can buy it and a live price."
             : "Pick an asset to see its products."}

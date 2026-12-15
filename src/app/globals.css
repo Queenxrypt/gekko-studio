@@ -2,24 +2,30 @@
 
 /*
  * Gekko Studio design tokens (M0b).
- * Palette approved by the user on 2026-12-09:
- *   cherry #BE2243 (dominant brand), blush #F6B7C8 (support),
+ * Palette approved by the user on 2026-12-09; brand changed from cherry
+ * #BE2243 to forest green #013F32, and the support colour from blush
+ * #F6B7C8 to lavender #E2C2E6, on 2026-12-15:
+ *   brand #013F32 (dominant brand), lavender #E2C2E6 (support),
  *   butter #FFEDA8 (secondary accent), ivory #FFF8EF (background),
  *   ink #211D1D (near-black, type), stone #FDF6ED (warm surface).
  * ink-muted is a tint of ink for secondary text (7:1 on ivory).
- * cherry-deep is a darker cherry for hover/pressed states only.
+ * brand-hover is a lighter green for hover on brand and ink fills (a darker
+ * green would not show against near-black ink).
+ * danger is red, kept only for losses, errors and failed checks, so green
+ * never means both "brand" and "bad".
  */
 @theme {
-  --color-cherry: #be2243;
-  --color-cherry-deep: #9a1a35;
-  --color-blush: #f6b7c8;
+  --color-brand: #013f32;
+  --color-brand-hover: #025c49;
+  --color-danger: #9a1a35;
+  --color-lavender: #e2c2e6;
   --color-butter: #ffeda8;
   --color-ivory: #fff8ef;
   --color-ink: #211d1d;
   --color-ink-muted: #5c5252;
   --color-stone: #fdf6ed;
   --color-line: #e9dcd0;
-  /* Price movement on Discover cards: gain is green, loss uses cherry-deep, unchanged uses ink-muted. Each is at least 4.5:1 on stone and ivory. */
+  /* Price movement on Discover cards: gain is green, loss uses danger (red), unchanged uses ink-muted. Each is at least 4.5:1 on stone and ivory. */
   --color-gain: #1e7a3c;
 
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
@@ -29,7 +35,49 @@
   --radius-card: 1.75rem;
 }
 
+/*
+ * Hover styles. Tailwind 4 applies `hover:` only when the browser reports
+ * `(hover: hover)`. Touchscreen laptops (tested: Edge and Chrome on a Windows
+ * 2-in-1 with a touchpad and pen) report `(hover: none)`, so every hover style
+ * was skipped there. Hover now also applies at desktop widths (lg, 64rem, the
+ * same breakpoint as the desktop navigation). Phones and small tablets keep
+ * the old behaviour, so a tap does not leave a hover style stuck on.
+ */
+@custom-variant hover {
+  @media (hover: hover), (width >= 64rem) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
 @layer base {
+  /* Tailwind 4 gives buttons the default arrow cursor. Enabled controls show
+     the pointer; disabled ones show that they can't be used. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select:not(:disabled),
+  label:has(> input:is([type="checkbox"], [type="radio"]):not(:disabled)),
+  input:is([type="checkbox"], [type="radio"], [type="range"]):not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"],
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Pressed: a brief, quiet dim while the pointer is held down, so every
+     control answers a click the same way. No movement or scaling. */
+  a[href]:active,
+  button:not(:disabled):active,
+  summary:active {
+    opacity: 0.8;
+  }
+
   html {
     background-color: var(--color-ivory);
     color: var(--color-ink);
@@ -59,7 +107,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-cherry);
+    outline: 3px solid var(--color-brand);
     outline-offset: 3px;
   }
 

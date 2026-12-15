@@ -8,8 +8,8 @@ import { CopyButton } from "./CopyButton";
 import { IssuerDetails } from "./IssuerDetails";
 import { SelectionActions } from "./SelectionActions";
 
-const LINK = "font-semibold text-cherry underline underline-offset-2";
-const SUMMARY = "cursor-pointer py-3 font-semibold hover:text-cherry";
+const LINK = "font-semibold text-brand underline underline-offset-2 hover:text-brand-hover hover:decoration-2";
+const SUMMARY = "cursor-pointer py-3 font-semibold hover:text-brand-hover";
 
 /**
  * One tokenised product. The things that could matter most to a buyer (who
@@ -68,7 +68,7 @@ export function ProductCard({ product, assetName, live }: { product: TokenisedPr
       <footer className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-3 pt-6">
         <Link
           href={`/trade?product=${product.id}`}
-          className="rounded-full border-2 border-cherry bg-cherry px-5 py-2 text-sm font-semibold text-ivory hover:border-cherry-deep hover:bg-cherry-deep"
+          className="rounded-full border-2 border-brand bg-brand px-5 py-2 text-sm font-semibold text-ivory hover:border-brand-hover hover:bg-brand-hover"
           aria-label={`View trade details for ${label}`}
         >
           View trade details

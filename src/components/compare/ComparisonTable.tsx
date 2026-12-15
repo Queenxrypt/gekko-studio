@@ -85,7 +85,7 @@ export function ComparisonTable({
                 const label = `${p.issuer} ${p.symbol}`;
                 return (
                   <th key={p.id} scope="col" className="snap-start border-l border-line bg-stone px-4 py-4 text-left align-top font-normal">
-                    <p className="text-[0.7rem] font-bold tracking-[0.2em] text-cherry uppercase">Tokenised product</p>
+                    <p className="text-[0.7rem] font-bold tracking-[0.2em] text-brand uppercase">Tokenised product</p>
                     <p className="mt-1 font-display text-2xl leading-tight font-extrabold tracking-tight">{p.symbol}</p>
                     <p className="text-sm text-ink-muted">
                       Issuer <span className="font-semibold text-ink">{p.issuer}</span>
@@ -97,7 +97,7 @@ export function ComparisonTable({
                         aria-pressed={inStudio}
                         aria-label={inStudio ? `Remove ${label} from Studio` : `Add ${label} to Studio`}
                         className={`rounded-full border-2 px-3 py-1 text-xs font-semibold transition-colors ${
-                          inStudio ? "border-ink bg-ink text-ivory hover:border-cherry-deep hover:bg-cherry-deep" : "border-ink hover:bg-butter"
+                          inStudio ? "border-ink bg-ink text-ivory hover:border-brand-hover hover:bg-brand-hover" : "border-ink hover:bg-butter"
                         }`}
                       >
                         {inStudio ? "✓ In Studio" : "+ Add to Studio"}
@@ -113,11 +113,11 @@ export function ComparisonTable({
                     </div>
                     <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold">
                       {inStudio ? (
-                        <Link href="/studio" className="text-cherry underline underline-offset-2">
+                        <Link href="/studio" className="text-brand underline underline-offset-2 hover:text-brand-hover hover:decoration-2">
                           Open Studio
                         </Link>
                       ) : null}
-                      <Link href={`/trade?product=${p.id}`} className="-my-1 inline-block py-1 text-cherry underline underline-offset-2" aria-label={`View trade details for ${label}`}>
+                      <Link href={`/trade?product=${p.id}`} className="-my-1 inline-block py-1 text-brand underline underline-offset-2 hover:text-brand-hover hover:decoration-2" aria-label={`View trade details for ${label}`}>
                         View trade details
                       </Link>
                     </p>
@@ -140,7 +140,7 @@ export function ComparisonTable({
                     <span className="sticky left-3 inline-flex max-w-[calc(100cqw-1.5rem)] flex-wrap items-baseline gap-x-3 gap-y-0.5 sm:max-w-[calc(100cqw-2rem)]">
                       {group.label}
                       {groupSource ? (
-                        <span className="font-semibold tracking-normal text-blush normal-case">
+                        <span className="font-semibold tracking-normal text-lavender normal-case">
                           <span className="sr-only">. </span>
                           {SOURCE_LABEL[groupSource]}
                         </span>
@@ -179,8 +179,8 @@ const STATE_PILL: Record<Exclude<CompareCell["state"], "value">, string> = {
   "not-provided": "border border-ink/30 text-ink",
   "not-available": "border border-ink/30 text-ink",
   "not-checked": "border border-dashed border-ink/50 text-ink",
-  "unavailable-from-source": "border-2 border-cherry text-cherry-deep",
-  problem: "bg-cherry text-ivory",
+  "unavailable-from-source": "border-2 border-danger text-danger",
+  problem: "bg-danger text-ivory",
   loading: "border border-ink/20 text-ink-muted",
 };
 
@@ -236,7 +236,7 @@ function Cell({
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-cherry underline underline-offset-2">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-brand underline underline-offset-2 hover:text-brand-hover hover:decoration-2">
       {children}
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
@@ -249,7 +249,7 @@ function Flags({ v }: { v: VenueMarket }) {
     <span className="ml-1 inline-flex flex-wrap gap-1 align-middle">
       {v.isStale ? <span className="rounded-full bg-butter px-1.5 text-[0.65rem] font-bold uppercase">Old price</span> : null}
       {v.isAnomaly ? (
-        <span className="rounded-full border border-cherry px-1.5 text-[0.65rem] font-bold text-cherry-deep uppercase">Flagged by CoinGecko</span>
+        <span className="rounded-full border border-danger px-1.5 text-[0.65rem] font-bold text-danger uppercase">Flagged by CoinGecko</span>
       ) : null}
     </span>
   );
@@ -287,7 +287,7 @@ function VenueRow({ v, mode }: { v: VenueMarket; mode: "volume" | "depth" }) {
         )}
       </dl>
       {mode === "volume" && v.tradeUrl ? (
-        <a href={v.tradeUrl} target="_blank" rel="noopener noreferrer" className="-mt-0.5 -mb-1 inline-block py-1 text-xs font-semibold text-cherry underline underline-offset-2">
+        <a href={v.tradeUrl} target="_blank" rel="noopener noreferrer" className="-mt-0.5 -mb-1 inline-block py-1 text-xs font-semibold text-brand underline underline-offset-2 hover:text-brand-hover hover:decoration-2">
           Venue page<span className="sr-only"> on {v.venueName} (opens in a new tab)</span>
         </a>
       ) : null}
@@ -330,7 +330,7 @@ function VenueList({
       </ul>
       {rest.length > 0 ? (
         <details className="mt-1">
-          <summary className="cursor-pointer text-xs font-semibold text-cherry">
+          <summary className="cursor-pointer text-xs font-semibold text-brand underline-offset-2 hover:underline">
             Show {rest.length} more<span className="sr-only"> markets for {productLabel}</span>
           </summary>
           <ul className="mt-1 text-sm">

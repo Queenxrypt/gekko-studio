@@ -40,4 +40,4 @@ export function Change({ pct }: { pct: number }) {
   );
 }
 
-const TONE = { up: "text-gain", down: "text-cherry-deep", flat: "text-ink-muted" } as const;
+const TONE = { up: "text-gain", down: "text-danger", flat: "text-ink-muted" } as const;

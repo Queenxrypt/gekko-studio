@@ -324,12 +324,12 @@ export function TradeView({
         ) : (
           // Discover doesn't show this product, so its details are here.
           <details className="mt-4 border-t border-line pt-4 text-sm leading-relaxed">
-            <summary className="cursor-pointer font-semibold hover:text-cherry">Restrictions, risks and redeeming</summary>
+            <summary className="cursor-pointer font-semibold hover:text-brand-hover">Restrictions, risks and redeeming</summary>
             <IssuerDetails facts={facts} className="mt-3" />
           </details>
         )}
         <details className="mt-4 border-t border-line pt-4 text-sm">
-          <summary className="cursor-pointer font-semibold hover:text-cherry">Token details</summary>
+          <summary className="cursor-pointer font-semibold hover:text-brand-hover">Token details</summary>
           <dl className="mt-3 space-y-3">
             <div>
               <dt className="text-xs font-semibold text-ink-muted">Solana token address (mint)</dt>
@@ -428,13 +428,13 @@ export function TradeView({
                 aria-invalid={amountText !== "" && !amount.ok}
                 aria-describedby="trade-amount-help"
                 placeholder="0.00"
-                className="w-full max-w-xs rounded-2xl border-2 border-ink/25 bg-ivory px-4 py-2.5 font-display text-2xl font-bold focus:border-ink focus:outline-none"
+                className="w-full max-w-xs rounded-2xl border-2 border-ink/25 bg-ivory px-4 py-2.5 font-display text-2xl font-bold focus:border-ink"
               />
               <span className="font-semibold">{input.symbol}</span>
             </div>
             <p id="trade-amount-help" className="mt-2 text-sm" role={amountText !== "" && !amount.ok ? "alert" : undefined}>
               {amountText !== "" && !amount.ok ? (
-                <span className="font-semibold text-cherry">{describeAmountError(amount.error, input)}</span>
+                <span className="font-semibold text-danger">{describeAmountError(amount.error, input)}</span>
               ) : (
                 <span className="text-ink-muted">
                   {balanceRaw !== null
@@ -470,7 +470,7 @@ export function TradeView({
                 </p>
               </div>
             ) : current?.status === "error" ? (
-              <p role="status" className="mt-3 rounded-2xl bg-blush/50 px-4 py-3 text-sm">
+              <p role="status" className="mt-3 rounded-2xl bg-lavender/50 px-4 py-3 text-sm">
                 <span className="font-semibold">No price available.</span> {current.message}{" "}
                 <button type="button" className={LINK} onClick={() => setRefreshNonce((n) => n + 1)}>
                   Try again
@@ -504,7 +504,7 @@ export function TradeView({
               </button>
             ) : null}
             <details className="mt-5 border-t border-ink/15 pt-4 text-sm">
-              <summary className="cursor-pointer font-semibold hover:text-cherry">What we check before a purchase</summary>
+              <summary className="cursor-pointer font-semibold hover:text-brand-hover">What we check before a purchase</summary>
               <div className="mt-3">
                 <GateChecks checks={gate.checks} />
                 <CoinGeckoAttribution className="mt-2" />

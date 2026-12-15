@@ -16,7 +16,7 @@ export function AssetCard({ summary, price = null, loading = false }: { summary:
   const issuers = [...new Set(products.map((p) => p.issuer))];
 
   return (
-    <article className="group relative flex w-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-stone transition-transform duration-200 hover:-translate-y-1 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-cherry">
+    <article className="group relative flex w-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-stone transition-transform duration-200 hover:-translate-y-1 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-brand">
       <div className={`relative h-32 overflow-hidden ${theme.panel} ${theme.ink}`}>
         <AssetGraphic kind={getGraphicKind(asset.category)} accentClass={theme.accent} className="absolute -right-2 -bottom-2 size-32" />
         <span className={`absolute top-4 left-4 rounded-full px-3 py-1 text-[0.7rem] font-bold tracking-wide uppercase ${theme.chip}`}>
@@ -58,7 +58,7 @@ export function AssetCard({ summary, price = null, loading = false }: { summary:
           ) : null}
         </div>
         {/* Visible cue only: the whole card is already the link, named after the asset. */}
-        <p aria-hidden="true" className="mt-auto pt-4 text-sm font-semibold text-cherry">
+        <p aria-hidden="true" className="mt-auto pt-4 text-sm font-semibold text-brand">
           <span className="group-hover:underline group-hover:underline-offset-4">View asset</span>{" "}
           <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
         </p>

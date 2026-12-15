@@ -11,7 +11,7 @@ export default function NotFound() {
     <PageFrame>
       <section
         aria-labelledby="not-found-heading"
-        className="relative isolate overflow-hidden rounded-[2.25rem] bg-cherry px-6 pt-10 pb-44 text-ivory sm:px-10 md:pb-14 lg:px-14 lg:pt-14"
+        className="relative isolate overflow-hidden rounded-[2.25rem] bg-brand px-6 pt-10 pb-44 text-ivory sm:px-10 md:pb-14 lg:px-14 lg:pt-14"
       >
         <div aria-hidden="true" className="absolute -right-16 -bottom-20 -z-10 size-56 rounded-full bg-butter md:size-72" />
         <GekkoMark className="absolute right-6 bottom-6 -z-10 size-24 rotate-12 md:right-12 md:bottom-10 md:size-32" />

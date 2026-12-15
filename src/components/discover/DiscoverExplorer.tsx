@@ -94,7 +94,7 @@ export function DiscoverExplorer({
               onClick={() => setCategory(filter.id)}
               className={`inline-flex items-center gap-2 rounded-full border-2 px-4 py-2 text-sm font-semibold transition-colors ${
                 pressed
-                  ? "border-cherry bg-cherry text-ivory"
+                  ? "border-brand bg-brand text-ivory"
                   : "border-ink/15 bg-stone text-ink hover:border-ink"
               }`}
             >
@@ -169,7 +169,7 @@ function EmptyResults({
       <button
         type="button"
         onClick={onReset}
-        className="mt-4 rounded-full bg-ink px-5 py-2 text-sm font-semibold text-ivory hover:bg-cherry"
+        className="mt-4 rounded-full bg-ink px-5 py-2 text-sm font-semibold text-ivory hover:bg-brand-hover"
       >
         Clear search and filters
       </button>

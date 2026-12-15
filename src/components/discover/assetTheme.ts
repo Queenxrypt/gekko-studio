@@ -13,10 +13,10 @@ export interface AssetTheme {
 }
 
 const THEMES: readonly AssetTheme[] = [
-  { panel: "bg-cherry", ink: "text-ivory", accent: "fill-butter", chip: "bg-ivory text-cherry" },
-  { panel: "bg-ink", ink: "text-ivory", accent: "fill-cherry", chip: "bg-butter text-ink" },
-  { panel: "bg-blush", ink: "text-ink", accent: "fill-cherry", chip: "bg-ink text-ivory" },
-  { panel: "bg-butter", ink: "text-ink", accent: "fill-cherry", chip: "bg-ink text-ivory" },
+  { panel: "bg-brand", ink: "text-ivory", accent: "fill-butter", chip: "bg-ivory text-brand" },
+  { panel: "bg-ink", ink: "text-ivory", accent: "fill-lavender", chip: "bg-butter text-ink" },
+  { panel: "bg-lavender", ink: "text-ink", accent: "fill-brand", chip: "bg-ink text-ivory" },
+  { panel: "bg-butter", ink: "text-ink", accent: "fill-brand", chip: "bg-ink text-ivory" },
 ];
 
 /** Themes cycle through the catalogue order, so any number of assets is supported. */

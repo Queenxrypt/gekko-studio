@@ -13,7 +13,7 @@ import { useSelection } from "@/lib/selection/useSelection";
 import { ComparisonTable } from "./ComparisonTable";
 import { CompareStatusBanner } from "./CompareStatusBanner";
 
-const LINK = "font-semibold text-cherry underline underline-offset-2";
+const LINK = "font-semibold text-brand underline underline-offset-2 hover:text-brand-hover hover:decoration-2";
 const PANEL = "rounded-[var(--radius-card)] border-2 border-dashed border-ink/20 bg-stone px-6 py-8";
 
 /**
@@ -127,7 +127,7 @@ export function CompareView({
                 atLimit={atLimit}
                 onPick={pick}
               />
-              <p role="status" className={notice ? "mt-3 text-sm font-semibold text-cherry-deep" : "sr-only"}>
+              <p role="status" className={notice ? "mt-3 text-sm font-semibold text-danger" : "sr-only"}>
                 {notice ?? ""}
               </p>
 
@@ -248,7 +248,7 @@ function ProductPicker({
                 onClick={() => onPick(p.id, picked, label)}
                 className={`inline-flex items-center gap-1.5 rounded-full border-2 px-4 py-2 text-sm font-semibold transition-colors ${
                   picked
-                    ? "border-ink bg-ink text-ivory hover:border-cherry-deep hover:bg-cherry-deep"
+                    ? "border-ink bg-ink text-ivory hover:border-brand-hover hover:bg-brand-hover"
                     : atLimit
                       ? "border-ink/25 bg-transparent text-ink-muted"
                       : "border-ink bg-transparent text-ink hover:bg-butter"

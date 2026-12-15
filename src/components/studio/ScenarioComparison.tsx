@@ -151,7 +151,7 @@ export function ScenarioComparison({
                         ) : null}
                       </span>
                     </p>
-                    <p className={`text-right text-xs ${plans[id].status === "over" ? "font-semibold text-cherry-deep" : "text-ink-muted"}`}>
+                    <p className={`text-right text-xs ${plans[id].status === "over" ? "font-semibold text-danger" : "text-ink-muted"}`}>
                       {statusText(plans[id])}
                     </p>
                   </div>
@@ -183,7 +183,7 @@ function Total({ plan }: { plan: Plan }) {
     <span className="block tabular-nums">
       <span className="font-semibold">{formatBp(plan.totalBp)}</span>
       {plan.allocatedCents !== null ? <span className="ml-2 text-ink-muted">{formatCents(plan.allocatedCents)}</span> : null}
-      <span className={`block text-xs ${plan.status === "over" ? "font-semibold text-cherry-deep" : "text-ink-muted"}`}>
+      <span className={`block text-xs ${plan.status === "over" ? "font-semibold text-danger" : "text-ink-muted"}`}>
         {statusText(plan)}
       </span>
     </span>

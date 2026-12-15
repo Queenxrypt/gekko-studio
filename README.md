@@ -20,7 +20,7 @@ Gekko Studio does not issue assets, custody funds or imply that every listed tok
 
 ## Visual identity
 
-The selected visual direction uses cherry red/coral, pale pink/blush, butter yellow, warm ivory and near-black. The brand uses an expressive cinematic 3D gecko mascot and an editorial visual language with expressive typography, layered compositions and playful annotations. Avoid generic dashboard styling, purple/violet, electric-lime palette substitutions, generic gradients and glassmorphism. See `PRODUCT_SPEC.md` for the full design rules.
+The selected visual direction uses forest green (`#013F32`, the brand colour since December 15, 2026), lavender (`#E2C2E6`), butter yellow, warm ivory and near-black. The brand uses an expressive cinematic 3D gecko mascot and an editorial visual language with expressive typography, layered compositions and playful annotations. Avoid generic dashboard styling, purple/violet (other than the approved lavender), electric-lime palette substitutions, generic gradients and glassmorphism. See `PRODUCT_SPEC.md` for the full design rules.
 
 ## Tech stack
 

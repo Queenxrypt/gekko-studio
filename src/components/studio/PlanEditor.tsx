@@ -61,7 +61,7 @@ export function PortfolioValueField({
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <div
-          className={`flex items-center rounded-2xl border-2 bg-ivory px-3 ${parsed.ok ? "border-ink" : "border-cherry"}`}
+          className={`flex items-center rounded-2xl border-2 bg-ivory px-3 focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-brand ${parsed.ok ? "border-ink" : "border-danger"}`}
         >
           <span aria-hidden="true" className="font-display text-2xl font-bold text-ink-muted">
             $
@@ -82,7 +82,7 @@ export function PortfolioValueField({
             className="w-44 bg-transparent px-1.5 py-2 font-display text-2xl font-bold outline-none"
           />
         </div>
-        <p id={`${id}-state`} role="status" className={`text-sm ${parsed.ok ? "text-ink-muted" : "font-semibold text-cherry-deep"}`}>
+        <p id={`${id}-state`} role="status" className={`text-sm ${parsed.ok ? "text-ink-muted" : "font-semibold text-danger"}`}>
           {parsed.ok ? `Planning with ${formatCents(parsed.value)}` : `${parsed.reason} Amounts are hidden until it is valid.`}
         </p>
       </div>
@@ -174,7 +174,7 @@ export function PlanEditor({
             aria-pressed={id === active}
             onClick={() => setActive(id)}
             className={`rounded-full border-2 px-4 py-1.5 text-sm font-semibold ${
-              id === active ? "border-cherry bg-cherry text-ivory" : "border-ink/20 hover:border-ink"
+              id === active ? "border-brand bg-brand text-ivory" : "border-ink/20 hover:border-ink"
             }`}
           >
             {SCENARIO_NAMES[id]}
@@ -267,7 +267,7 @@ export function PlanEditor({
                     aria-valuetext={`${formatBp(line.bp)}${amount ? `, ${amount}` : ""}`}
                     disabled={scenario.mode === "proportional" && included.length === 1}
                     onChange={(e) => edit(line.productId, Number(e.target.value), true)}
-                    className="h-6 min-w-0 flex-1 cursor-pointer accent-cherry disabled:cursor-not-allowed"
+                    className="h-6 min-w-0 flex-1 cursor-pointer accent-brand disabled:cursor-not-allowed"
                   />
                   <PercentField
                     key={`${active}:${line.productId}`}
@@ -280,7 +280,7 @@ export function PlanEditor({
                 <div className="mt-2 flex justify-end">
                   <button
                     type="button"
-                    className="-my-1 py-1 text-xs font-semibold text-ink-muted underline underline-offset-2 hover:text-cherry"
+                    className="-my-1 py-1 text-xs font-semibold text-ink-muted underline underline-offset-2 hover:text-brand-hover"
                     onClick={() => {
                       setNotice(null);
                       update((d) => updateScenario(d, active, excludeFromScenario(d.scenarios[active], line.productId)));
@@ -295,7 +295,7 @@ export function PlanEditor({
         </ul>
       )}
 
-      <p role="status" aria-live="polite" className={notice ? "mt-3 text-sm font-semibold text-cherry-deep" : "sr-only"}>
+      <p role="status" aria-live="polite" className={notice ? "mt-3 text-sm font-semibold text-danger" : "sr-only"}>
         {notice ?? ""}
       </p>
 
@@ -402,7 +402,7 @@ function ModeOption({
         checked ? "border-ink bg-ivory" : "border-ink/15 hover:border-ink/40"
       }`}
     >
-      <input type="radio" name="studio-mode" checked={checked} onChange={onSelect} className="mt-1 accent-cherry" />
+      <input type="radio" name="studio-mode" checked={checked} onChange={onSelect} className="mt-1 accent-brand" />
       <span>
         <span className="block text-sm font-semibold">{title}</span>
         <span className="block text-xs leading-relaxed text-ink-muted">{body}</span>
@@ -448,7 +448,7 @@ function PercentField({
 
   return (
     <span className="relative flex shrink-0 flex-col items-end">
-      <span className={`flex items-center rounded-xl border-2 bg-ivory pr-2 ${error ? "border-cherry" : "border-ink/25"}`}>
+      <span className={`flex items-center rounded-xl border-2 bg-ivory pr-2 focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-brand ${error ? "border-danger" : "border-ink/25"}`}>
         <input
           type="text"
           inputMode="decimal"
@@ -475,7 +475,7 @@ function PercentField({
         <span aria-hidden="true" className="text-sm text-ink-muted">%</span>
       </span>
       {error ? (
-        <span id={`${id}-error`} role="alert" className="mt-1 max-w-[14rem] text-right text-xs font-semibold text-cherry-deep">
+        <span id={`${id}-error`} role="alert" className="mt-1 max-w-[14rem] text-right text-xs font-semibold text-danger">
           {error}
         </span>
       ) : null}
@@ -511,7 +511,7 @@ function TotalMeter({ plan, name }: { plan: Plan; name: string }) {
       </div>
       <p
         role="status"
-        className={`mt-2 text-sm ${plan.status === "over" ? "font-semibold text-cherry-deep" : "text-ink-muted"}`}
+        className={`mt-2 text-sm ${plan.status === "over" ? "font-semibold text-danger" : "text-ink-muted"}`}
       >
         {plan.status === "over" ? <span aria-hidden="true">⚠ </span> : null}
         {state}

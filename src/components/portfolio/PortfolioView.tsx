@@ -166,10 +166,10 @@ function PortfolioResult({ portfolio }: { portfolio: Portfolio }) {
       ) : null}
 
       <section aria-labelledby="portfolio-value-heading" className="relative overflow-hidden rounded-[2.25rem] bg-ink px-6 py-8 text-ivory sm:px-10">
-        <div aria-hidden="true" className="absolute -right-12 -bottom-16 hidden size-44 rounded-full bg-cherry sm:block" />
+        <div aria-hidden="true" className="absolute -right-12 -bottom-16 hidden size-44 rounded-full bg-lavender sm:block" />
         <div className="relative grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
-            <h2 id="portfolio-value-heading" className="text-xs font-semibold tracking-wide uppercase text-blush">
+            <h2 id="portfolio-value-heading" className="text-xs font-semibold tracking-wide uppercase text-lavender">
               {totals.headlineCents !== null ? "Total value" : "Total not available"}
             </h2>
             {totals.headlineCents !== null ? (
@@ -197,7 +197,7 @@ function PortfolioResult({ portfolio }: { portfolio: Portfolio }) {
           </div>
           {totals.headlineCents === null && totals.valuedCount > 0 ? (
             <div className="rounded-3xl bg-ivory/10 p-5" data-testid="priced-subtotal">
-              <p className="text-xs font-semibold tracking-wide uppercase text-blush">Priced holdings only (estimate)</p>
+              <p className="text-xs font-semibold tracking-wide uppercase text-lavender">Priced holdings only (estimate)</p>
               <p className="mt-1 font-display text-3xl font-bold tracking-tight sm:text-4xl">
                 {formatCents(BigInt(totals.pricedSubtotalCents))}
               </p>
@@ -211,7 +211,7 @@ function PortfolioResult({ portfolio }: { portfolio: Portfolio }) {
         </div>
         {totals.excluded.length > 0 ? (
           <div className="relative mt-6 border-t border-ivory/20 pt-4 sm:pr-36">
-            <p className="text-xs font-semibold tracking-wide uppercase text-blush">Not valued</p>
+            <p className="text-xs font-semibold tracking-wide uppercase text-lavender">Not valued</p>
             <ul className="mt-2 grid gap-1 text-sm" data-testid="excluded">
               {totals.excluded.map((e) => (
                 <li key={e.label} className="break-all">

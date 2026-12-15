@@ -19,7 +19,7 @@ export function KeyTerms({ className }: { className?: string }) {
         type="button"
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
-        className={`-my-0.5 cursor-pointer py-0.5 text-sm font-semibold underline decoration-2 underline-offset-4 ${className ?? "text-cherry hover:text-cherry-deep"}`}
+        className={`-my-0.5 cursor-pointer py-0.5 text-sm font-semibold underline decoration-2 underline-offset-4 ${className ?? "text-brand hover:text-brand-hover"}`}
       >
         Key terms
       </button>

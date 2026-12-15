@@ -18,7 +18,7 @@ export function CoinGeckoAttribution({
         href="https://www.coingecko.com"
         target="_blank"
         rel="noopener noreferrer"
-        className="font-semibold text-ink underline decoration-cherry decoration-2 underline-offset-2 hover:text-cherry"
+        className="font-semibold text-ink underline decoration-brand decoration-2 underline-offset-2 hover:text-brand-hover"
       >
         Source: CoinGecko
         <span className="sr-only"> (opens in a new tab)</span>
@@ -36,7 +36,7 @@ export function OnchainAttribution({ context, className }: { context?: string; c
         href="https://www.geckoterminal.com"
         target="_blank"
         rel="noopener noreferrer"
-        className="font-semibold text-ink underline decoration-cherry decoration-2 underline-offset-2 hover:text-cherry"
+        className="font-semibold text-ink underline decoration-brand decoration-2 underline-offset-2 hover:text-brand-hover"
       >
         On-chain data provided by GeckoTerminal
         <span className="sr-only"> (opens in a new tab)</span>

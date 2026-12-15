@@ -73,7 +73,7 @@ export function StudioProducts({
 
       {available.length > 0 ? (
         <details className="group mt-3" open={products.length === 0}>
-          <summary className="inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-cherry">
+          <summary className="inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-brand underline-offset-2 hover:underline">
             <span aria-hidden="true" className="inline-block transition-transform group-open:rotate-90">▸</span>
             Add products ({available.length} available)
           </summary>

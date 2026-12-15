@@ -11,7 +11,7 @@ export function GekkoMark({ className }: { className?: string }) {
       focusable="false"
       className={className}
     >
-      <circle cx="24" cy="24" r="23" fill="var(--color-cherry)" />
+      <circle cx="24" cy="24" r="23" fill="var(--color-brand)" />
       {/* Spiral tail, drawn from the outside in */}
       <path
         d="M24 9.5c8 0 14.5 6.5 14.5 14.5S32 38.5 24 38.5 11.5 33 11.5 25.5 16.5 14.5 23 14.5s10 4.5 10 9.5-4 8.5-8.5 8.5-7-3-7-6.5 2.5-5.5 5.5-5.5 4 2 4 4"

@@ -27,17 +27,17 @@ const DIMENSION_NOUN: Record<Dimension, string> = {
 };
 
 /**
- * Visual slots from the approved palette only. Cherry, ink, blush and butter
- * pass the colour-vision and normal-vision separation checks against each
- * other (all pairs). Blush and butter are faint on ivory, so they carry an
+ * Visual slots from the approved palette only. Brand green and ink are both
+ * very dark (1.4:1 against each other), so they are never neighbours: lavender
+ * sits between them. Lavender and butter are faint on ivory, so they carry an
  * ink outline. A fifth group or more gets a neutral striped fill: no colour is
  * reused or invented. Every slot also has a number, and every row is named,
  * so colour is never the only way to tell items apart.
  */
 const SLOTS = [
-  { fill: "bg-cherry", text: "text-ivory", light: false },
+  { fill: "bg-brand", text: "text-ivory", light: false },
+  { fill: "bg-lavender", text: "text-ink", light: true },
   { fill: "bg-ink", text: "text-ivory", light: false },
-  { fill: "bg-blush", text: "text-ink", light: true },
   { fill: "bg-butter", text: "text-ink", light: true },
 ] as const;
 
@@ -113,7 +113,7 @@ export function AllocationChart({
       </p>
 
       {plan.status === "over" ? (
-        <p className="mt-2 text-sm font-semibold text-cherry-deep">
+        <p className="mt-2 text-sm font-semibold text-danger">
           <span aria-hidden="true">⚠ </span>The total is above 100%, so the bars show shares only and no amounts.
         </p>
       ) : null}
@@ -289,12 +289,12 @@ function ChartRow({
           }}
           aria-describedby={tipId}
           aria-label={`${group.label}, ${group.detail ?? ""}: ${formatBp(group.bp)}${group.cents !== null ? `, ${formatCents(group.cents)}` : ""}. Edit this share.`}
-          className="block w-full rounded-xl px-2 py-2 text-left hover:bg-blush/25 focus-visible:bg-blush/25"
+          className="block w-full rounded-xl px-2 py-2 text-left hover:bg-lavender/25 focus-visible:bg-lavender/25"
         >
           {body}
         </button>
       ) : (
-        <div tabIndex={0} aria-describedby={tipId} className="rounded-xl px-2 py-2 outline-offset-2 hover:bg-blush/25 focus-visible:bg-blush/25">
+        <div tabIndex={0} aria-describedby={tipId} className="rounded-xl px-2 py-2 outline-offset-2 hover:bg-lavender/25 focus-visible:bg-lavender/25">
           {body}
         </div>
       )}

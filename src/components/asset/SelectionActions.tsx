@@ -58,7 +58,7 @@ export function SelectionActions({
             onClick={() => onClick(list, added)}
             className={`inline-flex min-w-[10.25rem] items-center justify-center gap-1.5 rounded-full border-2 px-4 py-2 text-sm font-semibold transition-colors ${
               added
-                ? "border-ink bg-ink text-ivory hover:bg-cherry-deep hover:border-cherry-deep"
+                ? "border-ink bg-ink text-ivory hover:bg-brand-hover hover:border-brand-hover"
                 : "border-ink bg-transparent text-ink hover:bg-butter"
             }`}
           >
@@ -67,7 +67,7 @@ export function SelectionActions({
           </button>
         );
       })}
-      <p role="status" className={notice ? "basis-full text-sm font-semibold text-cherry-deep" : "sr-only"}>
+      <p role="status" className={notice ? "basis-full text-sm font-semibold text-danger" : "sr-only"}>
         {notice ?? ""}
       </p>
     </div>

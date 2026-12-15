@@ -41,14 +41,14 @@ export function DiscoverHero() {
 
 /**
  * Layered arcs from the Gekko spiral: three circles whose centres step
- * towards one corner, pale blush outside, cherry innermost. The default set
+ * towards one corner, pale lavender outside, brand green innermost. The default set
  * rises from the bottom-right (desktop). `corner` is a small set hanging
  * from the top-right, for phones and tablets: every circle stays inside its
  * box except at the top and right, so the only straight edges are the
  * window's own.
  */
 function HeroArcs({ className, corner = false }: { className?: string; corner?: boolean }) {
-  const [pale, blush, cherry] = corner ? CORNER : BOTTOM;
+  const [pale, mid, inner] = corner ? CORNER : BOTTOM;
   return (
     <svg
       viewBox={corner ? "0 0 200 110" : "0 0 520 380"}
@@ -57,9 +57,9 @@ function HeroArcs({ className, corner = false }: { className?: string; corner?: 
       focusable="false"
       className={className}
     >
-      <circle {...pale} fill="var(--color-blush)" opacity="0.42" />
-      <circle {...blush} fill="var(--color-blush)" />
-      <circle {...cherry} fill="var(--color-cherry)" />
+      <circle {...pale} fill="var(--color-lavender)" opacity="0.42" />
+      <circle {...mid} fill="var(--color-lavender)" />
+      <circle {...inner} fill="var(--color-brand)" />
     </svg>
   );
 }

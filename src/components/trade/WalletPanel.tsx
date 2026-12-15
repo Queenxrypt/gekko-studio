@@ -58,7 +58,7 @@ export function WalletPanel({
       {state.status === "error" ? (
         <p role="alert" className="mb-3 rounded-2xl bg-butter px-4 py-3 text-sm font-semibold">
           {state.walletName}: {ERRORS[state.reason]}{" "}
-          <button type="button" onClick={onDismiss} className="font-semibold text-cherry underline underline-offset-2">
+          <button type="button" onClick={onDismiss} className="font-semibold text-brand underline underline-offset-2 hover:text-brand-hover hover:decoration-2">
             Dismiss
           </button>
         </p>

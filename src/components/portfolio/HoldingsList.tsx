@@ -114,7 +114,7 @@ function HoldingRow({ h }: { h: Holding }) {
                 : "CoinGecko mint check not available."}
           </p>
         ) : null}
-        {h.frozen ? <p className="mt-1 text-xs font-semibold text-cherry-deep">A token account holding this is frozen.</p> : null}
+        {h.frozen ? <p className="mt-1 text-xs font-semibold text-danger">A token account holding this is frozen.</p> : null}
       </div>
 
       <div className="min-w-0">

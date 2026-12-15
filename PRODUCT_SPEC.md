@@ -419,16 +419,16 @@ For this hackathon MVP, do not build:
 
 ## 13. Visual identity and interaction direction
 
-The visual direction was selected from the reference boards and the four colour options reviewed together. Preserve the selected third direction.
+The visual direction was selected from the reference boards and the four colour options reviewed together. On December 15, 2026, the user replaced its cherry red brand colour with forest green and its blush pink support colour with lavender. Preserve the palette below; do not restore cherry red or blush pink. `AGENTS.md` §8 lists every colour and its role.
 
 ### Selected palette direction
-- Cherry red/coral as the dominant brand colour.
-- Pale pink/blush as a supporting colour.
+- Forest green `#013F32` as the dominant brand colour (changed from cherry red `#BE2243` on December 15, 2026, at the user's request). Red (`#9A1A35`) is kept only for losses, errors and failed checks.
+- Lavender `#E2C2E6` as a supporting, accent and decorative colour (changed from blush pink `#F6B7C8` on December 15, 2026, at the user's request). Not for text on light surfaces.
 - Butter yellow as a secondary accent and character detail.
 - Warm ivory as a light background/surface colour.
 - Near-black for contrast, typography and dark surfaces.
 
-Do not replace this with generic deep-charcoal/warm-white/electric-lime, purple/violet, or another unapproved palette. Exact hex values should be sampled from the approved reference/brand board or proposed for review. Do not invent a final hex palette without checking the reference.
+Do not replace this with generic deep-charcoal/warm-white/electric-lime, purple/violet (other than the approved lavender `#E2C2E6`), or another unapproved palette. Exact hex values should be sampled from the approved reference/brand board or proposed for review. Do not invent a final hex palette without checking the reference.
 
 ### Art direction
 - Distinctive, expressive, cinematic 3D gecko mascot with a recognisable silhouette.
